@@ -1,4 +1,4 @@
-/* Salud Protegida — tokens de color · v1.0 · 06/08/2026 */
+/* Salud Protegida — tokens de color · v1.1 · 29/12/2026 */
 :root{
   /* Nucleo */
   --sp-turquesa-sp: #00BCB4;
@@ -11,6 +11,9 @@
   --sp-sp-500: #00BCB4;
   --sp-sp-700: #009690;
   --sp-sp-900: #006B66;
+  /* Pantalla: boton y enlace. No tiene equivalencia de imprenta */
+  --sp-turquesa-profundo: #007D77;
+  --sp-turquesa-profundo-hover: #00615C;
   /* Navy */
   --sp-navy-50: #E6EDF4;
   --sp-navy-200: #B3C7DB;

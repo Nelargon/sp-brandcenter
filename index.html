@@ -285,6 +285,31 @@ tr:last-child td{border-bottom:0}
 .semaf span{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:var(--ink)}
 .semaf i{display:inline-block;flex:none}
 
+/* ---------- pantallas y web ----------
+   Muestras con colores FIJOS, como las láminas de Presentaciones: enseñan cómo se ve
+   el sitio de clientes, que es solo claro. No cambian con el tema de este centro. */
+.scr{background:#FFFFFF;border:1px solid #E8E8E8;border-radius:16px;padding:20px;color:#3D3D3D}
+.scr.navy{background:#002A52;border-color:#002A52;color:#FFFFFF}
+.scr.gris{background:#F5F5F5}
+.scr-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.scr-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1.5px solid #007D77;border-radius:12px;
+ background:#007D77;color:#FFFFFF;font-family:var(--d);font-weight:800;font-size:16px;cursor:pointer;transition:transform .12s ease,background-color .15s ease}
+.scr-btn:hover{background:#00615C;border-color:#00615C}
+.scr-btn:active{transform:scale(.97)}
+.scr-btn.sec,.scr-btn.sec:hover{background:#FFFFFF;border-color:#00BCB4;color:#007D77}
+/* En el sitio es blanco al 10 % con borde al 50 %; acá va el color ya resuelto sobre #002A52. */
+.scr-btn.claro,.scr-btn.claro:hover{background:#1A3F63;border-color:#8095A9;color:#FFFFFF}
+.scr-esq{height:84px;background:#E6F7F6;border:1.5px solid #007D77;display:grid;place-items:center;font-family:var(--d);font-weight:800;font-size:17px;color:#003B71}
+.scr-som{background:#FFFFFF;border-radius:16px;padding:16px;font-size:13.5px;line-height:1.5}
+.scr-som b{display:block;font-family:var(--d);font-size:15px;color:#003B71}
+.scr-pt{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:9px;vertical-align:-2px;border:1px solid rgba(0,0,0,.08)}
+.scr table{min-width:0;color:#3D3D3D}
+.scr th{color:#6B6B6B;white-space:normal}
+.scr td,.scr th{border-color:#F0F0F0}
+.corta{font-family:var(--d);font-weight:800;color:#1D1D1B;white-space:nowrap}
+.corta i{font-style:normal;font-weight:700;font-size:.85em;color:#4A4A4A}
+@media(prefers-reduced-motion:reduce){.scr-btn:active{transform:none}}
+
 /* ---------- pie de página ---------- */
 .pager{display:flex;justify-content:space-between;gap:18px;margin-top:52px;padding-top:22px;border-top:1px solid var(--line)}
 .pager a{font-size:13.5px}
@@ -327,6 +352,7 @@ tr:last-child td{border-bottom:0}
       <a href="#/voz">Voz y lenguaje</a>
       <a href="#/formatos">Cifras, fechas y plata</a>
       <a href="#/iconos">Íconos</a>
+      <a href="#/pantallas">Pantallas y web</a>
       <a href="#/presentaciones">Presentaciones</a>
     </div>
   </div>
@@ -352,8 +378,8 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <script>
-const A = {"isologoFull": "assets/logos/SP_Isologotipo_Fullcolor_RGB.png", "isologoFullSize": 16397, "isologoWhite": "assets/logos/SP_Isologotipo_Blanco_RGB.png", "isologoWhiteSize": 14770, "isologoNavy": "assets/logos/SP_Isologotipo_Navy_RGB.png", "isologoNavySize": 14853, "isologoBlack": "assets/logos/SP_Isologotipo_Negro_RGB.png", "isologoBlackSize": 14810, "isotipoTurq": "assets/logos/SP_Isotipo_Turquesa_RGB.png", "isotipoTurqSize": 163754, "isotipoTurqPrev": "assets/miniaturas/SP_Isotipo_Turquesa_RGB_mini.png", "isotipoWhite": "assets/logos/SP_Isotipo_Blanco_RGB.png", "isotipoWhiteSize": 163906, "isotipoWhitePrev": "assets/miniaturas/SP_Isotipo_Blanco_RGB_mini.png", "isotipoNavy": "assets/logos/SP_Isotipo_Navy_RGB.png", "isotipoNavySize": 163766, "isotipoNavyPrev": "assets/miniaturas/SP_Isotipo_Navy_RGB_mini.png", "isotipoBlack": "assets/logos/SP_Isotipo_Negro_RGB.png", "isotipoBlackSize": 163675, "isotipoBlackPrev": "assets/miniaturas/SP_Isotipo_Negro_RGB_mini.png", "perfilTurq": "assets/logos/SP_Perfil_Turquesa_1024.png", "perfilTurqSize": 74164, "perfilTurqPrev": "assets/miniaturas/SP_Perfil_Turquesa_1024_mini.png", "perfilNavy": "assets/logos/SP_Perfil_Navy_1024.png", "perfilNavySize": 80315, "perfilNavyPrev": "assets/miniaturas/SP_Perfil_Navy_1024_mini.png", "perfilBlanco": "assets/logos/SP_Perfil_Blanco_1024.png", "perfilBlancoSize": 82515, "perfilBlancoPrev": "assets/miniaturas/SP_Perfil_Blanco_1024_mini.png", "marcaAguaTurq": "assets/logos/SP_MarcaDeAgua_Turquesa15.png", "marcaAguaTurqSize": 123933, "marcaAguaTurqPrev": "assets/miniaturas/SP_MarcaDeAgua_Turquesa15_mini.png", "marcaAguaBlanco": "assets/logos/SP_MarcaDeAgua_Blanco30.png", "marcaAguaBlancoSize": 154189, "marcaAguaBlancoPrev": "assets/miniaturas/SP_MarcaDeAgua_Blanco30_mini.png", "favicon512": "assets/logos/SP_Favicon_512.png", "favicon512Size": 57154, "favicon512Prev": "assets/miniaturas/SP_Favicon_512_mini.png", "favicon192": "assets/logos/SP_Favicon_192.png", "favicon192Size": 18633, "favicon64": "assets/logos/SP_Favicon_64.png", "favicon64Size": 5264, "favicon32": "assets/logos/SP_Favicon_32.png", "favicon32Size": 1889, "faviconIco": "assets/logos/SP_Favicon.ico", "faviconIcoSize": 11959, "fontNunito": "assets/fonts/NunitoSans-Variable.woff2", "fontNunitoSize": 49648, "fontInter": "assets/fonts/Inter-Variable.woff2", "fontInterSize": 349132, "ttfNunitoSemi": "assets/fonts/NunitoSans-SemiBold.ttf", "ttfNunitoSemiSize": 106832, "ttfNunitoExtra": "assets/fonts/NunitoSans-ExtraBold.ttf", "ttfNunitoExtraSize": 106804, "ttfInterReg": "assets/fonts/Inter_18pt-Regular.ttf", "ttfInterRegSize": 342680, "ttfInterMed": "assets/fonts/Inter_18pt-Medium.ttf", "ttfInterMedSize": 343200, "ttfInterSemi": "assets/fonts/Inter_18pt-SemiBold.ttf", "ttfInterSemiSize": 343828, "ttfInterBold": "assets/fonts/Inter_18pt-Bold.ttf", "ttfInterBoldSize": 344152, "oflNunito": "assets/fonts/OFL-NunitoSans.txt", "oflNunitoSize": 4395, "oflInter": "assets/fonts/OFL-Inter.txt", "oflInterSize": 4377, "zipLogos": "descargas/SP_Logos_Pack.zip", "zipLogosSize": 1279603, "zipFonts": "descargas/SP_Tipografias.zip", "zipFontsSize": 1174661, "zipPal": "descargas/SP_Paleta.zip", "zipPalSize": 2960, "ase": "descargas/SP_Paleta.ase", "aseSize": 2386, "css": "descargas/SP_Tokens.css", "cssSize": 1306, "scss": "descargas/SP_Tokens.scss", "scssSize": 1052, "json": "descargas/SP_Tokens.json", "jsonSize": 1799, "zipAliados": "descargas/SP_Aliados_Pack.zip", "zipAliadosSize": 48605, "zipIconos": "descargas/SP_Iconos_Pack.zip", "zipIconosSize": 16105};
-const CONTRAST = [{"fg": "Turquesa 500", "fgh": "#00BCB4", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.37, "cuerpo": "✗", "grande": "✗"}, {"fg": "Turquesa 700", "fgh": "#009690", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.64, "cuerpo": "✗", "grande": "AA"}, {"fg": "Turquesa 900", "fgh": "#006B66", "bg": "Blanco", "bgh": "#FFFFFF", "r": 6.37, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Navy 500", "fgh": "#003B71", "bg": "Blanco", "bgh": "#FFFFFF", "r": 11.27, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Cuerpo", "fgh": "#3D3D3D", "bg": "Blanco", "bgh": "#FFFFFF", "r": 10.86, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Secundario", "fgh": "#6B6B6B", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.33, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Ambar 500", "fgh": "#F5A623", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.03, "cuerpo": "✗", "grande": "✗"}, {"fg": "Ambar 700", "fgh": "#C47E00", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.32, "cuerpo": "✗", "grande": "AA"}, {"fg": "Sage 500", "fgh": "#7FB396", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.39, "cuerpo": "✗", "grande": "✗"}, {"fg": "Sage 700", "fgh": "#457A5A", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.02, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Lavender 500", "fgh": "#9B84C0", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.25, "cuerpo": "✗", "grande": "AA"}, {"fg": "Lavender 700", "fgh": "#6F5A95", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.88, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Terracota 500", "fgh": "#C67B5C", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.29, "cuerpo": "✗", "grande": "AA"}, {"fg": "Terracota 700", "fgh": "#A05640", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.38, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Navy 500", "bgh": "#003B71", "r": 11.27, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Turquesa 500", "bgh": "#00BCB4", "r": 2.37, "cuerpo": "✗", "grande": "✗"}, {"fg": "Navy 500", "fgh": "#003B71", "bg": "SP-50", "bgh": "#E6F7F6", "r": 10.19, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Turquesa 900", "fgh": "#006B66", "bg": "SP-50", "bgh": "#E6F7F6", "r": 5.77, "cuerpo": "AA", "grande": "AAA"}];
+const A = {"cssPant": "descargas/SP_Tokens_Pantalla.css", "cssPantSize": 1559, "isologoFull": "assets/logos/SP_Isologotipo_Fullcolor_RGB.png", "isologoFullSize": 16397, "isologoWhite": "assets/logos/SP_Isologotipo_Blanco_RGB.png", "isologoWhiteSize": 14770, "isologoNavy": "assets/logos/SP_Isologotipo_Navy_RGB.png", "isologoNavySize": 14853, "isologoBlack": "assets/logos/SP_Isologotipo_Negro_RGB.png", "isologoBlackSize": 14810, "isotipoTurq": "assets/logos/SP_Isotipo_Turquesa_RGB.png", "isotipoTurqSize": 163754, "isotipoTurqPrev": "assets/miniaturas/SP_Isotipo_Turquesa_RGB_mini.png", "isotipoWhite": "assets/logos/SP_Isotipo_Blanco_RGB.png", "isotipoWhiteSize": 163906, "isotipoWhitePrev": "assets/miniaturas/SP_Isotipo_Blanco_RGB_mini.png", "isotipoNavy": "assets/logos/SP_Isotipo_Navy_RGB.png", "isotipoNavySize": 163766, "isotipoNavyPrev": "assets/miniaturas/SP_Isotipo_Navy_RGB_mini.png", "isotipoBlack": "assets/logos/SP_Isotipo_Negro_RGB.png", "isotipoBlackSize": 163675, "isotipoBlackPrev": "assets/miniaturas/SP_Isotipo_Negro_RGB_mini.png", "perfilTurq": "assets/logos/SP_Perfil_Turquesa_1024.png", "perfilTurqSize": 74164, "perfilTurqPrev": "assets/miniaturas/SP_Perfil_Turquesa_1024_mini.png", "perfilNavy": "assets/logos/SP_Perfil_Navy_1024.png", "perfilNavySize": 80315, "perfilNavyPrev": "assets/miniaturas/SP_Perfil_Navy_1024_mini.png", "perfilBlanco": "assets/logos/SP_Perfil_Blanco_1024.png", "perfilBlancoSize": 82515, "perfilBlancoPrev": "assets/miniaturas/SP_Perfil_Blanco_1024_mini.png", "marcaAguaTurq": "assets/logos/SP_MarcaDeAgua_Turquesa15.png", "marcaAguaTurqSize": 123933, "marcaAguaTurqPrev": "assets/miniaturas/SP_MarcaDeAgua_Turquesa15_mini.png", "marcaAguaBlanco": "assets/logos/SP_MarcaDeAgua_Blanco30.png", "marcaAguaBlancoSize": 154189, "marcaAguaBlancoPrev": "assets/miniaturas/SP_MarcaDeAgua_Blanco30_mini.png", "favicon512": "assets/logos/SP_Favicon_512.png", "favicon512Size": 57154, "favicon512Prev": "assets/miniaturas/SP_Favicon_512_mini.png", "favicon192": "assets/logos/SP_Favicon_192.png", "favicon192Size": 18633, "favicon64": "assets/logos/SP_Favicon_64.png", "favicon64Size": 5264, "favicon32": "assets/logos/SP_Favicon_32.png", "favicon32Size": 1889, "faviconIco": "assets/logos/SP_Favicon.ico", "faviconIcoSize": 11959, "fontNunito": "assets/fonts/NunitoSans-Variable.woff2", "fontNunitoSize": 49648, "fontInter": "assets/fonts/Inter-Variable.woff2", "fontInterSize": 349132, "ttfNunitoSemi": "assets/fonts/NunitoSans-SemiBold.ttf", "ttfNunitoSemiSize": 106832, "ttfNunitoExtra": "assets/fonts/NunitoSans-ExtraBold.ttf", "ttfNunitoExtraSize": 106804, "ttfInterReg": "assets/fonts/Inter_18pt-Regular.ttf", "ttfInterRegSize": 342680, "ttfInterMed": "assets/fonts/Inter_18pt-Medium.ttf", "ttfInterMedSize": 343200, "ttfInterSemi": "assets/fonts/Inter_18pt-SemiBold.ttf", "ttfInterSemiSize": 343828, "ttfInterBold": "assets/fonts/Inter_18pt-Bold.ttf", "ttfInterBoldSize": 344152, "oflNunito": "assets/fonts/OFL-NunitoSans.txt", "oflNunitoSize": 4395, "oflInter": "assets/fonts/OFL-Inter.txt", "oflInterSize": 4377, "zipLogos": "descargas/SP_Logos_Pack.zip", "zipLogosSize": 1279603, "zipFonts": "descargas/SP_Tipografias.zip", "zipFontsSize": 1174661, "zipPal": "descargas/SP_Paleta.zip", "zipPalSize": 3992, "ase": "descargas/SP_Paleta.ase", "aseSize": 2560, "css": "descargas/SP_Tokens.css", "cssSize": 1450, "scss": "descargas/SP_Tokens.scss", "scssSize": 1122, "json": "descargas/SP_Tokens.json", "jsonSize": 1900, "zipAliados": "descargas/SP_Aliados_Pack.zip", "zipAliadosSize": 48605, "zipIconos": "descargas/SP_Iconos_Pack.zip", "zipIconosSize": 16105};
+const CONTRAST = [{"fg": "Turquesa 500", "fgh": "#00BCB4", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.37, "cuerpo": "✗", "grande": "✗"}, {"fg": "Turquesa 700", "fgh": "#009690", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.64, "cuerpo": "✗", "grande": "AA"}, {"fg": "Turquesa 900", "fgh": "#006B66", "bg": "Blanco", "bgh": "#FFFFFF", "r": 6.37, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Navy 500", "fgh": "#003B71", "bg": "Blanco", "bgh": "#FFFFFF", "r": 11.27, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Cuerpo", "fgh": "#3D3D3D", "bg": "Blanco", "bgh": "#FFFFFF", "r": 10.86, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Secundario", "fgh": "#6B6B6B", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.33, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Ambar 500", "fgh": "#F5A623", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.03, "cuerpo": "✗", "grande": "✗"}, {"fg": "Ambar 700", "fgh": "#C47E00", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.32, "cuerpo": "✗", "grande": "AA"}, {"fg": "Sage 500", "fgh": "#7FB396", "bg": "Blanco", "bgh": "#FFFFFF", "r": 2.39, "cuerpo": "✗", "grande": "✗"}, {"fg": "Sage 700", "fgh": "#457A5A", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.02, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Lavender 500", "fgh": "#9B84C0", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.25, "cuerpo": "✗", "grande": "AA"}, {"fg": "Lavender 700", "fgh": "#6F5A95", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.88, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Terracota 500", "fgh": "#C67B5C", "bg": "Blanco", "bgh": "#FFFFFF", "r": 3.29, "cuerpo": "✗", "grande": "AA"}, {"fg": "Terracota 700", "fgh": "#A05640", "bg": "Blanco", "bgh": "#FFFFFF", "r": 5.38, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Navy 500", "bgh": "#003B71", "r": 11.27, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Turquesa 500", "bgh": "#00BCB4", "r": 2.37, "cuerpo": "✗", "grande": "✗"}, {"fg": "Navy 500", "fgh": "#003B71", "bg": "SP-50", "bgh": "#E6F7F6", "r": 10.19, "cuerpo": "AAA", "grande": "AAA"}, {"fg": "Turquesa 900", "fgh": "#006B66", "bg": "SP-50", "bgh": "#E6F7F6", "r": 5.77, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Turquesa profundo", "bgh": "#007D77", "r": 5.0, "cuerpo": "AA", "grande": "AAA"}, {"fg": "Blanco", "fgh": "#FFFFFF", "bg": "Turquesa profundo al pasar", "bgh": "#00615C", "r": 7.33, "cuerpo": "AAA", "grande": "AAA"}];
 
 /* ---- estructura de navegación: id, título, grupo, sub-secciones ---- */
 const PAGES = [
@@ -363,11 +389,12 @@ const PAGES = [
   {id:'/logo',        t:'Logo y variantes',    g:'Logo', sub:['Versiones','Área de resguardo','Tamaño mínimo','Usos indebidos','Matriz de uso']},
   {id:'/lockup',      t:'Marca junto a otra marca', g:'Logo', sub:['La separación','Cuál va primero','Qué versión de SP usar','Se igualan por peso, no por ancho','Qué no se hace nunca']},
   {id:'/red',         t:'Aliados y prestadores', g:'Red', sub:['Los aliados','Prestadores','Profesionales y sanatorios']},
-  {id:'/color',       t:'Color',               g:'Identidad visual', sub:['Núcleo','Escalas','Narrativas','Qué color va en el texto']},
+  {id:'/color',       t:'Color',               g:'Identidad visual', sub:['Núcleo','Escalas','En pantalla','Narrativas','Qué color va en el texto']},
   {id:'/tipografia',  t:'Tipografía',          g:'Identidad visual'},
   {id:'/voz',         t:'Voz y lenguaje',      g:'Identidad visual'},
   {id:'/formatos',    t:'Cifras, fechas y plata', g:'Identidad visual'},
   {id:'/iconos',      t:'Íconos',              g:'Identidad visual', sub:['La regla','Tamaños','Si ninguno sirve','El set completo']},
+  {id:'/pantallas',   t:'Pantallas y web',     g:'Identidad visual', sub:['Cómo leer esta página','Color en pantalla','Botones','Esquinas','Sombra y toque','Títulos y textos','Datos que se escanean','Cabecera y fondos','Lo que falta decidir']},
   {id:'/presentaciones', t:'Presentaciones',   g:'Identidad visual', sub:['Dos modos','La portada','Tipografía y tamaños','Color en los datos','Los tipos de lámina','Qué gráfico para qué','Informes con datos','Antes de entregar']},
   {id:'/descargas-logos',      t:'Logos',          g:'Descargas'},
   {id:'/descargas-tipografias',t:'Tipografías',    g:'Descargas'},
@@ -632,7 +659,7 @@ V['/color'] = () => {
   ${swatch('Negro SP','#1D1D1B','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Process Black C<br>C0 M0 Y0 K100</div>')}
 </div>
 <div class="note" style="margin-top:16px"><b>La regla 60-30-10.</b> 60% de superficie neutra, 30% de un solo color ancla,
-  10% de acento. El ámbar es solo acento: un detalle que llama la atención, nunca un botón ni el fondo de una sección grande. Si domina visualmente, está mal usado. El botón es siempre turquesa.</div>
+  10% de acento. El ámbar es solo acento: un detalle que llama la atención, nunca un botón ni el fondo de una sección grande. Si domina visualmente, está mal usado. El botón es siempre turquesa profundo (<span class="mono">#007D77</span>).</div>
 
 <h2 id="escalas" style="margin-top:44px">Escalas</h2>
 <div class="stack" style="margin-top:16px">
@@ -645,6 +672,16 @@ V['/color'] = () => {
   <div><div class="eyebrow" style="margin-bottom:8px">Grises</div><div class="grid g4">
     ${['#F5F5F5','#E8E8E8','#B0B0B0','#6B6B6B','#3D3D3D','#1D1D1B'].map((h,i)=>swatch(['Fondo','Borde','Placeholder','Secundario','Cuerpo','Heading'][i],h)).join('')}</div></div>
 </div>
+
+<h2 id="en-pantalla" style="margin-top:44px">En pantalla</h2>
+<p class="prose" style="margin-top:10px">El turquesa de la marca no aguanta texto blanco encima: da 2,37:1. Por eso los botones y los enlaces
+  de una pantalla van en un turquesa más oscuro, el <b>turquesa profundo</b>. El de la marca sigue siendo el que predomina en fondos y detalles.</p>
+<div class="grid g3" style="margin-top:16px">
+  ${swatch('Turquesa profundo','#007D77','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Botones y enlaces. Con blanco, 5,0:1</div>')}
+  ${swatch('Turquesa profundo al pasar','#00615C','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">El botón con el mouse encima. Con blanco, 7,33:1</div>')}
+</div>
+<p class="prose" style="margin-top:14px;font-size:14.5px">Son solo para pantalla: todavía no tienen equivalencia de imprenta.
+  Cómo se usan está en <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</p>
 
 <h2 id="narrativas" style="margin-top:44px">Narrativas</h2>
 <p class="prose" style="margin-top:10px">Tres colores más, cada uno con un territorio propio. <b>No son acentos genéricos</b>
@@ -696,13 +733,13 @@ V['/color'] = () => {
       <li><b>Navy</b> <span class="mono">#003B71</span> — títulos y textos con peso</li>
       <li><b>Turquesa 900</b> <span class="mono">#006B66</span> — cuando querés que se lea turquesa</li>
       <li>Los tonos <b>700 y 900</b> de Sage, Lavender y Terracota</li>
-      <li><b>Blanco</b> sobre navy o sobre Turquesa 900</li>
+      <li><b>Blanco</b> sobre navy, turquesa profundo o Turquesa 900</li>
     </ul>
   </div>
   <div class="card">
     <div class="eyebrow" style="color:var(--no)">Nunca para texto</div>
     <ul style="margin:10px 0 0;padding-left:18px;font-size:14.5px">
-      <li><b>Turquesa 500</b> <span class="mono">#00BCB4</span> — es color de fondo y de botón</li>
+      <li><b>Turquesa 500</b> <span class="mono">#00BCB4</span> — es color de fondo y de detalle; el botón va en turquesa profundo</li>
       <li><b>Ámbar 500 y 700</b> — son acento, nunca botón ni texto</li>
       <li>Los tonos <b>500</b> de Sage, Lavender y Terracota</li>
       <li>Cualquier tono <b>50, 100 o 200</b> — son fondos</li>
@@ -774,6 +811,10 @@ V['/tipografia'] = () => `
     <tr><td>Datos y tablas</td><td>Inter</td><td>Cifras que alinean en columna <span class="tag-tec" style="margin-left:4px">CSS: tabular-nums</span></td><td>#3D3D3D</td></tr>
   </tbody>
 </table></div>
+
+<p class="prose" style="margin-top:14px"><b>Ningún título termina en punto.</b> Las preguntas conservan su signo, y las bajadas y los párrafos, su punto.
+  La escala de arriba es para documentos y piezas; en una web los títulos crecen más: ver
+  <a href="#/pantallas#titulos-y-textos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Títulos y textos</a>.</p>
 
 <div class="note" style="margin-top:20px"><b>La trampa más común:</b> un texto en negrita a 14 px dentro de un párrafo
   <i>parece</i> una etiqueta, pero es cuerpo. Va en <b>Inter SemiBold</b>, no en Nunito Sans. La display aparece recién
@@ -937,13 +978,160 @@ V['/iconos'] = () => `
     <ul style="margin:0;padding-left:18px;font-size:14.5px" class="stack">
       <li>Cada dibujo vive en un cuadro de <span class="mono">48 × 48</span>; el archivo trae
           <span class="mono">width</span> y <span class="mono">height</span> de 96.</li>
-      <li>La mancha es <span class="mono">#007D77</span>, un tono entre Turquesa 700 y 900 que usa el sitio de clientes y
-          que todavía no figura en la <a href="#/color" style="color:var(--teal-text);text-decoration:underline">paleta</a>.
+      <li>La mancha es <span class="mono">#007D77</span>, el turquesa profundo de los botones: ver <a href="#/color#en-pantalla" style="color:var(--teal-text);text-decoration:underline">Color</a>.
           El trazo blanco sobre ella da <b>5,0:1</b>.</li>
       <li>El repasado es el mismo trazo dibujado dos veces: la segunda al 45 % de opacidad, corrida un píxel y apenas girada.</li>
       <li>La fuente es <span class="mono">app/components/iconos-sp.js</span> del sitio de clientes, y en la web se ponen con su
           componente <span class="mono">IconoSP</span>. Los SVG de este centro salen de ese archivo: si se agrega un ícono allá,
           se regenera acá.</li>
+    </ul>
+  </div>
+</details>`;
+
+/* Pantallas y web (29/12/2026). Tres estados y nada más: REGLA (la decidió SP), OBS (se
+   midió en el sitio de clientes; nadie la aprobó como regla) y PROP (idea sin decidir).
+   Lo que se mide se vuelve a medir cuando el sitio cambia: la fecha está en la página. */
+const REGLA='<span class="pill p-ok">Regla</span>', OBS='<span class="pill p-mid">Observado</span>', PROP='<span class="pill p-gap">Propuesto</span>';
+const lk=(h,t)=>`<a href="${h}" style="color:var(--teal-text);font-weight:600;text-decoration:underline">${t}</a>`;
+
+V['/pantallas'] = () => `
+<div class="eyebrow">Identidad visual</div>
+<h1>Pantallas y web</h1>
+<p class="verdict long">En una pantalla de SP, cada color, cada sombra y cada movimiento avisan algo. Lo que no avisa nada, sobra.</p>
+<p class="lede prose">Vale para una web, una landing o cualquier pantalla que se arme para SP. Sale de medir el sitio de clientes en el
+  navegador el 29/12/2026: ocho páginas y una nota del blog, a 390 y a 1280 px de ancho.</p>
+
+<h2 id="como-leer-esta-pagina" style="margin-top:44px">Cómo leer esta página</h2>
+<div class="stack" style="margin-top:14px">
+  <div>${REGLA} La decidió SP. Se cumple.</div>
+  <div>${OBS} Así está hecho hoy el sitio. Sirve de referencia, pero nadie lo aprobó como regla.</div>
+  <div>${PROP} Es una idea sin decidir. No la apliques sin consultar.</div>
+</div>
+<div class="note" style="margin-top:16px"><b>Qué se comprobó y qué no.</b> Se midieron colores, contraste, esquinas, sombras, tamaños y movimiento.
+  No se probó con personas: que algo esté bien construido no demuestra que se entienda mejor.</div>
+
+<h2 id="color-en-pantalla" style="margin-top:44px">Color en pantalla</h2>
+<p class="prose" style="margin-top:10px">${REGLA} Cada color dice una sola cosa, siempre la misma.</p>
+<div class="tbl-scroll" style="margin-top:14px"><table>
+  <thead><tr><th>Color</th><th>Qué dice</th><th>Cómo se usa</th></tr></thead>
+  <tbody>
+    <tr><td><span class="scr-pt" style="background:#007D77"></span><b>Turquesa profundo</b></td><td>Se puede tocar, o está incluido</td><td>Botones y enlaces: <span class="mono">#007D77</span>. Sobre fondo menta (<span class="mono">#E6F7F6</span>), el texto va en <span class="mono">#00695F</span>.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#00BCB4"></span><b>Turquesa SP</b></td><td>Es la marca</td><td>Detalles y acentos. Nunca con texto blanco encima.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#003B71"></span><b>Navy</b></td><td>Esto es un título</td><td>Títulos de página y de sección sobre claro. Las secciones oscuras van en <span class="mono">#002A52</span>.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#F8F1DE"></span><b>Dorado</b></td><td>Acá hay una oportunidad</td><td>Texto <span class="mono">#7A5F10</span> sobre <span class="mono">#F8F1DE</span>. Nunca para decir que algo falta.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#5F6D6C"></span><b>Gris</b></td><td>Es un estado neutro</td><td>Texto <span class="mono">#5F6D6C</span> sobre <span class="mono">#F4F5F6</span>.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#E11900"></span><b>Rojo</b></td><td>Es una urgencia</td><td>Para nada más: ni errores de cobertura, ni ofertas, ni avisos.</td></tr>
+  </tbody>
+</table></div>
+<p class="prose" style="margin-top:14px">${REGLA} <b>Los planes no tienen color propio.</b> Todos van en turquesa profundo: ni bronce, ni plata, ni oro.</p>
+
+<h2 id="botones" style="margin-top:44px">Botones</h2>
+<div class="grid g2" style="margin-top:14px">
+  <div class="scr"><div class="scr-row"><button type="button" class="scr-btn">Simulá tu plan</button><button type="button" class="scr-btn sec">Escribinos</button></div></div>
+  <div class="scr navy"><div class="scr-row"><button type="button" class="scr-btn">Simulá tu plan</button><button type="button" class="scr-btn claro">Buscá tu médico</button></div></div>
+</div>
+<p class="lk-cap">Son muestras: se pueden tocar para ver cómo responden, pero no llevan a ningún lado.</p>
+<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
+  <li>${REGLA} <b>El botón lleno es turquesa profundo con texto blanco.</b> Con el mouse encima se oscurece a <span class="mono">#00615C</span>, nunca se aclara.</li>
+  <li>${OBS} <b>El segundo botón va con borde</b>, sin relleno turquesa, para que no compita con el primero. El color del borde todavía cambia de una página a otra.</li>
+  <li>${REGLA} <b>No lleva sombra ni ícono</b> si el texto ya dice lo que hace. Una flecha a la derecha sí.</li>
+  <li>${REGLA} <b>Para ir al simulador hay un solo texto: «Simulá tu plan».</b> No se inventan variantes en cada pieza. En la tarjeta de un plan va «Ver mi precio», porque la persona ya eligió cuál.</li>
+  <li>${OBS} Los botones principales miden entre 44 y 56 px de alto, salvo en la cabecera de la computadora, donde miden 40.</li>
+</ul>
+
+<h2 id="esquinas" style="margin-top:44px">Esquinas</h2>
+<p class="prose" style="margin-top:10px">${REGLA} La esquina se elige por lo que la pieza es, no por gusto. Son cinco y no hay otras.</p>
+<div class="scr" style="margin-top:14px"><div class="grid g4">
+  ${[['10px','10','Etiqueta, miniatura'],['12px','12','Botón, campo'],['16px','16','Aviso, tarjeta chica'],['20px','20','Tarjeta grande, tabla'],['999px','Cápsula','Filtro, círculo']].map(([r,n,u])=>`<div><div class="scr-esq" style="border-radius:${r}">${n}</div><div style="font-size:13px;margin-top:7px">${u}</div></div>`).join('')}
+</div></div>
+<p class="prose" style="margin-top:12px;font-size:14.5px">${OBS} En Chrome y Edge el sitio dibuja una esquina de curva más suave. En los demás navegadores queda la esquina redondeada común, con estas medidas.</p>
+
+<h2 id="sombra-y-toque" style="margin-top:44px">Sombra y toque</h2>
+<p class="prose" style="margin-top:10px">${REGLA} La sombra dice «esto se toca» o «esto se abrió encima». Lo que solo informa no lleva.
+  Es la regla para pantallas; en un impreso no hay nada que tocar.</p>
+<div class="scr gris" style="margin-top:14px"><div class="grid g3">
+  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.06),0 3px 10px rgba(0,27,52,.05)"><b>Se toca</b>Una tarjeta, una lista, el buscador</div>
+  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.12),0 2px 6px rgba(0,27,52,.05)"><b>Es un control</b>Una opción para elegir. La elegida queda plana</div>
+  <div class="scr-som" style="box-shadow:0 10px 40px rgba(0,27,52,.18)"><b>Se abrió encima</b>Un menú, una explicación</div>
+</div></div>
+<ul class="prose stack" style="margin:16px 0 0;padding-left:20px">
+  <li>${REGLA} <b>Al apretar, el botón se hunde apenas</b> (al 97%) y una tarjeta entera, un poco menos (al 98%). Uno deshabilitado no se mueve.</li>
+  <li>${REGLA} <b>Una fila de una lista se oscurece</b> en vez de achicarse, porque achicada se despega de sus vecinas.</li>
+  <li>${REGLA} <b>Sobre navy no hay sombra:</b> no se ve. Lo que se toca se distingue por un fondo más claro y un borde.</li>
+  <li>${REGLA} <b>El toque dura menos de un tercio de segundo</b> y se apaga si la persona pidió menos movimiento en su aparato.</li>
+</ul>
+
+<h2 id="titulos-y-textos" style="margin-top:44px">Títulos y textos</h2>
+<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
+  <li>${REGLA} <b>Ningún título termina en punto.</b> Las preguntas conservan su signo.</li>
+  <li>${REGLA} <b>Los títulos de página y de sección van en navy</b>, y en blanco sobre fondo oscuro. Una parte del título puede ir en turquesa para dar énfasis.</li>
+  <li>${REGLA} <b>Una etiqueta se gana su lugar</b> si da un veredicto («Incluida»), dice un estado («En camino») o ubica («Para asegurados»). Si repite el título de al lado, se saca.</li>
+</ul>
+<div class="tbl-scroll" style="margin-top:16px"><table>
+  <thead><tr><th>${OBS} Tamaño en el sitio</th><th>Celular, 390 px</th><th>Computadora, 1280 px</th></tr></thead>
+  <tbody>
+    <tr><td><b>Título de la página</b></td><td class="tnum">30 a 44 px</td><td class="tnum">30 a 50 px; 76 en la portada</td></tr>
+    <tr><td><b>Título de sección</b></td><td class="tnum">24 a 30 px</td><td class="tnum">26 a 42 px</td></tr>
+    <tr><td><b>Título chico dentro de una sección</b></td><td class="tnum">15 a 19 px</td><td class="tnum">15 a 19 px</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="datos-que-se-escanean" style="margin-top:44px">Datos que se escanean</h2>
+<p class="prose" style="margin-top:10px">${REGLA} Una tabla no se lee, se recorre con la vista. Ahí va la <b>forma corta</b>: la cifra con su unidad,
+  separadas por barras. Lo que se lee de corrido va en oraciones.</p>
+<div class="scr" style="margin-top:14px;overflow-x:auto"><table>
+  <thead><tr><th>Dónde</th><th>Se escribe</th></tr></thead>
+  <tbody>
+    <tr><td>En una tabla o una tarjeta</td><td><span class="corta">0<i>/persona/año</i></span></td></tr>
+    <tr><td>En una explicación</td><td>Cada persona puede usarlo 0 veces al año.</td></tr>
+  </tbody>
+</table></div>
+<p class="lk-cap">El 0 marca el lugar de la cifra. No es un dato de cobertura: esos salen siempre de SP.</p>
+<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
+  <li>${REGLA} <b>Una fila, una pregunta.</b> Todas las columnas contestan lo mismo y con la misma unidad.</li>
+  <li>${REGLA} <b>Lo que cambia la decisión va a la vista;</b> lo que la amplía, a un toque. Ninguna sorpresa grande queda solo en el contrato.</li>
+  <li>${REGLA} <b>La forma corta lleva su versión hablada</b> para quien usa lector de pantalla: «0 por persona al año».</li>
+  <li>${OBS} Una palabra con <span style="border-bottom:1.5px dotted var(--teal-text)">subrayado de puntos</span> tiene explicación. En el celular se toca; en la computadora alcanza con pasar el mouse.</li>
+  <li>${OBS} En el celular los planes van en tarjetas, una debajo de la otra. La tabla de varias columnas queda solo donde cada celda es un dato corto.</li>
+</ul>
+
+<h2 id="cabecera-y-fondos" style="margin-top:44px">Cabecera y fondos</h2>
+<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
+  <li>${REGLA} <b>La cabecera tiene dos pisos:</b> una franja navy con Urgencias y su teléfono, y debajo una barra blanca con el logo y el menú. Es la misma en todas las páginas.</li>
+  <li>${REGLA} <b>En el celular va el isotipo al centro.</b> Al bajar, la barra se esconde y la franja de Urgencias queda siempre a la vista.</li>
+  <li>${REGLA} <b>El sitio es solo claro.</b> No hay una versión oscura diseñada.</li>
+  <li>${REGLA} <b>El logo no va sobre una pastilla ni una placa</b> para salvar el contraste. Si no se ve, cambia el fondo entero y va la versión que corresponde: ver ${lk('#/logo#versiones','Versiones')}.</li>
+  <li>${REGLA} <b>Un texto usado como textura de fondo se pinta con transparencia</b>, no con un gris parecido al fondo: hay celulares que oscurecen la página solos, y ese gris queda blanco sobre negro.</li>
+</ul>
+
+<h2 id="lo-que-falta-decidir" style="margin-top:44px">Lo que falta decidir</h2>
+<p class="prose" style="margin-top:10px">Acá este centro y el sitio no dicen lo mismo, o falta una regla. Hasta que SP decida, vale «Mientras tanto».</p>
+<div class="tbl-scroll" style="margin-top:14px"><table>
+  <thead><tr><th>Tema</th><th>Mientras tanto</th><th>Este centro</th><th>${OBS} El sitio</th><th>${PROP}</th></tr></thead>
+  <tbody>
+    <tr><td><b>Mínimo del isologotipo</b></td><td>Usá 180 px o más</td><td>180 px de ancho, sin confirmar</td><td>125 px en la cabecera de la computadora</td><td>Mirarlo a 125, 150 y 180 px y fijar uno solo</td></tr>
+    <tr><td><b>Tamaño de los títulos</b></td><td>Tomá los rangos de ${lk('#/pantallas#titulos-y-textos','esta página')}</td><td>28 px el H1 y 22 el H2</td><td>De 30 a 76 px y de 15 a 42</td><td>Una escala propia para pantallas, con seis tamaños</td></tr>
+    <tr><td><b>Tamaño de los íconos</b></td><td>Usá 40 px o más</td><td>40 a 60 px</td><td>30 px en una lista de la página de planes</td><td>Sumar un uso chico, solo para los dibujos simples</td></tr>
+    <tr><td><b>Lo que se toca con el dedo</b></td><td>Usá 44 px o más</td><td>Sin regla</td><td>De 44 px para arriba en los botones principales; hay filtros de 36 a 42</td><td>44 px de alto como mínimo en todo control</td></tr>
+    <tr><td><b>Marca de foco</b><br><span style="color:var(--muted)">para quien navega con teclado</span></td><td>No la saques nunca</td><td>Sin regla</td><td>La que trae cada navegador</td><td>Una marca propia, visible sobre blanco y sobre navy</td></tr>
+  </tbody>
+</table></div>
+
+<details class="tech" style="margin-top:24px">
+  <summary><span class="tag-tec">Para quien programa</span> Los valores y cómo se midió</summary>
+  <div style="padding:16px 0 4px">
+    <p class="prose" style="font-size:14.5px">Todos los valores están en <a class="dl" style="margin:0 4px" download="SP_Tokens_Pantalla.css" href="${A.cssPant}">SP_Tokens_Pantalla.css · ${kb(A.cssPantSize)}</a>
+      con los mismos nombres que usa el sitio.</p>
+    <div class="tbl-scroll" style="margin-top:14px"><table>
+      <thead><tr><th>Uso</th><th>Texto</th><th>Fondo</th><th>Ratio</th></tr></thead>
+      <tbody>${[['Botón','#FFFFFF','#007D77','5,0:1'],['Botón al pasar','#FFFFFF','#00615C','7,33:1'],['Texto sobre menta','#00695F','#E6F7F6','5,96:1'],['Turquesa profundo sobre menta','#007D77','#E6F7F6','4,52:1 · pasa raspando'],['Oportunidad','#7A5F10','#F8F1DE','5,37:1'],['Estado neutro','#5F6D6C','#F4F5F6','4,94:1'],['Acento claro sobre navy','#80DDD8','#002A52','9,12:1']].map(([a,b,c,d])=>`<tr><td>${a}</td><td class="mono">${b}</td><td class="mono">${c}</td><td class="tnum">${d}</td></tr>`).join('')}</tbody>
+    </table></div>
+    <ul class="prose stack" style="margin:14px 0 0;padding-left:18px;font-size:14.5px">
+      <li>Los valores se leyeron ya calculados por el navegador (Chromium), no del código. El hundido, el cambio al pasar el mouse y la cabecera que se esconde se probaron en vivo.</li>
+      <li>El contraste se midió a 390 y a 1280 px: no apareció ningún texto por debajo del mínimo. Quedan sin medir los que van sobre una foto o un degradado.</li>
+      <li>La esquina suave es <span class="mono">corner-shape:squircle</span> con el radio multiplicado por 1,8, dentro de <span class="mono">@supports</span>.</li>
+      <li>Una excepción al fondo claro: Samsung Internet en modo oscuro. Ahí el sitio pinta la barra entera de navy con el logo blanco. Está en el código; no se probó en un teléfono en esta medición.</li>
+      <li>El toque dura <span class="mono">.12s</span> y se apaga con <span class="mono">prefers-reduced-motion</span>. No se probó en Safari, en Firefox ni en un teléfono real.</li>
     </ul>
   </div>
 </details>`;
@@ -1241,12 +1429,12 @@ V['/descargas-paleta'] = () => `
 <p class="lede prose">La paleta lista para cargar en la herramienta que uses, para que nadie tenga que
   copiar un código de color a mano — que es como se cuela un turquesa que no es el turquesa.</p>
 <div class="packrow" style="margin-top:24px">
-  <div class="pack"><div class="t">Paquete de paleta</div><div class="s">Los cuatro archivos juntos.</div>
+  <div class="pack"><div class="t">Paquete de paleta</div><div class="s">Los cinco archivos juntos.</div>
     <a class="dl" download="SP_Paleta.zip" href="${A.zipPal}">Descargar · ${kb(A.zipPalSize)}</a></div>
 </div>
 <div class="grid g2" style="margin-top:20px">
   <div class="card"><h3>Muestras para Adobe</h3><p style="font-size:13.5px;color:var(--muted);margin-top:5px">
-    Se abre en Illustrator, Photoshop e InDesign y carga toda la paleta de una: ocho grupos, más los tres
+    Se abre en Illustrator, Photoshop e InDesign y carga toda la paleta de una: nueve grupos, más los tres
     colores del núcleo en CMYK para imprenta. <span class="mono">SP_Paleta.ase</span></p>
     <a class="dl" download="SP_Paleta.ase" href="${A.ase}">Descargar · ${kb(A.aseSize)}</a></div>
   <div class="card"><h3>Colores para la web <span class="tag-tec">Para quien programa</span></h3>
@@ -1262,6 +1450,10 @@ V['/descargas-paleta'] = () => `
     <p style="font-size:13.5px;color:var(--muted);margin-top:5px">La paleta en JSON, para importar a Figma o a
     cualquier sistema de diseño. Incluye Pantone y CMYK del núcleo. <span class="mono">SP_Tokens.json</span></p>
     <a class="dl" download="SP_Tokens.json" href="${A.json}">Descargar · ${kb(A.jsonSize)}</a></div>
+  <div class="card"><h3>Todo lo de pantalla <span class="tag-tec">Para quien programa</span></h3>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:5px">Colores, esquinas, sombras y movimiento con los nombres que usa el
+    sitio de clientes. <span class="mono">SP_Tokens_Pantalla.css</span></p>
+    <a class="dl" download="SP_Tokens_Pantalla.css" href="${A.cssPant}">Descargar · ${kb(A.cssPantSize)}</a></div>
 </div>`;
 
 V['/agencias'] = () => `
@@ -1638,8 +1830,9 @@ V['/faltantes'] = () => `
     <tr><td><b>La lista de prestadores</b></td><td>Quiénes entran, el logo de cada uno y la confirmación de que el contrato permite mostrarlo. El espacio está armado en <a href="#/red">Aliados y prestadores</a>; falta el contenido.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Consentimiento para las fotos de profesionales</b></td><td>Por cada persona: su autorización escrita, para qué usos y cómo se da de baja. Sin eso no sube ninguna foto de nadie.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Confirmar los dos tamaños mínimos</b></td><td>Los valores publicados son una propuesta corregida, no una medición. La regla que este centro publica tiene que ser verdadera.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
+    <tr><td><b>Las diferencias entre este centro y el sitio</b></td><td>Cinco puntos donde la regla escrita y lo construido no dicen lo mismo, cada uno con qué hacer mientras tanto: ver <a href="#/pantallas#lo-que-falta-decidir">Lo que falta decidir</a>.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Criterio de fotografía escrito</b></td><td>Hay material, falta el criterio. Sin él cada proveedor elige por su cuenta.</td><td><span class="pill p-mid">Menor</span></td></tr>
-    <tr><td>Abrir <span class="mono">SP_Paleta.ase</span> en Illustrator</td><td>El archivo se leyó de vuelta y es correcto según la especificación: 62 bloques, 9 grupos y las tres tintas CMYK con sus valores. Falta la confirmación final, que es abrirlo en Adobe una vez.</td><td><span class="pill p-mid">Casi</span></td></tr>
+    <tr><td>Abrir <span class="mono">SP_Paleta.ase</span> en Illustrator</td><td>El archivo se leyó de vuelta y es correcto según la especificación: 66 bloques, 10 grupos y las tres tintas CMYK con sus valores. Falta la confirmación final, que es abrirlo en Adobe una vez.</td><td><span class="pill p-mid">Casi</span></td></tr>
     <tr><td>Nunito Sans en pesos 400 y 500</td><td>Se entregan el 600 y el 800, que es lo que la regla permite para títulos. El resto se baja libre de Google Fonts — no hace falta diseñador.</td><td><span class="pill p-mid">Menor</span></td></tr>
     <tr><td>Buscador y filtros en este sitio</td><td>Con más archivos se vuelve necesario. Hoy son 18 y se ven de un vistazo.</td><td><span class="pill p-mid">Menor</span></td></tr>
   </tbody>
@@ -1660,6 +1853,7 @@ V['/faltantes'] = () => `
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Fecha</th><th>Qué entró</th><th>Dónde está</th></tr></thead>
   <tbody>
+    <tr><td class="tnum">29/12/2026</td><td><b>Los tokens de pantalla</b> — colores, esquinas, sombras y movimiento del sitio de clientes, para quien programa. Y el turquesa profundo de los botones entró a la paleta en sus cuatro formatos.</td><td><span class="mono">descargas/SP_Tokens_Pantalla.css</span><br><span class="mono">descargas/SP_Paleta.zip</span></td></tr>
     <tr><td class="tnum">06/10/2026</td><td><b>Los 26 íconos de SP</b> — en SVG, dibujados a mano con la misma mano que el sitio de clientes: 14 que ya usaba el sitio y 12 dibujados para informes y presentaciones, entre ellos los números del 1 al 4. Antes no había set ni regla escrita.</td><td><span class="mono">assets/iconos/</span><br><span class="mono">descargas/SP_Iconos_Pack.zip</span></td></tr>
     <tr><td class="tnum">07/08/2026</td><td><b>Los 12 logos de aliados</b> — Farmatotal, Punto Farma, Assist Card, Farmacia San José, Óptica Meister, Promedik, Billio, Acuidarte, Charpentier, Fisio Spa, Barberos López y Upalala. Venían del sitio de socios; son archivos de web y no sirven para imprenta.</td><td><span class="mono">assets/aliados/</span></td></tr>
     <tr><td class="tnum">07/08/2026</td><td><b>Seis tipografías para instalar</b> — Nunito Sans SemiBold y ExtraBold, Inter Regular, Medium, SemiBold y Bold, en <span class="mono">.ttf</span>. Antes solo había <span class="mono">.woff2</span>, que no se instala en Illustrator, Word ni Canva.</td><td><span class="mono">assets/fonts/</span></td></tr>
@@ -1679,6 +1873,8 @@ V['/cambios'] = () => `
 <div class="tbl-scroll" style="margin-top:22px"><table>
   <thead><tr><th>Fecha</th><th>Versión</th><th>Qué cambió</th></tr></thead>
   <tbody>
+    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Página nueva: <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</b> Lo que el sitio de clientes ya resolvió y acá no estaba escrito: botones, esquinas, sombra, toque, títulos, datos que se escanean, cabecera y fondos. Cada cosa dice si es una regla, algo observado en el sitio o una propuesta sin decidir.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>El turquesa 500 no es color de botón.</b> La página Color decía que sí, y con texto blanco da 2,37:1. El botón va en turquesa profundo (#007D77, 5,0:1), que ahora está en la paleta y en las descargas.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.6</td><td><b>Seis reglas que este centro y el sitio de clientes decían distinto, ya decididas.</b> El ámbar es solo acento, nunca un botón: el botón es turquesa. La plata se escribe «Gs. 1.250.000» (acá ya era así; el sitio se puso al día). El teléfono va «(021) 319 0000» en lo que lee la gente, y el +595 queda solo dentro de los enlaces. Todos los títulos van en navy, también H2 y H3, y este sitio también los pasó. Los íconos en pantalla van de 40 a 60 px. Y va un solo color narrativo por pieza, salvo en los gráficos de informes internos.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.5</td><td><b>Tres correcciones que salieron de medir.</b> La lista «Para escribir texto» decía «Blanco sobre turquesa 500», y la tabla de contraste de este mismo centro lo mide en 2,37:1: no sirve ni para un título grande. Ahora dice Turquesa 900. El gris del texto chico de la escala (#9A9590) daba 2,97:1 sobre blanco y pasó a #6B6B6B (5,33:1). Y el diagrama del área de resguardo rotulaba «a» en minúscula cuando la regla mide la A mayúscula de SALUD.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.5</td><td><b>Los vectoriales del logo, en pausa.</b> Siguen haciendo falta, pero antes de encargarlos hay que consultar con SP. El pedido para copiar sigue acá, con el aviso.</td></tr>
@@ -1728,7 +1924,7 @@ function pagerFor(id){
     <div>${prev?`<a href="#${prev.id}"><span class="lb">${esc(prev.g||'Inicio')}</span><span class="tt">← ${esc(prev.t)}</span></a>`:''}</div>
     <div style="text-align:right">${next?`<a href="#${next.id}"><span class="lb">${esc(next.g)}</span><span class="tt">${esc(next.t)} →</span></a>`:''}</div>
   </nav>
-  <div class="stamp">Actualizado el 07/10/2026 · Centro de Marca v1.6</div>`;
+  <div class="stamp">Actualizado el 29/12/2026 · Centro de Marca v1.7</div>`;
 }
 function route(){
   const raw=location.hash.slice(1)||'/';

@@ -20,7 +20,7 @@ ni trabajar con una versión vieja de la marca.
 | `assets/aliados/` | Los 12 logos de aliados. **Marcas de terceros**, no de SP — ver abajo. |
 | `assets/fonts/` | Nunito Sans e Inter (woff2 variable) con sus licencias SIL OFL. |
 | `assets/iconos/` | Los 26 íconos de SP en SVG (`SP_Icono_[Nombre].svg`). Salen del archivo de íconos del sitio de clientes (`sp-prototipo`, `app/components/iconos-sp.js`): si allá se suma uno, se regenera acá. |
-| `descargas/` | Los paquetes `.zip` y la paleta en `.ase`, CSS, SCSS y JSON. |
+| `descargas/` | Los paquetes `.zip` y la paleta en `.ase`, CSS, SCSS y JSON, y los tokens de pantalla en CSS. |
 | `vitrina.html` · `vitrina/` | La fuente del artifact **Marca Salud Protegida**: la vitrina de la marca y el taller de piezas. Ver abajo. |
 | `qa/revisar.mjs` | La revisión del sitio en un navegador: todas las rutas y la vitrina, los dos temas, cuatro anchos y el contraste de cada texto. Se corre con `node qa/revisar.mjs`; no es parte del sitio ni le agrega dependencias. |
 
@@ -75,6 +75,22 @@ el consentimiento de cada persona en el otro.
 **No hay proceso de build.** Es HTML estático: se edita `index.html` y se
 publica. Esa fue una decisión deliberada — un manual de marca cambia una vez
 al año y no debe depender de que un pipeline siga funcionando dentro de dos.
+
+## Pantallas y web: lo observado no es una regla
+
+`#/pantallas` (v1.7, 29/12/2026) junta lo que el sitio de clientes ya resolvió:
+botones, esquinas, sombra, toque, títulos, datos y cabecera. Cada punto lleva uno
+de tres estados, y no se mezclan:
+
+- **Regla**: la decidió SP.
+- **Observado**: se midió en el sitio, nadie lo aprobó como regla.
+- **Propuesto**: idea sin decidir. Pasa a Regla solo cuando SP la decide, con su
+  fila en *Versión y cambios*.
+
+`descargas/SP_Tokens_Pantalla.css` son los valores de la hoja de estilos del sitio
+de clientes, con sus mismos nombres, al 29/12/2026. **Es una copia a mano:** si allá
+cambia un token, acá hay que actualizar el archivo, su copia adentro de
+`SP_Paleta.zip` y el peso que muestra `index.html` (`cssPantSize`, `zipPalSize`).
 
 ## Por qué es un repo aparte
 
