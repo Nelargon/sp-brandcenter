@@ -56,8 +56,8 @@ cifras de cartera, precios, y cualquier análisis de mercado.
   aprobada: está sin revisar. Recorre todo en los dos temas y en 1280 / 430 / 390 /
   360 px. Mide el color computado de cada texto sobre su fondo real (4,5:1, o
   3:1 en texto grande) y además marca errores de consola, desborde a lo ancho,
-  imágenes rotas, páginas sin h1 y subtítulos del índice que no llevan a ninguna
-  sección. Ya encontró que `--faint` reprobaba en claro (2,55) y raspaba en
+  imágenes rotas, páginas sin h1 y enlaces internos que no llevan a ninguna
+  página o sección (con los bloques plegados abiertos, desde el 29/12/2026). Ya encontró que `--faint` reprobaba en claro (2,55) y raspaba en
   oscuro (4,44). **Antes de tocar un token de color, y antes de fusionar
   cualquier cambio al sitio, correlo.** Los dos falsos positivos conocidos ya
   quedan afuera solos: el hero pinta con degradado (no tiene `background-color`

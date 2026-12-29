@@ -97,7 +97,6 @@ a{color:inherit;text-decoration:none}
 .rail a{display:block;padding:6px 10px;border-radius:7px;font-size:13.5px;color:var(--muted);line-height:1.4}
 .rail a:hover{color:var(--ink);background:var(--surface-2)}
 .rail a.on{color:var(--ink);background:var(--surface-2);font-weight:600}
-.rail a.sub{padding-left:22px;font-size:13px}
 .main{padding:40px 44px 90px;min-width:0}
 .wrap{max-width:860px}
 .prose{max-width:66ch}
@@ -158,8 +157,6 @@ tr:last-child td{border-bottom:0}
 .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:14px}
 .bad{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
 .bad .stage{position:relative;height:118px;display:grid;place-items:center;overflow:hidden;background:#F7F8F6}
-:root[data-theme="dark"] .bad .stage{background:#101B22}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .bad .stage{background:#101B22}}
 .bad .stage img{width:132px;display:block}
 .bad .stage::after{content:"";position:absolute;inset:0;
  background:linear-gradient(to top right,transparent calc(50% - 1px),rgba(168,30,18,.28) 50%,transparent calc(50% + 1px)),
@@ -202,18 +199,12 @@ tr:last-child td{border-bottom:0}
   drop-shadow(1px -1px 0 #003B71) drop-shadow(-1px 1px 0 #003B71)}
 .f-tiny{width:44px !important}
 .bad .stage.f-busy{background:repeating-conic-gradient(from 20deg,#6C3FA8 0 12%,#F5A623 0 25%) 0 0/34px 34px}
-.bad .stage.f-pattern{background-repeat:repeat;background-size:58px;background-color:var(--surface-2)}
+.bad .stage.f-pattern{background-repeat:repeat;background-size:58px;background-color:#F7F8F6}
 .f-box{background:#6C3FA8;padding:12px 16px;border-radius:9px}
 .f-over{position:absolute;inset:0;display:grid;place-items:center}
 .f-over b{background:var(--amber);color:#1D1D1B;font-family:var(--d);font-size:12px;padding:4px 9px;border-radius:5px;transform:rotate(-6deg)}
 .lockup{display:flex;align-items:center;gap:9px}
-.lockup em{font-family:var(--d);font-style:normal;font-weight:800;font-size:17px;color:var(--navy);letter-spacing:-.01em}
-/* El azul del lockup necesita las DOS reglas, igual que .bad .stage acá arriba: con
-   solo [data-theme="dark"] el color se aplica cuando alguien toca el interruptor, pero
-   no cuando el sistema operativo ya está en oscuro y nadie lo tocó — que es el caso
-   más común. Ahí quedaba navy sobre fondo oscuro: 1,55:1. */
-:root[data-theme="dark"] .lockup em{color:#9FC4E6}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .lockup em{color:#9FC4E6}}
+.lockup em{font-family:var(--d);font-style:normal;font-weight:800;font-size:17px;color:#003B71;letter-spacing:-.01em}
 
 /* ---------- descargas ---------- */
 .asset{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
@@ -395,7 +386,7 @@ tr:last-child td{border-bottom:0}
 .color-example .eyebrow{color:#006B66}
 .color-example h3{font-size:28px;line-height:1.15;color:#003B71;margin:10px 0 13px;font-weight:800;max-width:320px}
 .color-example p{max-width:340px;font-size:14px}
-.color-example a{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;background:#006B66;color:#fff;border:0;border-radius:var(--r-sm);padding:12px 18px;font:800 14px var(--d);box-shadow:var(--sombra-toque)}
+.color-example a{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;background:#007D77;color:#fff;border:0;border-radius:var(--r-sm);padding:12px 18px;font:800 14px var(--d);box-shadow:var(--sombra-toque)}
 .focus-caption{font-size:12px!important;color:var(--muted);max-width:450px}
 .primary-swatches{display:grid;gap:12px;margin-top:20px}
 .primary-swatch{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:14px;padding:12px;border:1px solid var(--line);border-radius:var(--r-md)}
@@ -404,8 +395,8 @@ tr:last-child td{border-bottom:0}
 .primary-swatch small{display:block;color:var(--muted);font-size:12px}
 .primary-swatch .copy{font:600 12px var(--t);background:var(--surface);color:var(--teal-text);border:1px solid var(--line-strong);border-radius:var(--r-sm);padding:9px 12px;box-shadow:var(--sombra-toque);min-width:110px;text-align:center}
 .primary-swatch .copy span{display:block;font-size:11px;color:var(--muted);font-weight:400}
-.focus-action{display:inline-flex;align-items:center;min-height:48px;background:var(--navy);color:#fff;border-radius:var(--r-sm);padding:12px 17px;font:800 15px var(--d);margin-top:20px}
-.focus-details{margin-top:24px;display:grid;gap:12px}
+.focus-action{display:inline-flex;align-items:center;min-height:48px;background:#007D77;color:#fff;border-radius:var(--r-sm);padding:12px 17px;font:800 15px var(--d);margin-top:20px}
+.focus-details{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 .focus-details>.tech{border-radius:var(--r-md)}
 .focus-details>.tech>summary{min-height:56px;font-size:16px}
 .detail-body{padding:4px 0 20px}
@@ -455,14 +446,47 @@ tr:last-child td{border-bottom:0}
 }
 @media(prefers-reduced-motion:reduce){.copy:active,.dl:active,.focus-action:active,.resource-link:active{transform:none}}
 
+/* ---------- v1.8: secciones plegadas, recursos y ejemplos ---------- */
+/* Las muestras con el logo a color van sobre claro en los DOS temas: en oscuro el
+   navy del logo no se ve, y el ejemplo dejaba de mostrar lo que dice. */
+.lk,.resg{background:#fff}
+.lk .otra{color:#5D6A6A;border-color:#9FB0B0}
+.lk .aire,.resg span{color:#006B66}.lk .aire{background:#E6F7F6}
+.plg summary h2{font-size:17px;margin:0;line-height:1.3}
+.plg{margin-top:12px}ul+.plg{margin-top:28px}.stack>.plg{margin-top:0}
+.plg h2[id]{scroll-margin-top:calc(var(--bar) + 24px)}
+.lista{margin:0;padding-left:20px;display:grid;gap:8px}
+.rail a.grp{padding:0;margin-top:18px;color:var(--faint)}
+.rail a.grp:hover{color:var(--ink);background:none}
+.regla{display:grid;grid-template-columns:240px 1fr;gap:24px;align-items:center}
+.regla h2{font-size:20px;margin:0 0 6px}.regla p{font-size:15px;margin:0 0 6px}
+.regla .ej{height:112px;border-radius:var(--r-sm);overflow:hidden;display:flex;border:1px solid #E1E9E9}
+.regla .ej.txt{background:#F5F7F4;flex-direction:column;justify-content:center;padding:0 18px;gap:6px;color:#3D3D3D;font:400 14px/1.45 var(--t)}
+.regla .ej.txt b{font:800 22px/1.2 var(--d);color:#003B71}.regla .ej.txt s{font-size:16px;color:#5D6A6A}
+.rec h2{font-size:19px;margin:0}.rec .info p{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+.rec .prev{display:flex;align-items:center;justify-content:center;gap:16px}
+.rec .acc{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin-top:10px}
+.rec .dl{margin:0;min-height:44px;padding:0 16px;background:#007D77;border-color:#007D77;color:#fff;font-size:14px}
+.rec .dl:hover{background:#00615C;border-color:#00615C}
+.rec .ver{min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--teal-text);text-decoration:underline}
+.rec .aa{font:800 46px var(--d);color:#003B71}.rec .aa.inter{font:500 42px var(--t)}
+.tiras{display:flex;width:70%;height:64px;border-radius:var(--r-sm);overflow:hidden}.tiras i{flex:1}
+.focus-action:hover,.color-example a:hover{background:#00615C}
+.junto{display:flex;align-items:center;gap:10px}.junto.col{flex-direction:column;gap:8px}
+.junto.caja{border:2px solid #003B71;border-radius:8px;padding:12px;background:#fff}
+.bad .stage .junto img{width:78px}
+.junto em{font:800 10px var(--d);text-transform:uppercase;letter-spacing:.05em;padding:8px;border:1px solid #9FB0B0;border-radius:6px;color:#3D3D3D;background:#fff}
+@media(min-width:1000px){.rec{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.pares{grid-template-columns:1fr 1fr}.regla{grid-template-columns:1fr;gap:14px}}
+
 </style>
 </head>
 <body>
 
-<header class="bar"><a href="#/" aria-label="Centro de Marca de Salud Protegida"><img class="logo-full" src="assets/logos/SP_Isologotipo_Blanco_RGB.png" alt="Salud Protegida"><img class="logo-icon" src="assets/logos/SP_Isotipo_Blanco_RGB.png" alt="Salud Protegida"></a><span class="brand-label">Centro de Marca</span><button class="themebtn" id="theme" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">◐</button><button class="burger" id="burger" aria-expanded="false" aria-controls="rail">Índice</button><nav class="task-nav" aria-label="Tareas del centro de marca"><div class="navwrap" data-nav><button class="navbtn" id="task-toggle-0" data-drop aria-expanded="false" aria-controls="task-menu-0">Recursos <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-0" aria-labelledby="task-toggle-0"><a href="#/recursos">Ver recursos →</a><a href="#/descargas-logos">Logos</a><a href="#/descargas-tipografias">Tipografías</a><a href="#/descargas-paleta">Paleta y códigos</a><a href="#/red">Aliados y prestadores</a></div></div>
-<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-1" data-drop aria-expanded="false" aria-controls="task-menu-1">Diseñar <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-1" aria-labelledby="task-toggle-1"><a href="#/disenar">Ver diseñar →</a><a href="#/logo">Logo y variantes</a><a href="#/color">Color</a><a href="#/tipografia">Tipografía</a><a href="#/lockup">Marca junto a otra marca</a></div></div>
-<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-2" data-drop aria-expanded="false" aria-controls="task-menu-2">Escribir <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-2" aria-labelledby="task-toggle-2"><a href="#/escribir">Ver escribir →</a><a href="#/voz">Voz y lenguaje</a><a href="#/formatos">Cifras, fechas y plata</a></div></div>
-<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-3" data-drop aria-expanded="false" aria-controls="task-menu-3">Antes de entregar <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-3" aria-labelledby="task-toggle-3"><a href="#/entregar">Ver antes de entregar →</a><a href="#/agencias">Para agencias y proveedores</a><a href="#/legal">Uso legal de la marca</a><a href="#/empeza">Empezá acá</a></div></div></nav></header>
+<header class="bar"><a href="#/" aria-label="Centro de Marca de Salud Protegida"><img class="logo-full" src="assets/logos/SP_Isologotipo_Blanco_RGB.png" alt="Salud Protegida"><img class="logo-icon" src="assets/logos/SP_Isotipo_Blanco_RGB.png" alt="Salud Protegida"></a><span class="brand-label">Centro de Marca</span><button class="themebtn" id="theme" title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro">◐</button><button class="burger" id="burger" aria-expanded="false" aria-controls="rail">Índice</button><nav class="task-nav" aria-label="Tareas del centro de marca"><div class="navwrap" data-nav><button class="navbtn" id="task-toggle-0" data-drop aria-expanded="false" aria-controls="task-menu-0">Recursos <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-0" aria-labelledby="task-toggle-0"><a href="#/recursos">Ver todo →</a><a href="#/descargas-logos">Logos</a><a href="#/iconos">Íconos</a><a href="#/descargas-paleta">Colores</a><a href="#/descargas-tipografias">Tipografías</a><a href="#/red">Aliados y prestadores</a></div></div>
+<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-1" data-drop aria-expanded="false" aria-controls="task-menu-1">Diseñar <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-1" aria-labelledby="task-toggle-1"><a href="#/disenar">Ver todo →</a><a href="#/empeza">Empezá acá</a><a href="#/logo">Logo y variantes</a><a href="#/lockup">Marca junto a otra marca</a><a href="#/color">Color</a><a href="#/tipografia">Tipografía</a><a href="#/pantallas">Pantallas y web</a><a href="#/presentaciones">Presentaciones</a></div></div>
+<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-2" data-drop aria-expanded="false" aria-controls="task-menu-2">Escribir <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-2" aria-labelledby="task-toggle-2"><a href="#/escribir">Ver todo →</a><a href="#/voz">Voz y lenguaje</a><a href="#/formatos">Cifras, fechas y plata</a></div></div>
+<div class="navwrap" data-nav><button class="navbtn" id="task-toggle-3" data-drop aria-expanded="false" aria-controls="task-menu-3">Antes de entregar <span aria-hidden="true">⌄</span></button><div class="drop" id="task-menu-3" aria-labelledby="task-toggle-3"><a href="#/entregar">Ver todo →</a><a href="#/agencias">Para agencias y proveedores</a><a href="#/legal">Uso legal de la marca</a></div></div></nav></header>
 
 <div class="shell">
   <nav class="rail" id="rail" aria-label="Índice del centro de marca"></nav>
@@ -475,25 +499,25 @@ const CONTRAST = [{"fg": "Turquesa 500", "fgh": "#00BCB4", "bg": "Blanco", "bgh"
 
 /* ---- estructura de navegación: id, título, grupo, sub-secciones ---- */
 const PAGES = [
-  {id:'/',            t:'Inicio',              g:''},
-  {id:'/empeza',      t:'Empezá acá',          g:'Intro'},
-  {id:'/legal',       t:'Uso legal de la marca',g:'Intro'},
-  {id:'/logo',        t:'Logo y variantes',    g:'Logo', sub:['Versiones','Área de resguardo','Tamaño mínimo','Usos indebidos','Matriz de uso']},
-  {id:'/lockup',      t:'Marca junto a otra marca', g:'Logo', sub:['La separación','Cuál va primero','Qué versión de SP usar','Se igualan por peso, no por ancho','Qué no se hace nunca']},
-  {id:'/red',         t:'Aliados y prestadores', g:'Red', sub:['Los aliados','Prestadores','Profesionales y sanatorios']},
-  {id:'/color',       t:'Color',               g:'Identidad visual', sub:['Núcleo','Escalas','En pantalla','Narrativas','Qué color va en el texto']},
-  {id:'/tipografia',  t:'Tipografía',          g:'Identidad visual'},
-  {id:'/voz',         t:'Voz y lenguaje',      g:'Identidad visual'},
-  {id:'/formatos',    t:'Cifras, fechas y plata', g:'Identidad visual'},
-  {id:'/iconos',      t:'Íconos',              g:'Identidad visual', sub:['La regla','Tamaños','Si ninguno sirve','El set completo']},
-  {id:'/pantallas',   t:'Pantallas y web',     g:'Identidad visual', sub:['Cómo leer esta página','Dirección creativa','Color en pantalla','Botones','Esquinas','Sombra y toque','Títulos y textos','Datos que se escanean','Cabecera y fondos','Lo que falta decidir']},
-  {id:'/presentaciones', t:'Presentaciones',   g:'Identidad visual', sub:['Dos modos','La portada','Tipografía y tamaños','Color en los datos','Los tipos de lámina','Qué gráfico para qué','Informes con datos','Antes de entregar']},
-  {id:'/descargas-logos',      t:'Logos',          g:'Descargas'},
-  {id:'/descargas-tipografias',t:'Tipografías',    g:'Descargas'},
-  {id:'/descargas-paleta',     t:'Paleta y códigos de color',g:'Descargas'},
-  {id:'/agencias',    t:'Para agencias y proveedores', g:'Terceros'},
-  {id:'/faltantes',   t:'Qué falta y qué llegó', g:'Terceros', sub:['Para encargar a un diseñador','Lo que resuelve SP','El pedido, listo para copiar','Lo último que llegó']},
-  {id:'/cambios',     t:'Versión y cambios',   g:'Terceros'},
+  {id:'/', t:'Inicio'},
+  {id:'/empeza', t:'Empezá acá'},
+  {id:'/legal', t:'Uso legal de la marca'},
+  {id:'/logo', t:'Logo y variantes'},
+  {id:'/lockup', t:'Marca junto a otra marca'},
+  {id:'/red', t:'Aliados y prestadores'},
+  {id:'/color', t:'Color'},
+  {id:'/tipografia', t:'Tipografía'},
+  {id:'/voz', t:'Voz y lenguaje'},
+  {id:'/formatos', t:'Cifras, fechas y plata'},
+  {id:'/iconos', t:'Íconos'},
+  {id:'/pantallas', t:'Pantallas y web'},
+  {id:'/presentaciones', t:'Presentaciones'},
+  {id:'/descargas-logos', t:'Logos'},
+  {id:'/descargas-tipografias',t:'Tipografías'},
+  {id:'/descargas-paleta', t:'Colores'},
+  {id:'/agencias', t:'Para agencias y proveedores'},
+  {id:'/faltantes', t:'Qué falta y qué llegó'},
+  {id:'/cambios', t:'Versión y cambios'},
 ];
 
 /* Los aliados: clave de archivo, nombre, ancho, alto y peso — medidos sobre los
@@ -504,9 +528,14 @@ const cmPrint = px => (px/300*2.54).toFixed(1).replace('.',',');
 
 const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const anchor = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
-const kb = n => n<1024 ? n+' B' : (n<1048576 ? Math.round(n/1024)+' KB' : (n/1048576).toFixed(1)+' MB');
+const kb = n => n<1024 ? n+' B' : (n<1048576 ? Math.round(n/1024)+' KB' : (n/1048576).toFixed(1).replace('.',',')+' MB');
 
-const TASKS = [{"id":"/recursos","title":"Recursos","body":"Descargá logos, tipografías y paleta. El archivo correcto para cada uso.","routes":["/descargas-logos","/descargas-tipografias","/descargas-paleta","/red"]},{"id":"/disenar","title":"Diseñar","body":"Aplicá logo, color y tipografía. Reglas breves con ejemplos.","routes":["/logo","/color","/tipografia","/lockup"]},{"id":"/escribir","title":"Escribir","body":"Encontrá la voz, las palabras y los formatos. Textos claros, cercanos y concretos.","routes":["/voz","/formatos"]},{"id":"/entregar","title":"Antes de entregar","body":"Revisá usos, permisos y aprobación. Qué podés hacer y qué necesitás consultar.","routes":["/agencias","/legal","/empeza"]}];
+const TASKS = [
+  {id:'/recursos', title:'Recursos', routes:['/descargas-logos','/iconos','/descargas-paleta','/descargas-tipografias','/red']},
+  {id:'/disenar',  title:'Diseñar', routes:['/empeza','/logo','/lockup','/color','/tipografia','/pantallas','/presentaciones']},
+  {id:'/escribir', title:'Escribir', routes:['/voz','/formatos']},
+  {id:'/entregar', title:'Antes de entregar', routes:['/agencias','/legal']},
+];
 
 /* ---------- contenido ---------- */
 const swatch = (nm,hex,extra='') => `<div class="sw"><div class="chip" style="background:${hex}"></div>
@@ -537,17 +566,17 @@ const MATRIX = {
 };
 
 const BAD = [
-  ['recolor','No recolorees el logo','Solo existe en fullcolor, navy, negro y blanco.'],
-  ['stretch','No lo estires ni lo deformes','La proporción del isologotipo es fija: 759 × 284.'],
-  ['rotate','No lo rotes ni lo inclines','En piezas estáticas va siempre a nivel.'],
-  ['outline','No lo uses en contorno','El logo es una forma llena, no un trazo.'],
-  ['shadow','No le apliques efectos','Nada de sombras, degradados ni brillos.'],
-  ['busy','No lo pongas sobre una imagen cargada','Sobre foto va la versión blanca, y sobre zona tranquila.'],
-  ['tiny','No bajes del tamaño mínimo','Debajo del mínimo el texto deja de leerse.'],
-  ['over','No le pongas elementos encima','El área de resguardo tiene que quedar vacía.'],
-  ['pattern','No lo uses como patrón de fondo','El logo identifica; no decora.'],
-  ['box','No lo encierres en un color no aprobado','Sobre color va la versión blanca, sin caja.'],
-  ['lockup','No armes lockups con nombres no aprobados','Las sub-marcas no existen en público hasta su lanzamiento.'],
+  ['recolor','Cambiarle el color'],
+  ['stretch','Estirarlo'],
+  ['rotate','Inclinarlo'],
+  ['outline','Dejarlo en contorno'],
+  ['shadow','Ponerle sombras o efectos'],
+  ['busy','Ponerlo sobre una imagen cargada','Sobre foto, la versión blanca en una zona tranquila.'],
+  ['tiny','Achicarlo más que el mínimo'],
+  ['over','Taparlo con algo'],
+  ['pattern','Usarlo como patrón de fondo'],
+  ['box','Encerrarlo en una caja de color','Sobre color, la versión blanca, sin caja.'],
+  ['lockup','Sumarle un nombre'],
 ];
 
 const badCard = ([k,t,s]) => {
@@ -566,7 +595,7 @@ const badCard = ([k,t,s]) => {
   const st  = k==='pattern'?` style="background-image:url(${A.isotipoTurqPrev||A.isotipoTurq})"`:'';
   const inner = stage || (k==='busy'?`<img src="${A.isologoFull}" alt="">`:'');
   return `<figure class="bad" style="margin:0"><div class="stage${cls}"${st}>${inner}</div>
-    <figcaption class="cap">${esc(t)}<span>${esc(s)}</span></figcaption></figure>`;
+    <figcaption class="cap">${esc(t)}${s?`<span>${esc(s)}</span>`:''}</figcaption></figure>`;
 };
 
 const ASSETS_LOGOS = [
@@ -590,144 +619,127 @@ const ASSETS_LOGOS = [
   ['faviconIco','SP_Favicon.ico','ICO','16 – 64 px','bg-check','Multi-tamaño para <link rel="icon">.'],
 ];
 
+const lk=(h,t)=>`<a href="${h}" style="color:var(--teal-text);font-weight:600;text-decoration:underline">${t}</a>`;
+// Sección plegada. El id va en el título: un enlace directo la abre sola (revealAnchor).
+const fold=(t,body,id)=>`<details class="tech plg"><summary><h2 id="${id||anchor(t)}">${t}</h2></summary><div class="detail-body">${body}</div></details>`;
+
 const V = {};
 
 V['/'] = () => `
 <div class="focus-crumb">Centro de Marca</div>
-<section class="welcome"><h1>La marca, lista<br>para trabajar.</h1><p>Encontrá los archivos y las reglas para crear piezas de Salud Protegida. Elegí lo que necesitás hacer.</p></section>
-<section class="task-list" aria-label="Elegí tu tarea"><a class="task-link" href="#/recursos"><h2>Recursos</h2><p>Descargá logos, tipografías y paleta. El archivo correcto para cada uso.</p><span class="task-arrow" aria-hidden="true">→</span></a>
-<a class="task-link" href="#/disenar"><h2>Diseñar</h2><p>Aplicá logo, color y tipografía. Reglas breves con ejemplos.</p><span class="task-arrow" aria-hidden="true">→</span></a>
-<a class="task-link" href="#/escribir"><h2>Escribir</h2><p>Encontrá la voz, las palabras y los formatos. Textos claros, cercanos y concretos.</p><span class="task-arrow" aria-hidden="true">→</span></a>
-<a class="task-link" href="#/entregar"><h2>Antes de entregar</h2><p>Revisá usos, permisos y aprobación. Qué podés hacer y qué necesitás consultar.</p><span class="task-arrow" aria-hidden="true">→</span></a></section>
-<section class="quick-resources"><div class="quick-top"><h2>Lo que más se usa</h2><a href="#/recursos">Ver todos los recursos →</a></div><div class="quick-links"><a class="resource-link" href="#/descargas-logos"><span>Logos</span><span aria-hidden="true">→</span></a><a class="resource-link" href="#/descargas-paleta"><span>Paleta</span><span aria-hidden="true">→</span></a><a class="resource-link" href="#/descargas-tipografias"><span>Tipografías</span><span aria-hidden="true">→</span></a></div></section>
-<p class="home-guideline">Cercana, clara, honesta y serena. Las reglas y los ejemplos de este centro ayudan a que cada pieza se vea y suene como SP.</p>
-<div class="warn" style="margin-top:20px"><b>Falta el logo en formato de imprenta.</b> Hoy solo hay imágenes de pantalla (PNG).
-  El isologotipo mide 759 píxeles de ancho: impreso a buena calidad eso son <b>6,4 cm</b> — no da para tapa
-  de folleto, banner ni vía pública.
-  Hasta que existan el SVG y el EPS en CMYK, <b>ninguna pieza de imprenta grande puede salir de acá</b>.</div>`;
+<section class="welcome"><h1>La marca, lista<br>para trabajar</h1><p>Archivos y reglas para crear piezas de Salud Protegida. ¿Primera vez? ${lk('#/empeza','Empezá acá')}.</p></section>
+<section class="task-list" aria-label="Elegí tu tarea"><a class="task-link" href="#/recursos"><h2>Recursos</h2><p>Descargá logos, íconos, colores y tipografías.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/disenar"><h2>Diseñar</h2><p>Logo, color, tipografía, pantallas y presentaciones.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/escribir"><h2>Escribir</h2><p>Las palabras, las cifras y las fechas.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/entregar"><h2>Antes de entregar</h2><p>Qué podés hacer y qué se consulta.</p><span class="task-arrow" aria-hidden="true">→</span></a></section>
+<section class="quick-resources"><div class="quick-top"><h2>Lo que más se usa</h2><a href="#/recursos">Ver todos los recursos →</a></div><div class="quick-links">${[['/descargas-logos','Logos'],['/iconos','Íconos'],['/descargas-paleta','Colores'],['/descargas-tipografias','Tipografías']].map(([r,t])=>`<a class="resource-link" href="#${r}"><span>${t}</span><span aria-hidden="true">→</span></a>`).join('')}</div></section>
+<div class="warn" style="margin-top:20px"><b>¿Es para imprenta?</b> Todavía no hay logos vectoriales. El logo completo no se imprime a más de <b>6,4 cm de ancho</b>. ${lk('#/faltantes','Ver qué falta')}</div>`;
 
 V['/empeza'] = () => `
-<div class="eyebrow">Intro</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Empezá acá</h1>
-<p class="verdict long">Este centro existe para que nadie tenga que adivinar cómo se usa la marca de Salud Protegida.</p>
-<div class="prose stack" style="margin-top:24px">
-  <p>Salud Protegida es una medicina prepaga paraguaya, familiar, en funcionamiento desde 2002. La marca tiene que sonar
-     y verse como eso: cercana, clara, honesta y serena. Cuatro palabras que no son adorno — son el criterio con el que
-     se aprueba o se rechaza una pieza.</p>
-  <h3>Las tres reglas que resuelven casi todo</h3>
-  <ol class="stack" style="margin:0;padding-left:20px">
-    <li><b>El turquesa manda.</b> 60% de superficie neutra, 30% de un solo color ancla, 10% de acento. Un solo color narrativo por pieza; dos juntos, solo en los gráficos de informes internos.</li>
-    <li><b>Nunito Sans titula, Inter se lee.</b> Si el texto tiene más de una línea o termina en punto, va en Inter. Si es titular, botón o etiqueta, Nunito Sans.</li>
-    <li><b>Se habla como habla una familia.</b> Nada de "prestación", "cartilla" ni "práctica". Ante una palabra nueva: ¿la dice una familia en su casa?</li>
-  </ol>
-  <div class="note"><b>Si tenés que elegir una sola página para leer</b>, que sea
-     <a href="#/logo" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Logo y variantes</a>:
-     ahí están los once errores que aparecen una y otra vez.</div>
-
-  <h3 style="margin-top:12px">Esto está escrito para cualquiera</h3>
-  <p>No hace falta saber de diseño para usar este sitio. Todo lo que sí requiere saber de programación
-     —códigos, medidas, formatos— vive dentro de bloques plegados con la etiqueta
-     <span class="tag-tec">Para quien programa</span>. Si no es lo tuyo, pasalos de largo: la regla siempre
-     está escrita arriba, en castellano.</p>
-</div>`;
+<p class="lede prose">Salud Protegida es una medicina prepaga familiar, en Paraguay desde 2002. Lo que hagas para la marca
+  tiene que sentirse cercano, claro, honesto y sereno. Con estas tres reglas resolvés casi todo.</p>
+<div class="stack" style="margin-top:28px">
+  <div class="card regla"><div class="ej" style="background:#fff"><i style="flex:6;background:#F5F7F4"></i><i style="flex:3;background:#00BCB4"></i><i style="flex:1;background:#F5A623"></i></div>
+    <div><h2>Un color manda</h2><p>Mucho blanco, el turquesa como protagonista y apenas un toque de ámbar.</p><p>${lk('#/color','Color')}</p></div></div>
+  <div class="card regla"><div class="ej txt"><b>Tu plan, claro</b><span>Te contamos cómo usarlo, paso a paso.</span></div>
+    <div><h2>Dos tipografías</h2><p>Títulos, botones y etiquetas: Nunito Sans. Textos de lectura: Inter.</p><p>${lk('#/tipografia','Tipografía')}</p></div></div>
+  <div class="card regla"><div class="ej txt"><s>prestación</s><b>servicio</b></div>
+    <div><h2>Palabras de todos los días</h2><p>Antes de usar una palabra, preguntate si la dice una familia en su casa.</p><p>${lk('#/voz','Voz y lenguaje')}</p></div></div>
+</div>
+<p style="margin-top:24px">¿Vas a usar el logo? Mirá primero ${lk('#/logo#usos-indebidos','qué no se hace nunca')}.</p>`;
 
 V['/logo'] = () => `
-<div class="eyebrow">Logo</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Logo y variantes</h1>
-<p class="verdict">El isologotipo es el activo más valioso de la marca: si algo se cuida, es esto.</p>
+<p class="lede prose">Usá el archivo original, sin cambiarle nada. ${lk('#/descargas-logos','Descargar logos')}</p>
 
-<h2 id="versiones" style="margin-top:44px">Versiones</h2>
-<p class="prose" style="margin-top:10px">El <b>isologotipo</b> es el conjunto completo: el isotipo —el grupo humano en arco— más el texto
-  "SALUD PROTEGIDA", en dos líneas y todo en mayúsculas. Existe en cuatro colores y ninguno más.
-  <b>Cualquier variación de estos colores no está permitida.</b></p>
-<div class="grid g4" style="margin-top:16px">
-  <div class="asset"><div class="prev bg-light"><img src="${A.isologoFull}" alt="Isologotipo fullcolor"></div>
-    <div class="info"><div class="fn">Fullcolor</div><div class="mt">Por defecto. Sobre fondo claro o blanco.</div></div></div>
+<h2 id="versiones" style="margin-top:36px">Versiones</h2>
+<div class="grid g4" style="margin-top:14px">
+  <div class="asset"><div class="prev bg-light"><img src="${A.isologoFull}" alt="Isologotipo a color"></div>
+    <div class="info"><div class="fn">A color</div><div class="mt">Sobre fondo claro. Es la de siempre.</div></div></div>
   <div class="asset"><div class="prev bg-navy"><img src="${A.isologoWhite}" alt="Isologotipo blanco"></div>
     <div class="info"><div class="fn">Blanco</div><div class="mt">Sobre navy, turquesa, oscuro o foto.</div></div></div>
   <div class="asset"><div class="prev bg-light"><img src="${A.isologoNavy}" alt="Isologotipo navy"></div>
-    <div class="info"><div class="fn">Navy</div><div class="mt">Monocromo sobre claro.</div></div></div>
+    <div class="info"><div class="fn">Navy</div><div class="mt">Un solo color, sobre fondo claro.</div></div></div>
   <div class="asset"><div class="prev bg-light"><img src="${A.isologoBlack}" alt="Isologotipo negro"></div>
-    <div class="info"><div class="fn">Negro</div><div class="mt">Una sola tinta o escala de grises.</div></div></div>
+    <div class="info"><div class="fn">Negro</div><div class="mt">Impresión a una tinta.</div></div></div>
 </div>
-<div class="note" style="margin-top:16px"><b>Isologotipo o isotipo, la regla de oro:</b> si existe alguna posibilidad
-  de que quien mira no sepa quién es SP, va el isologotipo completo. El isotipo solo se usa cuando ya saben —
-  dentro de una pieza donde el logo completo ya apareció, o en espacios donde el texto no se leería.</div>
+<div class="grid g2" style="margin-top:14px">
+  <div class="card" style="display:flex;gap:18px;align-items:center"><img src="${A.isologoFull}" alt="" style="width:134px;flex:none;background:#F5F7F4;padding:8px;border-radius:var(--r-xs)"><p style="font-size:14px"><b>Logo completo.</b> Siempre que alguien pueda no saber quién es SP.</p></div>
+  <div class="card" style="display:flex;gap:18px;align-items:center"><img src="${A.isotipoTurqPrev||A.isotipoTurq}" alt="" style="width:40px;flex:none"><p style="font-size:14px"><b>Isotipo, el símbolo solo.</b> Donde el nombre ya apareció o no se leería.</p></div>
+</div>
 
-<h2 id="area-de-resguardo" style="margin-top:44px">Área de resguardo</h2>
-<p class="prose" style="margin-top:10px">También se le dice <i>el aire del logo</i>.
-  Alrededor del logo tiene que quedar espacio vacío, y ese espacio tiene una medida:
-  <b>la altura de la letra "A" del logotipo</b> — la A de SALUD, que va en mayúscula como todo el logotipo.
-  Ningún otro elemento entra ahí — ni texto, ni imagen, ni el borde de la página.</p>
-<div class="card" style="margin-top:16px;display:grid;place-items:center;padding:clamp(14px,4vw,34px);background:var(--surface-2)">
-  <div style="position:relative;padding:clamp(20px,6vw,34px);outline:1.5px dashed var(--teal);outline-offset:0;background:var(--surface);max-width:100%">
+<h2 id="area-de-resguardo" style="margin-top:44px">Espacio alrededor</h2>
+<p class="prose" style="margin-top:8px">Dejá libre, de cada lado, <b>la altura de la «A» de SALUD</b>. Ahí no entra nada.</p>
+<div class="card" style="margin-top:14px;display:grid;place-items:center;padding:clamp(14px,4vw,34px);background:#F5F7F4">
+  <div class="resg" style="position:relative;padding:clamp(20px,6vw,34px);outline:1.5px dashed #00BCB4;max-width:100%">
     <img src="${A.isologoFull}" alt="Isologotipo con su área de resguardo" style="width:min(250px,44vw);display:block">
-    <span style="position:absolute;left:8px;top:50%;transform:translateY(-50%);font-family:var(--d);font-size:10px;font-weight:800;color:var(--teal-text)">A</span>
-    <span style="position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--d);font-size:10px;font-weight:800;color:var(--teal-text)">A</span>
-    <span style="position:absolute;top:8px;left:50%;transform:translateX(-50%);font-family:var(--d);font-size:10px;font-weight:800;color:var(--teal-text)">A</span>
-    <span style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);font-family:var(--d);font-size:10px;font-weight:800;color:var(--teal-text)">A</span>
+    ${['left:8px;top:50%;transform:translateY(-50%)','right:8px;top:50%;transform:translateY(-50%)','top:8px;left:50%;transform:translateX(-50%)','bottom:8px;left:50%;transform:translateX(-50%)'].map(p=>`<span style="position:absolute;${p};font-family:var(--d);font-size:10px;font-weight:800">A</span>`).join('')}
   </div>
 </div>
 
 <h2 id="tamano-minimo" style="margin-top:44px">Tamaño mínimo</h2>
-<p class="prose" style="margin-top:10px">El isologotipo lleva dos líneas de texto adentro. Por eso su mínimo es mucho
-  más alto que el del isotipo, que no tiene texto que perder.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Pieza</th><th>Digital</th><th>Impreso</th><th>Por qué</th></tr></thead>
+  <thead><tr><th>Pieza</th><th>En pantalla</th><th>Impreso</th></tr></thead>
   <tbody>
-    <tr><td><b>Isologotipo</b></td><td class="tnum">180 px de ancho</td><td class="tnum">2,5 cm de ancho</td>
-        <td>Debajo de eso "PROTEGIDA", que es la línea más larga, deja de leerse.</td></tr>
-    <tr><td><b>Isotipo</b></td><td class="tnum">24 px de ancho</td><td class="tnum">8 mm de ancho</td>
-        <td>Es una forma sola: aguanta mucho más chico.</td></tr>
+    <tr><td><b>Logo completo</b></td><td class="tnum">180 px de ancho</td><td class="tnum">2,5 cm de ancho</td></tr>
+    <tr><td><b>Isotipo</b></td><td class="tnum">24 px de ancho</td><td class="tnum">8 mm de ancho</td></tr>
   </tbody>
 </table></div>
-<div class="warn" style="margin-top:14px"><b>Estos dos mínimos están pendientes de confirmación.</b> El manual traía un
-  solo número —72 px— para las dos piezas, y no resiste la cuenta: a 72 px de ancho el isologotipo queda en 27 px de alto,
-  con letras de unos 6 px. Los valores de arriba son la propuesta corregida; hay que validarlos con el diseñador
-  antes de tratarlos como definitivos. <b>Los 180 px miden el archivo entero</b>, que trae un margen transparente: el dibujo
-  mide 170.</div>
+<p class="lk-cap"><span class="pill p-gap">Sin confirmar</span> Usalos mientras SP define los definitivos. Los 180 px miden el archivo entero, con su margen.</p>
 
-<h2 id="usos-indebidos" style="margin-top:44px">Usos indebidos</h2>
-<p class="prose" style="margin-top:10px">Nadie deforma un logo a propósito. Se deforma porque se arrastró la esquina
-  equivocada y no se tenía la imagen del error en la cabeza. Acá está esa imagen — once veces.</p>
-<div class="wall" style="margin-top:18px">${BAD.map(badCard).join('')}</div>
+<h2 id="usos-indebidos" style="margin-top:44px">Qué no se hace nunca</h2>
+<div class="wall" style="margin-top:14px">${BAD.map(badCard).join('')}</div>
 
-<h2 id="matriz-de-uso" style="margin-top:44px">Matriz de uso</h2>
-<p class="prose" style="margin-top:10px">Qué versión va en cada lugar, sin tener que preguntar.</p>
+<h2 id="matriz-de-uso" style="margin-top:44px">Cuál va en cada lugar</h2>
 <div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Dónde</th>${MATRIX.cols.map(([c,d])=>`<th>${esc(c)}<span style="display:block;font-weight:400;text-transform:none;letter-spacing:0;font-size:11px;color:var(--faint);margin-top:2px">${esc(d)}</span></th>`).join('')}</tr></thead>
-  <tbody>${MATRIX.rows.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${badge(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+  <thead><tr><th>Dónde</th><th>Qué va</th></tr></thead>
+  <tbody>
+    <tr><td>Portada, primera aparición, cabecera, firma de correo</td><td><b>Logo completo</b></td></tr>
+    <tr><td>Pie de página o espacio chico</td><td><b>Isotipo</b></td></tr>
+    <tr><td>Foto de perfil en redes o WhatsApp</td><td><b>Perfil de redes</b></td></tr>
+    <tr><td>Pestaña del navegador o ícono de app</td><td><b>Favicon</b></td></tr>
+    <tr><td>Sobre una foto o un documento, como sello</td><td><b>Marca de agua</b></td></tr>
+    <tr><td>Impresión de más de 6,4 cm de ancho</td><td><span class="pill p-gap">Falta archivo</span></td></tr>
+  </tbody>
 </table></div>
-<p style="margin-top:12px;font-size:13px;color:var(--muted)">
-  <span class="pill p-gap">Falta archivo</span> señala lo que hoy no se puede hacer por falta de vectoriales, no algo prohibido.</p>`;
+<details class="tech" style="margin-top:14px"><summary>Ver la tabla completa, caso por caso</summary><div class="detail-body">
+<div class="tbl-scroll"><table>
+  <thead><tr><th>Dónde</th>${MATRIX.cols.map(([c])=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
+  <tbody>${MATRIX.rows.map(r=>`<tr><td>${esc(r[0])}</td>${r.slice(1).map(v=>`<td>${badge(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+</table></div></div></details>`;
 
 V['/color'] = () => `
 <div class="focus-crumb">Diseñar / Color</div>
-<div class="focus-intro"><h1>Color</h1><p>Una base tranquila, un color que ordena y un acento que guía. El turquesa identifica a SP; el texto siempre tiene que poder leerse.</p></div>
+<div class="focus-intro"><h1>Color</h1><p>El turquesa identifica a SP. El texto siempre se tiene que poder leer.</p></div>
 <div class="focus-layout">
-<section class="focus-panel"><div class="eyebrow">La regla en una pieza</div><h2>Dejá que una cosa se destaque.</h2><p>60% neutro · 30% de un color ancla · 10% de acento. No combines dos colores narrativos.</p>
-<div class="color-example"><div class="eyebrow">Ejemplo de aplicación</div><h3>Una marca cercana,<br>clara y serena.</h3><p>Inter para leer. Nunito Sans para titular. Un solo botón conduce al siguiente paso.</p><a href="#/color#que-color-va-en-el-texto">Ver cómo se aplica →</a></div><p class="focus-caption">El turquesa claro acompaña. El navy titula. El turquesa profundo permite leer el texto blanco del botón.</p></section>
-<section class="focus-panel"><div class="eyebrow">Para usar ahora</div><h2>Los colores principales</h2><p>Copiá el código para pantalla. Para imprimir, abrí los valores de tinta.</p><div class="primary-swatches"><div class="primary-swatch"><div class="primary-chip" style="background:#00BCB4" aria-hidden="true"></div><div><b>Turquesa SP</b><small>Identidad y acentos</small></div><button class="copy" data-copy="#00BCB4" aria-label="Copiar #00BCB4, Turquesa SP">#00BCB4<span>Copiar código</span></button></div>
+<section class="focus-panel"><div class="eyebrow">La regla en una pieza</div><h2>Un color manda</h2><p>60% neutro, 30% de un solo color y 10% de acento.</p>
+<div class="color-example"><div class="eyebrow">Ejemplo de aplicación</div><h3>Una marca cercana,<br>clara y serena</h3><p>Mucho aire, un título navy y un solo botón lleno.</p><a href="#/color#que-color-va-en-el-texto">Ver cómo se aplica →</a></div></section>
+<section class="focus-panel"><div class="eyebrow">Para usar ahora</div><h2>Los colores principales</h2><div class="primary-swatches"><div class="primary-swatch"><div class="primary-chip" style="background:#00BCB4" aria-hidden="true"></div><div><b>Turquesa SP</b><small>Identidad y acentos</small></div><button class="copy" data-copy="#00BCB4" aria-label="Copiar #00BCB4, Turquesa SP">#00BCB4<span>Copiar código</span></button></div>
 <div class="primary-swatch"><div class="primary-chip" style="background:#003B71" aria-hidden="true"></div><div><b>Azul marino SP</b><small>Títulos y color ancla</small></div><button class="copy" data-copy="#003B71" aria-label="Copiar #003B71, Azul marino SP">#003B71<span>Copiar código</span></button></div>
 <div class="primary-swatch"><div class="primary-chip" style="background:#1D1D1B" aria-hidden="true"></div><div><b>Negro SP</b><small>Texto</small></div><button class="copy" data-copy="#1D1D1B" aria-label="Copiar #1D1D1B, Negro SP">#1D1D1B<span>Copiar código</span></button></div></div>
-<a class="focus-action" download="SP_Paleta.zip" href="${A.zipPal}">Descargar paleta ↓</a><div class="warn" style="margin-top:18px"><b>¿La pieza va a imprenta?</b> El HEX es para pantalla. Usá CMYK o Pantone para evitar que el color salga distinto. <a href="#/color#nucleo" style="text-decoration:underline">Ver valores de tinta</a>.</div></section></div>
+<a class="focus-action" download="SP_Paleta.zip" href="${A.zipPal}">Descargar paleta ↓</a><div class="warn" style="margin-top:18px"><b>¿La pieza va a imprenta?</b> Usá CMYK o Pantone, no el código de pantalla. <a href="#/color#nucleo" style="text-decoration:underline">Ver valores de tinta</a>.</div></section></div>
+<section class="focus-panel" style="margin-top:24px"><h2 id="que-color-va-en-el-texto">Qué color va en el texto</h2>
+<p style="font-size:16px"><b>Gris o navy.</b> Si querés turquesa, el 900. El turquesa 500 es para fondos y detalles, no para texto.</p>
+<!-- Las dos tarjetas son claras en los dos temas: la muestra es sobre blanco. -->
+<div class="grid g2" style="margin-top:16px">
+  <div class="card demo" style="background:#fff;border-color:#E1E9E9"><div class="eyebrow" style="color:#006B66">Así sí</div>
+    <div style="font:800 21px/1.25 var(--d);color:#003B71;margin-top:8px">Elegí con tranquilidad</div>
+    <p style="color:#3D3D3D;font-size:16px;margin-top:6px">Te contamos cómo funciona tu plan, <b style="color:#006B66">paso a paso</b>.</p></div>
+  <div class="card demo" style="background:#fff;border-color:#E1E9E9"><div class="eyebrow" style="color:#A81E12">Así no</div>
+    <div style="font:800 21px/1.25 var(--d);color:#00BCB4;margin-top:8px">Elegí con tranquilidad</div>
+    <p style="color:#00BCB4;font-size:16px;margin-top:6px">Te contamos cómo funciona tu plan, paso a paso.</p></div>
+</div>
+<div class="grid g4 pares" style="margin-top:16px">${swatch('Gris, para leer','#3D3D3D')}${swatch('Navy, para títulos','#003B71')}${swatch('Turquesa 900','#006B66')}${swatch('Turquesa del botón','#007D77','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Con texto blanco</div>')}</div>
+</section>
 <div class="focus-details">
 <details class="tech"><summary>Para imprenta</summary><div class="detail-body"><h2 id="nucleo" style="margin-top:44px">Núcleo</h2>
-<p class="prose" style="margin-top:10px">Tres colores sostienen la marca. Son los únicos con equivalencia de imprenta
-  definida: si una pieza va a papel, estos son los valores que se le pasan al impresor.</p>
-<div class="note" style="margin-top:14px"><b>Los tres códigos, y para qué es cada uno.</b>
-  El <b>HEX</b> (<span class="mono">#00BCB4</span>) es para pantalla: web, redes, presentaciones.
-  El <b>CMYK</b> es para imprenta — el papel no mezcla luz sino tinta, así que necesita otros números.
-  El <b>Pantone</b> es una tinta ya preparada: se lo dás al impresor cuando el color tiene que salir
-  idéntico siempre, como en un cartel o un folleto grande.
-  <b>Mandar un HEX a la imprenta es la forma más común de que el turquesa salga distinto.</b></div>
+<p class="prose" style="margin-top:10px">Son los únicos con valores de tinta definidos.</p>
+<p class="prose" style="margin-top:8px"><b>CMYK</b> para imprimir. <b>Pantone</b> si el color tiene que salir siempre idéntico, como en un cartel.</p>
 <div class="grid g3" style="margin-top:16px">
   ${swatch('Turquesa SP','#00BCB4','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Pantone 3262 C<br>C84 M0 Y39 K0</div>')}
   ${swatch('Azul Marino SP','#003B71','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Pantone 541 C<br>C100 M76 Y33 K22</div>')}
   ${swatch('Negro SP','#1D1D1B','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Process Black C<br>C0 M0 Y0 K100</div>')}
 </div>
-<div class="note" style="margin-top:16px"><b>La regla 60-30-10.</b> 60% de superficie neutra, 30% de un solo color ancla,
-  10% de acento. El ámbar es solo acento: un detalle que llama la atención, nunca un botón ni el fondo de una sección grande. Si domina visualmente, está mal usado. El botón es siempre turquesa profundo (<span class="mono">#007D77</span>).</div>
 
 </div></details>
 <details class="tech"><summary>Escalas y colores de apoyo</summary><div class="detail-body"><h2 id="escalas" style="margin-top:44px">Escalas</h2>
@@ -743,19 +755,15 @@ V['/color'] = () => `
 </div>
 
 <h2 id="en-pantalla" style="margin-top:44px">En pantalla</h2>
-<p class="prose" style="margin-top:10px">El turquesa de la marca no aguanta texto blanco encima: da 2,37:1. Por eso los botones y los enlaces
-  de una pantalla van en un turquesa más oscuro, el <b>turquesa profundo</b>. El de la marca sigue siendo el que predomina en fondos y detalles.</p>
+<p class="prose" style="margin-top:10px">El texto blanco no se lee sobre el turquesa de la marca (2,37:1). Los botones y los enlaces van en <b>turquesa profundo</b>.</p>
 <div class="grid g3" style="margin-top:16px">
   ${swatch('Turquesa profundo','#007D77','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">Botones y enlaces. Con blanco, 5,0:1</div>')}
   ${swatch('Turquesa profundo al pasar','#00615C','<div style="font-size:11.5px;color:var(--muted);margin-top:3px">El botón con el mouse encima. Con blanco, 7,33:1</div>')}
 </div>
-<p class="prose" style="margin-top:14px;font-size:14.5px">Son solo para pantalla: todavía no tienen equivalencia de imprenta.
-  Cómo se usan está en <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</p>
+<p class="prose" style="margin-top:14px;font-size:14.5px">Solo para pantalla: no tienen valores de tinta. Ver <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</p>
 
 <h2 id="narrativas" style="margin-top:44px">Narrativas</h2>
-<p class="prose" style="margin-top:10px">Tres colores más, cada uno con un territorio propio. <b>No son acentos genéricos</b>
-  y va uno solo por pieza: reemplazan al turquesa como ancla solo dentro de su contexto. La única excepción son los
-  gráficos de informes internos, donde cada serie necesita su color (ver
+<p class="prose" style="margin-top:10px">Reemplazan al turquesa solo en su tema, y <b>va uno solo por pieza</b>. La excepción: los gráficos de informes internos (ver
   <a href="#/presentaciones#color-en-los-datos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Color en los datos</a>).</p>
 <div class="stack" style="margin-top:16px">
   <div><div class="eyebrow" style="margin-bottom:8px">Sage — bienestar y prevención</div><div class="grid g4">
@@ -767,76 +775,14 @@ V['/color'] = () => `
 </div>
 
 </div></details>
-<details class="tech"><summary>Qué color va en el texto</summary><div class="detail-body"><h2 id="que-color-va-en-el-texto" style="margin-top:44px">Qué color va en el texto</h2>
-<p class="verdict" style="margin-top:12px">El turquesa sirve para pintar, no para escribir.</p>
-<p class="prose" style="margin-top:14px">Un color puede quedar hermoso como fondo y ser ilegible como letra.
-  Pasa siempre: alguien escribe un titular en turquesa <i>porque es el color de la marca</i>, y lo vuelve
-  imposible de leer para quien tiene sesenta años, para quien mira el celular al sol o para quien ve poco.
-  Mirá la diferencia:</p>
-
-<!-- Estas dos tarjetas son una isla CLARA a proposito: la demostracion es sobre
-     fondo blanco. Por eso los colores van fijos y no por token — si siguieran el
-     tema, en oscuro quedarian con texto claro sobre blanco (ilegible). -->
-<div class="grid g2" style="margin-top:16px">
-  <div class="card demo" style="background:#fff;border-color:#E1E9E9">
-    <div class="eyebrow" style="color:#A81E12">Así no</div>
-    <p style="color:#00BCB4;font-size:17px;margin-top:8px">Tu plan cubre las urgencias las 24 horas,
-      todos los días del año, en toda la red de prestadores.</p>
-    <p style="font-size:12.5px;color:#5D6A6A;margin-top:10px">Turquesa sobre blanco. Se despega menos
-      de la mitad de lo necesario.</p>
-  </div>
-  <div class="card demo" style="background:#fff;border-color:#E1E9E9">
-    <div class="eyebrow" style="color:#006B66">Así sí</div>
-    <p style="color:#3D3D3D;font-size:17px;margin-top:8px">Tu plan cubre las urgencias las 24 horas,
-      todos los días del año, en toda la red de prestadores.</p>
-    <p style="font-size:12.5px;color:#5D6A6A;margin-top:10px">El mismo texto en gris de cuerpo.
-      El turquesa sigue estando en la marca, en los botones y en los fondos.</p>
-  </div>
-</div>
-
-<h3 style="margin-top:32px">La regla, en dos listas</h3>
-<div class="grid g2" style="margin-top:12px">
-  <div class="card">
-    <div class="eyebrow" style="color:var(--teal-text)">Para escribir texto, usá</div>
-    <ul style="margin:10px 0 0;padding-left:18px;font-size:14.5px">
-      <li><b>Gris de cuerpo</b> <span class="mono">#3D3D3D</span> — el que se usa por defecto</li>
-      <li><b>Navy</b> <span class="mono">#003B71</span> — títulos y textos con peso</li>
-      <li><b>Turquesa 900</b> <span class="mono">#006B66</span> — cuando querés que se lea turquesa</li>
-      <li>Los tonos <b>700 y 900</b> de Sage, Lavender y Terracota</li>
-      <li><b>Blanco</b> sobre navy o sobre turquesa 900 <span class="mono">#006B66</span>; nunca sobre turquesa 500.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="eyebrow" style="color:var(--no)">Nunca para texto</div>
-    <ul style="margin:10px 0 0;padding-left:18px;font-size:14.5px">
-      <li><b>Turquesa 500</b> <span class="mono">#00BCB4</span> — es color de fondo y de detalle; el botón va en turquesa profundo</li>
-      <li><b>Ámbar 500 y 700</b> — son acento, nunca botón ni texto</li>
-      <li>Los tonos <b>500</b> de Sage, Lavender y Terracota</li>
-      <li>Cualquier tono <b>50, 100 o 200</b> — son fondos</li>
-    </ul>
-  </div>
-</div>
-<div class="note" style="margin-top:16px"><b>Atajo mental:</b> los números altos (700, 900) son para
-  <b>escribir</b>. Los del medio (500) son para <b>pintar</b>. Los bajos (50, 100, 200) son <b>fondos</b>.</div>
-
-<div class="warn" style="margin-top:16px"><b>Dos recomendaciones del manual anterior estaban mal</b>, y quedan
-  corregidas acá:
-  <ul style="margin:8px 0 0;padding-left:19px">
-    <li>El manual decía usar <b>turquesa 700</b> para texto sobre fondo turquesa claro. No se lee bien.
-        Va <b>turquesa 900</b>.</li>
-    <li>Decía usar <b>ámbar 700</b> para texto sobre fondo ámbar claro. Tampoco se lee. Ahí el texto va en
-        <b>gris de cuerpo</b>: el sistema no tiene todavía un ámbar suficientemente oscuro para escribir.</li>
-  </ul></div>
-
-<details class="tech" style="margin-top:24px">
-  <summary><span class="tag-tec">Para quien programa</span> Los números, uno por uno</summary>
-  <div style="padding:16px 0 4px">
-    <p class="prose" style="font-size:14.5px">La medida se llama <b>ratio de contraste</b> y la fija una norma
-      internacional (WCAG). Va de <span class="mono">1:1</span> —texto del mismo color que el fondo, invisible— a
-      <span class="mono">21:1</span>, negro puro sobre blanco puro. Un párrafo normal necesita al menos
-      <b>4,5:1</b> para aprobar el nivel AA; <b>7:1</b> aprueba AAA. Un titular grande (24 px o más) se conforma
-      con 3:1. Los pares ya están calculados: no hace falta recalcularlos por pieza.</p>
-    <div class="tbl-scroll" style="margin-top:14px"><table>
+<details class="tech"><summary>Más combinaciones de texto y fondo</summary><div class="detail-body">
+<ul class="prose lista">
+  <li><b>Texto blanco:</b> sobre navy, turquesa 900 o el turquesa del botón.</li>
+  <li><b>Sobre turquesa claro:</b> turquesa 900. <b>Sobre ámbar claro:</b> gris.</li>
+  <li><b>Sage, Lavender y Terracota:</b> los tonos 700 y 900 sirven para texto; el 500, no.</li>
+  <li><b>Ámbar:</b> nunca para texto ni para botones.</li></ul>
+<p class="lk-cap">El contraste mínimo es 4,5:1, o 3:1 en títulos de 24 px o más.</p>
+<div class="tbl-scroll" style="margin-top:14px"><table>
       <thead><tr><th>Texto</th><th>Sobre</th><th>Ratio</th><th>Párrafo</th><th>Título grande</th></tr></thead>
       <tbody>${CONTRAST.map(c=>`<tr>
         <td><span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${c.fgh};border:1px solid var(--line);vertical-align:-1px;margin-right:7px"></span>${esc(c.fg)}</td>
@@ -844,27 +790,21 @@ V['/color'] = () => `
         <td>${c.cuerpo==='✗'?'<span class="pill p-no">No usar</span>':`<span class="pill p-ok">${c.cuerpo}</span>`}</td>
         <td>${c.grande==='✗'?'<span class="pill p-no">No usar</span>':`<span class="pill p-mid">${c.grande}</span>`}</td></tr>`).join('')}
       </tbody>
-    </table></div>
-  </div>
-</details></div></details>
+    </table></div></div></details>
 </div>`;
 
 V['/tipografia'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Tipografía</h1>
-<p class="verdict long">Dos tipografías, una regla: Nunito Sans titula, Inter se lee.</p>
-<p class="lede prose">Si el texto tiene más de una línea o termina en punto, va en Inter. Si es un titular, un botón o una
-  etiqueta corta, va en Nunito Sans. No hay una tercera familia.</p>
+<p class="lede prose">Títulos, botones y etiquetas: <b style="font-family:var(--d)">Nunito Sans</b>. Textos de lectura: <b>Inter</b>. No hay una tercera. ${lk('#/descargas-tipografias','Descargar')}</p>
 
 <div class="grid g2" style="margin-top:26px">
-  <div class="card"><div class="eyebrow">Display</div>
+  <div class="card"><div class="eyebrow">Títulos</div>
     <div style="font-family:var(--d);font-weight:800;font-size:44px;color:var(--ink);letter-spacing:-.025em;margin:10px 0 4px">Nunito Sans</div>
-    <p style="font-size:14px;color:var(--muted)">Títulos, títulos de tarjeta, botones, etiquetas en mayúscula, navegación
-      y cifras grandes. Siempre en peso 600 o más.</p></div>
+    <p style="font-size:14px;color:var(--muted)">También botones, etiquetas, menús y cifras grandes. Siempre en peso 600 o más.</p></div>
   <div class="card"><div class="eyebrow">Lectura</div>
     <div style="font-family:var(--t);font-weight:600;font-size:44px;color:var(--ink);letter-spacing:-.022em;margin:10px 0 4px">Inter</div>
-    <p style="font-size:14px;color:var(--muted)">Párrafos, bajadas, descripciones, listas, citas, tablas, metadatos,
-      notas al pie y estados vacíos.</p></div>
+    <p style="font-size:14px;color:var(--muted)">Párrafos, listas, tablas y notas al pie. Si tiene más de una línea o termina en punto, va en Inter.</p></div>
 </div>
 
 <h2 style="margin-top:44px">Escala</h2>
@@ -882,28 +822,16 @@ V['/tipografia'] = () => `
   </tbody>
 </table></div>
 
-<p class="prose" style="margin-top:14px"><b>Ningún título termina en punto.</b> Las preguntas conservan su signo, y las bajadas y los párrafos, su punto.
-  La escala de arriba es para documentos y piezas; en una web los títulos crecen más: ver
+<p class="prose" style="margin-top:14px"><b>Ningún título termina en punto.</b> Las preguntas conservan su signo.
+  Esta escala es para documentos y piezas. Para una web, ver
   <a href="#/pantallas#titulos-y-textos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Títulos y textos</a>.</p>
 
-<div class="note" style="margin-top:20px"><b>La trampa más común:</b> un texto en negrita a 14 px dentro de un párrafo
-  <i>parece</i> una etiqueta, pero es cuerpo. Va en <b>Inter SemiBold</b>, no en Nunito Sans. La display aparece recién
-  desde tamaño de título.</div>
-
-<h2 style="margin-top:44px">Las dos son libres</h2>
-<p class="prose" style="margin-top:10px">Nunito Sans e Inter están bajo <b>SIL Open Font License</b>: se pueden
-  usar, incrustar en una web y repartir sin pagar nada. Eso es justamente lo que permite que este centro exista
-  — podés bajarlas acá mismo y no hay ningún trámite de por medio.</p>
-<div class="note" style="margin-top:14px"><b>No hace falta una tercera.</b> Si una pieza parece necesitar otra
-  tipografía, casi siempre lo que falta es jerarquía: un tamaño más, un peso más, o más aire. Antes de sumar una
-  familia, preguntá.</div>`;
+<p class="prose" style="margin-top:10px"><b>Negrita dentro de un párrafo:</b> Inter SemiBold, no Nunito Sans.</p>`;
 
 V['/voz'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Escribir</div>
 <h1>Voz y lenguaje</h1>
-<p class="verdict long">Escribimos en el idioma del cliente, no en la jerga del rubro.</p>
-<p class="lede prose">SP habla como el médico de familia que te conoce: cálido, directo, claro, empático.
-  Nunca frío como un hospital, nunca insistente como un vendedor.</p>
+<p class="lede prose">SP habla como el médico de familia que te conoce: con calidez, claro y sin vueltas.</p>
 
 <h2 style="margin-top:38px">Palabras que no usamos</h2>
 <div class="tbl-scroll" style="margin-top:14px"><table>
@@ -929,20 +857,16 @@ V['/voz'] = () => `
     <b>Ante la duda, usted.</b></p></div>
 </div>
 
-<h2 style="margin-top:38px">El patrón que resuelve el miedo</h2>
-<p class="prose" style="margin-top:10px">Frente a algo que puede preocupar, el orden es siempre el mismo:
-  <b>(1)</b> reconocer que puede preocupar, <b>(2)</b> explicar qué es y por qué, <b>(3)</b> decir qué pasa después.
-  Y en cualquier escenario negativo —un reclamo, un rechazo, un error— <b>primero se valida la frustración</b>,
-  antes de explicar, defender o proponer.</p>
+<h2 style="margin-top:38px">Cuando algo puede preocupar</h2>
+<p class="prose" style="margin-top:10px"><b>1.</b> Reconocé que puede preocupar. <b>2.</b> Explicá qué es y por qué. <b>3.</b> Decí qué pasa después.
+  Si hay un reclamo, un rechazo o un error, <b>primero reconocé la molestia</b> y después explicá.</p>
 
-<div class="warn" style="margin-top:20px"><b>Lo que no está en esta página.</b> Qué puede prometer SP hoy frente a lo que
-  todavía está en camino, la política sobre competidores y los registros de voz completos son material interno.
-  Si estás produciendo una pieza y necesitás esa definición, pedila — no la deduzcas.</div>`;
+<div class="warn" style="margin-top:20px"><b>¿Vas a prometer algo en nombre de SP?</b> Consultá antes qué se puede decir. No lo deduzcas.</div>`;
 
 V['/formatos'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Escribir</div>
 <h1>Cifras, fechas y plata</h1>
-<p class="verdict long">Escribimos como se escribe en Paraguay. Una cifra con formato importado delata que la pieza no se hizo acá.</p>
+<p class="verdict long">Como se escribe en Paraguay.</p>
 <div class="tbl-scroll" style="margin-top:26px"><table>
   <thead><tr><th>Qué</th><th>Así</th><th>Nunca</th></tr></thead>
   <tbody>
@@ -983,256 +907,176 @@ const icoCard = ([n,use,size]) => `
       <a class="dl" download="SP_Icono_${n}.svg" href="${icoSrc(n)}">Descargar</a></div></div>`;
 
 V['/iconos'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Recursos</div>
 <h1>Íconos</h1>
-<p class="verdict long">Los íconos de SP están dibujados a mano, todos por la misma mano, y cada uno tiene que ganarse su lugar.</p>
-<p class="lede prose">Trazo blanco, repasado, sobre una mancha turquesa que no es un círculo perfecto. El trazo no cierra
-  del todo a propósito: se nota que lo hizo una persona. Son los mismos en el sitio de clientes y en las presentaciones,
-  y funcionan igual sobre fondo claro, navy o turquesa, porque traen su propia base.</p>
-
-<div class="grid g3" style="margin-top:22px">
-  <div class="asset"><div class="prev bg-light"><div class="ico-row"><img src="${icoSrc('Red')}" alt=""><img src="${icoSrc('Megafono')}" alt=""><img src="${icoSrc('Uno')}" alt=""></div></div>
-    <div class="info"><div class="fn">Sobre fondo claro</div></div></div>
-  <div class="asset"><div class="prev bg-navy"><div class="ico-row"><img src="${icoSrc('Red')}" alt=""><img src="${icoSrc('Megafono')}" alt=""><img src="${icoSrc('Uno')}" alt=""></div></div>
-    <div class="info"><div class="fn">Sobre navy</div></div></div>
-  <div class="asset"><div class="prev bg-teal"><div class="ico-row"><img src="${icoSrc('Red')}" alt=""><img src="${icoSrc('Megafono')}" alt=""><img src="${icoSrc('Uno')}" alt=""></div></div>
-    <div class="info"><div class="fn">Sobre turquesa</div></div></div>
-</div>
-
-<h2 id="la-regla" style="margin-top:44px">La regla</h2>
-<ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
-  <li><b>Se usan tal cual vienen.</b> No se recolorean, no se les saca la mancha y no se les cambia el grosor del
-      trazo. La mancha es lo que los hace funcionar en cualquier fondo.</li>
-  <li><b>Siempre al lado de un texto, nunca solos.</b> El ícono acompaña; lo que dice, lo dice el texto.</li>
-  <li><b>Se ganan su lugar.</b> Van cuando ubican (la pauta, el feed, la red médica), cuando numeran (los pasos o los
-      hallazgos de un informe) o cuando le dan calidez a una lista. En un botón que ya dice «Guía Médica», sobran.</li>
-  <li><b>No se mezclan con íconos de librería</b> como Lucide, Material o Font Awesome. Al lado de estos se nota que
-      son de otra mano.</li>
-  <li><b>Las señales de uso quedan simples.</b> Las flechas, la cruz de cerrar, la lupa, el logo de WhatsApp y el
-      teléfono de urgencias no llevan mancha ni trazo a mano.</li>
-</ul>
-
-<h2 id="tamanos" style="margin-top:44px">Tamaños</h2>
-<div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Dónde</th><th>Tamaño</th><th>Nota</th></tr></thead>
-  <tbody>
-    <tr><td><b>Pantalla</b><br><span style="color:var(--muted)">web, app, correo</span></td><td class="tnum">40 a 60 px</td><td>Es el tamaño en el que los usa el sitio. Medido: los que tienen más detalle se empastan a 24 px.</td></tr>
-    <tr><td><b>Presentación</b><br><span style="color:var(--muted)">lienzo de 1920 × 1080</span></td><td class="tnum">56 a 112 px</td><td>Siempre al lado de un título o de una línea de texto.</td></tr>
-    <tr><td><b>Impresión</b></td><td>—</td><td>El SVG se agranda sin perder nitidez, pero falta definir el color de la mancha en CMYK.
-      <span class="pill p-gap" style="margin-left:4px">Pendiente</span></td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="si-ninguno-sirve" style="margin-top:44px">Si ninguno sirve</h2>
-<p class="prose" style="margin-top:10px">Se le pide a SP. El ícono nuevo se dibuja con la misma mano, en un cuadro de
-  48 × 48 y con trazos que no cierran perfecto. Después se prueba en su lugar y a su tamaño real, y recién ahí entra al
-  set para todos. <b>No se dibuja afuera</b>: aunque se parezca, es otra mano, y en un año habría dos estilos.</p>
-<div class="note" style="margin-top:14px"><b>Así entró el 4.</b> El 06/10/2026 una presentación necesitó numerar cuatro
-  decisiones y solo había tres números. Se dibujó el 4, se probó al lado del 1, el 2 y el 3, y entró al set.</div>
-
-<h2 id="el-set-completo" style="margin-top:44px">El set completo</h2>
-<div class="packrow" style="margin-top:14px">
-  <div class="pack"><div class="t">Los 26 íconos</div><div class="s">En SVG, con nombres canónicos y un léeme con la regla.</div>
+<p class="lede prose">Dibujados a mano, listos para cualquier fondo. Usalos tal cual vienen.</p>
+<div class="packrow" style="margin-top:20px">
+  <div class="pack"><div class="t">Los 26 íconos</div><div class="s">En SVG.</div>
     <a class="dl" download="SP_Iconos_Pack.zip" href="${A.zipIconos}">Descargar · ${kb(A.zipIconosSize)}</a></div>
 </div>
-<h3 style="margin-top:28px">Para informes y presentaciones</h3>
+<div class="grid g3" style="margin-top:16px">
+  ${['light','navy','teal'].map(f=>`<div class="asset"><div class="prev bg-${f}"><div class="ico-row">${['Red','Megafono','Uno'].map(n=>`<img src="${icoSrc(n)}" alt="">`).join('')}</div></div></div>`).join('')}
+</div>
+
+<h2 id="la-regla" style="margin-top:36px">Cómo se usan</h2>
+<ul class="prose" style="margin:12px 0 0;padding-left:20px;display:grid;gap:8px">
+  <li><b>No los cambies:</b> ni el color, ni la mancha, ni el trazo.</li>
+  <li><b>Siempre con un texto al lado.</b> Si el texto ya se entiende solo, como en un botón, el ícono sobra.</li>
+  <li><b>No los mezcles</b> con íconos de otra colección.</li>
+  <li><b>Flechas, cruz, lupa, WhatsApp y urgencias</b> van simples, sin mancha.</li>
+</ul>
+<p id="tamanos" class="prose" style="margin-top:14px"><b>Tamaño:</b> 40 a 60 px en pantalla y 56 a 112 px en una presentación. Para imprenta falta definir el color. <span class="pill p-gap">Pendiente</span></p>
+<p id="si-ninguno-sirve" class="prose" style="margin-top:10px"><b>¿Ninguno sirve?</b> Pedíselo a SP. No lo dibujes por tu cuenta.</p>
+
+<h2 id="el-set-completo" style="margin-top:44px">Todos los íconos</h2>
+<h3 style="margin-top:18px">Para informes y presentaciones</h3>
 <div class="grid g4" style="margin-top:12px">${ICONOS_INF.map(icoCard).join('')}</div>
 <h3 style="margin-top:28px">Del sitio de clientes</h3>
 <div class="grid g4" style="margin-top:12px">${ICONOS_SITIO.map(icoCard).join('')}</div>
-<p style="margin-top:14px;font-size:13px;color:var(--muted)">«Para qué» es el uso más común, no el único: un ícono sirve
-  donde lo que dibuja ayude a ubicar.</p>
 
 <details class="tech" style="margin-top:24px">
   <summary><span class="tag-tec">Para quien programa</span> Cómo están hechos</summary>
-  <div style="padding:16px 0 4px" class="prose">
-    <ul style="margin:0;padding-left:18px;font-size:14.5px" class="stack">
-      <li>Cada dibujo vive en un cuadro de <span class="mono">48 × 48</span>; el archivo trae
-          <span class="mono">width</span> y <span class="mono">height</span> de 96.</li>
-      <li>La mancha es <span class="mono">#007D77</span>, el turquesa profundo de los botones: ver <a href="#/color#en-pantalla" style="color:var(--teal-text);text-decoration:underline">Color</a>.
-          El trazo blanco sobre ella da <b>5,0:1</b>.</li>
-      <li>El repasado es el mismo trazo dibujado dos veces: la segunda al 45 % de opacidad, corrida un píxel y apenas girada.</li>
-      <li>La fuente es <span class="mono">app/components/iconos-sp.js</span> del sitio de clientes, y en la web se ponen con su
-          componente <span class="mono">IconoSP</span>. Los SVG de este centro salen de ese archivo: si se agrega un ícono allá,
-          se regenera acá.</li>
-    </ul>
-  </div>
+  <div class="detail-body"><ul style="margin:0;padding-left:18px;font-size:14.5px;display:grid;gap:8px">
+      <li>Dibujo de <span class="mono">48 × 48</span>, con <span class="mono">width</span> y <span class="mono">height</span> de 96.</li>
+      <li>Mancha <span class="mono">#007D77</span>; el trazo blanco encima da 5,0:1.</li>
+      <li>El repasado es el mismo trazo dos veces: el segundo al 45 %, corrido un píxel y apenas girado.</li>
+      <li>En el sitio de clientes se ponen con el componente <span class="mono">IconoSP</span>.</li>
+  </ul></div>
 </details>`;
 
 /* Pantallas y web (29/12/2026). Tres estados y nada más: REGLA (la decidió SP), OBS (se
    midió en el sitio de clientes; nadie la aprobó como regla) y PROP (idea sin decidir).
    Lo que se mide se vuelve a medir cuando el sitio cambia: la fecha está en la página. */
 const REGLA='<span class="pill p-ok">Regla</span>', OBS='<span class="pill p-mid">Observado</span>', PROP='<span class="pill p-gap">Propuesto</span>';
-const lk=(h,t)=>`<a href="${h}" style="color:var(--teal-text);font-weight:600;text-decoration:underline">${t}</a>`;
 
 V['/pantallas'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Pantallas y web</h1>
-<p class="verdict long">En una pantalla de SP, cada color, cada sombra y cada movimiento avisan algo. Lo que no avisa nada, sobra.</p>
-<p class="lede prose">Vale para una web, una landing o cualquier pantalla que se arme para SP. Sale de medir el sitio de clientes en el
-  navegador el 29/12/2026: ocho páginas y una nota del blog, a 390 y a 1280 px de ancho.</p>
+<p class="lede prose">Para armar una web, una landing o cualquier pantalla de SP. Sale de medir el sitio de clientes el 29/12/2026.</p>
+<p id="como-leer-esta-pagina" class="lk-cap" style="line-height:2.1">${REGLA} se cumple &nbsp; ${OBS} así está hoy el sitio, sin aprobar &nbsp; ${PROP} idea sin decidir, consultá antes</p>
 
-<h2 id="como-leer-esta-pagina" style="margin-top:44px">Cómo leer esta página</h2>
-<div class="stack" style="margin-top:14px">
-  <div>${REGLA} La decidió SP. Se cumple.</div>
-  <div>${OBS} Así está hecho hoy el sitio. Sirve de referencia, pero nadie lo aprobó como regla.</div>
-  <div>${PROP} Es una idea sin decidir. No la apliques sin consultar.</div>
-</div>
-<div class="note" style="margin-top:16px"><b>Qué se comprobó y qué no.</b> Se midieron colores, contraste, esquinas, sombras, tamaños y movimiento.
-  No se probó con personas: que algo esté bien construido no demuestra que se entienda mejor.</div>
-
-<h2 id="direccion-creativa" style="margin-top:44px">Dirección creativa</h2>
-<p class="prose" style="margin-top:10px">${REGLA} <b>La claridad es la base y el trazo a mano es el acento.</b></p>
+<h2 id="direccion-creativa" style="margin-top:36px">Dirección creativa</h2>
+<p class="prose" style="margin-top:8px">${REGLA} <b>La claridad es la base y el trazo a mano es el acento.</b> El trazo no arregla una pantalla confusa.</p>
 <div class="grid g2" style="margin-top:14px">
   <div class="scr"><div style="font-family:var(--d);font-weight:800;font-size:25px;line-height:1.2;color:#003B71">Sabé qué te cubre <span style="color:#007D77">antes de necesitarlo</span></div>
-    <div class="corta" style="font-size:30px;color:#003B71;margin-top:18px">0<i style="font-size:15px">/persona/año</i></div>
-    <p style="margin-top:14px;font-size:14px"><b>La base.</b> Fondo blanco, títulos en navy, un solo botón turquesa y el dato como protagonista.</p></div>
+    <p style="margin-top:14px;font-size:14px"><b>La base.</b> Fondo blanco, título navy y un solo botón lleno.</p></div>
   <div class="scr"><div style="font-family:var(--d);font-weight:800;font-size:25px;line-height:1.2;color:#003B71">Sabé qué te cubre <span style="position:relative;display:inline-block;padding-bottom:9px">antes de necesitarlo<svg viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:100%;height:11px"><path d="M3 8C46 2 96 3 138 6c28 2 52 1 79-3M20 10.500C70 7 130 8 190 9" fill="none" stroke="#00BCB4" stroke-width="3" stroke-linecap="round"/></svg></span></div>
-    <p style="margin-top:18px;font-size:14px"><b>El acento.</b> El mismo trazo de los íconos, para darle calidez a una pantalla que ya se entiende sin él.</p></div>
+    <p style="margin-top:14px;font-size:14px"><b>El acento.</b> El trazo de los íconos, para dar calidez.</p></div>
 </div>
-<ul class="prose stack" style="margin:16px 0 0;padding-left:20px">
-  <li>${REGLA} <b>Primero se resuelve la claridad.</b> El trazo no arregla una pantalla confusa.</li>
-  <li>${PROP} <b>Un solo trazo por pantalla</b>, además de los íconos. Falta verlo aplicado antes de fijarlo.</li>
-  <li>${PROP} <b>Nada de trazo en urgencias, precios ni contratos.</b> Ahí el tono es serio.</li>
-</ul>
-<p class="lk-cap">El subrayado es una muestra de la idea. Todavía no hay un archivo para descargar.</p>
+<p class="lk-cap">${PROP} Un solo trazo por pantalla, además de los íconos, y ninguno en urgencias, precios ni contratos. El subrayado es una muestra: todavía no hay archivo.</p>
 
 <h2 id="color-en-pantalla" style="margin-top:44px">Color en pantalla</h2>
-<p class="prose" style="margin-top:10px">${REGLA} Cada color dice una sola cosa, siempre la misma.</p>
+<p class="prose" style="margin-top:8px">${REGLA} Cada color dice una sola cosa.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Color</th><th>Qué dice</th><th>Cómo se usa</th></tr></thead>
+  <thead><tr><th>Color</th><th>Qué dice</th><th>Código</th></tr></thead>
   <tbody>
-    <tr><td><span class="scr-pt" style="background:#007D77"></span><b>Turquesa profundo</b></td><td>Se puede tocar, o está incluido</td><td>Botones y enlaces: <span class="mono">#007D77</span>. Sobre fondo menta (<span class="mono">#E6F7F6</span>), el texto va en <span class="mono">#00695F</span>.</td></tr>
-    <tr><td><span class="scr-pt" style="background:#00BCB4"></span><b>Turquesa SP</b></td><td>Es la marca</td><td>Detalles y acentos. Nunca con texto blanco encima.</td></tr>
-    <tr><td><span class="scr-pt" style="background:#003B71"></span><b>Navy</b></td><td>Esto es un título</td><td>Títulos de página y de sección sobre claro. Las secciones oscuras van en <span class="mono">#002A52</span>.</td></tr>
-    <tr><td><span class="scr-pt" style="background:#F8F1DE"></span><b>Dorado</b></td><td>Acá hay una oportunidad</td><td>Texto <span class="mono">#7A5F10</span> sobre <span class="mono">#F8F1DE</span>. Nunca para decir que algo falta.</td></tr>
-    <tr><td><span class="scr-pt" style="background:#5F6D6C"></span><b>Gris</b></td><td>Es un estado neutro</td><td>Texto <span class="mono">#5F6D6C</span> sobre <span class="mono">#F4F5F6</span>.</td></tr>
-    <tr><td><span class="scr-pt" style="background:#E11900"></span><b>Rojo</b></td><td>Es una urgencia</td><td>Para nada más: ni errores de cobertura, ni ofertas, ni avisos.</td></tr>
+    <tr><td><span class="scr-pt" style="background:#007D77"></span><b>Turquesa profundo</b></td><td>Se puede tocar, o está incluido</td><td class="mono">#007D77</td></tr>
+    <tr><td><span class="scr-pt" style="background:#00BCB4"></span><b>Turquesa SP</b></td><td>Es la marca. Solo detalles y fondos, nunca con texto blanco</td><td class="mono">#00BCB4</td></tr>
+    <tr><td><span class="scr-pt" style="background:#003B71"></span><b>Navy</b></td><td>Es un título</td><td class="mono">#003B71</td></tr>
+    <tr><td><span class="scr-pt" style="background:#F8F1DE"></span><b>Dorado</b></td><td>Hay una oportunidad. Nunca que algo falta</td><td class="mono">#7A5F10 sobre #F8F1DE</td></tr>
+    <tr><td><span class="scr-pt" style="background:#5F6D6C"></span><b>Gris</b></td><td>Es un estado neutro</td><td class="mono">#5F6D6C sobre #F4F5F6</td></tr>
+    <tr><td><span class="scr-pt" style="background:#E11900"></span><b>Rojo</b></td><td>Es una urgencia, y nada más</td><td class="mono">#E11900</td></tr>
   </tbody>
 </table></div>
-<p class="prose" style="margin-top:14px">${REGLA} <b>Los planes no tienen color propio.</b> Todos van en turquesa profundo: ni bronce, ni plata, ni oro.</p>
+<p class="prose" style="margin-top:12px">${REGLA} Los planes no tienen color propio: todos van en turquesa profundo.</p>
 
 <h2 id="botones" style="margin-top:44px">Botones</h2>
 <div class="grid g2" style="margin-top:14px">
   <div class="scr"><div class="scr-row"><button type="button" class="scr-btn">Simulá tu plan</button><button type="button" class="scr-btn sec">Escribinos</button></div></div>
   <div class="scr navy"><div class="scr-row"><button type="button" class="scr-btn">Simulá tu plan</button><button type="button" class="scr-btn claro">Buscá tu médico</button></div></div>
 </div>
-<p class="lk-cap">Son muestras: se pueden tocar para ver cómo responden, pero no llevan a ningún lado.</p>
-<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
-  <li>${REGLA} <b>El botón lleno es turquesa profundo con texto blanco.</b> Con el mouse encima se oscurece a <span class="mono">#00615C</span>, nunca se aclara.</li>
-  <li>${OBS} <b>El segundo botón va con borde</b>, sin relleno turquesa, para que no compita con el primero. El color del borde todavía cambia de una página a otra.</li>
-  <li>${REGLA} <b>No lleva sombra ni ícono</b> si el texto ya dice lo que hace. Una flecha a la derecha sí.</li>
-  <li>${REGLA} <b>Para ir al simulador hay un solo texto: «Simulá tu plan».</b> No se inventan variantes en cada pieza. En la tarjeta de un plan va «Ver mi precio», porque la persona ya eligió cuál.</li>
-  <li>${OBS} Los botones principales miden entre 44 y 56 px de alto, salvo en la cabecera de la computadora, donde miden 40.</li>
+<ul class="prose" style="margin:14px 0 0;padding-left:20px;display:grid;gap:8px">
+  <li>${REGLA} El principal va lleno, en turquesa profundo con texto blanco. Al pasar el mouse se oscurece.</li>
+  <li>${REGLA} Sin sombra. Sin ícono, salvo una flecha a la derecha.</li>
+  <li>${REGLA} Para ir al simulador dice siempre «Simulá tu plan». En la tarjeta de un plan, «Ver mi precio».</li>
+  <li>${OBS} El segundo va solo con borde. Los principales miden de 44 a 56 px de alto; en la cabecera de la computadora, 40.</li>
 </ul>
 
 <h2 id="esquinas" style="margin-top:44px">Esquinas</h2>
-<p class="prose" style="margin-top:10px">${REGLA} La esquina se elige por lo que la pieza es, no por gusto. Son cinco y no hay otras.</p>
+<p class="prose" style="margin-top:8px">${REGLA} Cinco medidas, según lo que la pieza es.</p>
 <div class="scr" style="margin-top:14px"><div class="grid g4">
   ${[['10px','10','Etiqueta, miniatura'],['12px','12','Botón, campo'],['16px','16','Aviso, tarjeta chica'],['20px','20','Tarjeta grande, tabla'],['999px','Cápsula','Filtro, círculo']].map(([r,n,u])=>`<div><div class="scr-esq" style="border-radius:${r}">${n}</div><div style="font-size:13px;margin-top:7px">${u}</div></div>`).join('')}
 </div></div>
-<p class="prose" style="margin-top:12px;font-size:14.5px">${OBS} En Chrome y Edge el sitio dibuja una esquina de curva más suave. En los demás navegadores queda la esquina redondeada común, con estas medidas.</p>
 
 <h2 id="sombra-y-toque" style="margin-top:44px">Sombra y toque</h2>
-<p class="prose" style="margin-top:10px">${REGLA} La sombra dice «esto se toca» o «esto se abrió encima». Lo que solo informa no lleva.
-  Es la regla para pantallas; en un impreso no hay nada que tocar.</p>
+<p class="prose" style="margin-top:8px">${REGLA} La sombra avisa que algo se toca o se abrió encima. Lo que solo informa no lleva.</p>
 <div class="scr gris" style="margin-top:14px"><div class="grid g3">
-  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.06),0 3px 10px rgba(0,27,52,.05)"><b>Se toca</b>Una tarjeta, una lista, el buscador</div>
-  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.12),0 2px 6px rgba(0,27,52,.05)"><b>Es un control</b>Una opción para elegir. La elegida queda plana</div>
+  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.06),0 3px 10px rgba(0,27,52,.05)"><b>Se toca</b>Una tarjeta, una lista</div>
+  <div class="scr-som" style="box-shadow:0 1px 2px rgba(0,27,52,.12),0 2px 6px rgba(0,27,52,.05)"><b>Es un control</b>Una opción para elegir</div>
   <div class="scr-som" style="box-shadow:0 10px 40px rgba(0,27,52,.18)"><b>Se abrió encima</b>Un menú, una explicación</div>
 </div></div>
-<ul class="prose stack" style="margin:16px 0 0;padding-left:20px">
-  <li>${REGLA} <b>Al apretar, el botón se hunde apenas</b> (al 97%) y una tarjeta entera, un poco menos (al 98%). Uno deshabilitado no se mueve.</li>
-  <li>${REGLA} <b>Una fila de una lista se oscurece</b> en vez de achicarse, porque achicada se despega de sus vecinas.</li>
-  <li>${REGLA} <b>Sobre navy no hay sombra:</b> no se ve. Lo que se toca se distingue por un fondo más claro y un borde.</li>
-  <li>${REGLA} <b>El toque dura menos de un tercio de segundo</b> y se apaga si la persona pidió menos movimiento en su aparato.</li>
-</ul>
-
-<h2 id="titulos-y-textos" style="margin-top:44px">Títulos y textos</h2>
-<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
-  <li>${REGLA} <b>Ningún título termina en punto.</b> Las preguntas conservan su signo.</li>
-  <li>${REGLA} <b>Los títulos de página y de sección van en navy</b>, y en blanco sobre fondo oscuro. Una parte del título puede ir en turquesa para dar énfasis.</li>
-  <li>${REGLA} <b>Una etiqueta se gana su lugar</b> si da un veredicto («Incluida»), dice un estado («En camino») o ubica («Para asegurados»). Si repite el título de al lado, se saca.</li>
-</ul>
-<div class="tbl-scroll" style="margin-top:16px"><table>
+<div class="stack" style="margin-top:14px;gap:12px">
+${fold('Cómo responde al tocar',`<ul class="prose lista">
+  <li>${REGLA} El botón se hunde al 97% y una tarjeta, al 98%. Uno deshabilitado no se mueve.</li>
+  <li>${REGLA} La fila de una lista se oscurece en vez de achicarse. La opción elegida queda plana.</li>
+  <li>${REGLA} Sobre navy no hay sombra: va un fondo más claro y un borde.</li>
+  <li>${REGLA} Dura menos de un tercio de segundo y se apaga si la persona pidió menos movimiento.</li></ul>`)}
+${fold('Títulos y textos',`<ul class="prose lista">
+  <li>${REGLA} Ningún título termina en punto. Las preguntas conservan su signo.</li>
+  <li>${REGLA} Los títulos van en navy, o en blanco sobre fondo oscuro. Una parte puede ir en turquesa.</li>
+  <li>${REGLA} Una etiqueta va solo si da un veredicto («Incluida»), un estado («En camino») o ubica («Para asegurados»).</li></ul>
+<div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>${OBS} Tamaño en el sitio</th><th>Celular, 390 px</th><th>Computadora, 1280 px</th></tr></thead>
   <tbody>
     <tr><td><b>Título de la página</b></td><td class="tnum">30 a 44 px</td><td class="tnum">30 a 50 px; 76 en la portada</td></tr>
     <tr><td><b>Título de sección</b></td><td class="tnum">24 a 30 px</td><td class="tnum">26 a 42 px</td></tr>
-    <tr><td><b>Título chico dentro de una sección</b></td><td class="tnum">15 a 19 px</td><td class="tnum">15 a 19 px</td></tr>
-  </tbody>
-</table></div>
-
-<h2 id="datos-que-se-escanean" style="margin-top:44px">Datos que se escanean</h2>
-<p class="prose" style="margin-top:10px">${REGLA} Una tabla no se lee, se recorre con la vista. Ahí va la <b>forma corta</b>: la cifra con su unidad,
-  separadas por barras. Lo que se lee de corrido va en oraciones.</p>
+    <tr><td><b>Título chico</b></td><td class="tnum">15 a 19 px</td><td class="tnum">15 a 19 px</td></tr>
+  </tbody></table></div>`)}
+${fold('Datos que se escanean',`<p class="prose">${REGLA} En una tabla va la forma corta: la cifra con su unidad, separadas por barras. En una explicación, una oración.</p>
 <div class="scr" style="margin-top:14px;overflow-x:auto"><table>
   <thead><tr><th>Dónde</th><th>Se escribe</th></tr></thead>
   <tbody>
     <tr><td>En una tabla o una tarjeta</td><td><span class="corta">0<i>/persona/año</i></span></td></tr>
     <tr><td>En una explicación</td><td>Cada persona puede usarlo 0 veces al año.</td></tr>
-  </tbody>
-</table></div>
+  </tbody></table></div>
 <p class="lk-cap">El 0 marca el lugar de la cifra. No es un dato de cobertura: esos salen siempre de SP.</p>
-<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
-  <li>${REGLA} <b>Una fila, una pregunta.</b> Todas las columnas contestan lo mismo y con la misma unidad.</li>
-  <li>${REGLA} <b>Lo que cambia la decisión va a la vista;</b> lo que la amplía, a un toque. Ninguna sorpresa grande queda solo en el contrato.</li>
-  <li>${REGLA} <b>La forma corta lleva su versión hablada</b> para quien usa lector de pantalla: «0 por persona al año».</li>
-  <li>${OBS} Una palabra con <span style="border-bottom:1.5px dotted var(--teal-text)">subrayado de puntos</span> tiene explicación. En el celular se toca; en la computadora alcanza con pasar el mouse.</li>
-  <li>${OBS} En el celular los planes van en tarjetas, una debajo de la otra. La tabla de varias columnas queda solo donde cada celda es un dato corto.</li>
-</ul>
-
-<h2 id="cabecera-y-fondos" style="margin-top:44px">Cabecera y fondos</h2>
-<ul class="prose stack" style="margin:14px 0 0;padding-left:20px">
-  <li>${REGLA} <b>La cabecera tiene dos pisos:</b> una franja navy con Urgencias y su teléfono, y debajo una barra blanca con el logo y el menú. Es la misma en todas las páginas.</li>
-  <li>${REGLA} <b>En el celular va el isotipo al centro.</b> Al bajar, la barra se esconde y la franja de Urgencias queda siempre a la vista.</li>
-  <li>${REGLA} <b>El sitio es solo claro.</b> No hay una versión oscura diseñada.</li>
-  <li>${REGLA} <b>El logo no va sobre una pastilla ni una placa</b> para salvar el contraste. Si no se ve, cambia el fondo entero y va la versión que corresponde: ver ${lk('#/logo#versiones','Versiones')}.</li>
-  <li>${REGLA} <b>Un texto usado como textura de fondo se pinta con transparencia</b>, no con un gris parecido al fondo: hay celulares que oscurecen la página solos, y ese gris queda blanco sobre negro.</li>
-</ul>
-
-<h2 id="lo-que-falta-decidir" style="margin-top:44px">Lo que falta decidir</h2>
-<p class="prose" style="margin-top:10px">Acá este centro y el sitio no dicen lo mismo, o falta una regla. Hasta que SP decida, vale «Mientras tanto».</p>
+<ul class="prose lista" style="margin-top:14px">
+  <li>${REGLA} En una fila, todas las columnas contestan lo mismo y con la misma unidad.</li>
+  <li>${REGLA} Lo que cambia la decisión va a la vista; lo que la amplía, a un toque. Ninguna sorpresa grande queda solo en el contrato.</li>
+  <li>${REGLA} La forma corta lleva su versión hablada para lectores de pantalla: «0 por persona al año».</li>
+  <li>${OBS} Una palabra con <span style="border-bottom:1.5px dotted var(--teal-text)">subrayado de puntos</span> abre una explicación.</li>
+  <li>${OBS} En el celular los planes van en tarjetas, una debajo de la otra.</li></ul>`)}
+${fold('Cabecera y fondos',`<ul class="prose lista">
+  <li>${REGLA} La cabecera es la misma en todas las páginas: una franja navy con Urgencias y su teléfono, y una barra blanca con el logo y el menú.</li>
+  <li>${REGLA} En el celular va el isotipo al centro. Al bajar, la barra se esconde y Urgencias queda a la vista.</li>
+  <li>${REGLA} El sitio es solo claro.</li>
+  <li>${REGLA} El logo no va sobre una pastilla ni una placa. Si no se ve, cambia el fondo entero y va ${lk('#/logo#versiones','la versión que corresponde')}.</li>
+  <li>${REGLA} Un texto usado como textura se pinta con transparencia, no con un gris: algunos celulares oscurecen la página y ese gris queda blanco sobre negro.</li></ul>`)}
+${fold('Lo que falta decidir',`<p class="prose">Hasta que SP decida, vale «Mientras tanto».</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Tema</th><th>Mientras tanto</th><th>Este centro</th><th>${OBS} El sitio</th><th>${PROP}</th></tr></thead>
+  <thead><tr><th>Tema</th><th>Mientras tanto</th><th>${OBS} El sitio</th><th>${PROP}</th></tr></thead>
   <tbody>
-    <tr><td><b>Mínimo del isologotipo</b></td><td>Usá 180 px o más</td><td>180 px de ancho, sin confirmar</td><td>124 px de dibujo en la cabecera de la computadora. En este centro, 180 px de archivo son 170 de dibujo</td><td>Elegir entre 125, 150 y 180 px de dibujo, mirándolos</td></tr>
-    <tr><td><b>Tamaño de los títulos</b></td><td>Tomá los rangos de ${lk('#/pantallas#titulos-y-textos','esta página')}</td><td>28 px el H1 y 22 el H2</td><td>De 30 a 76 px y de 15 a 42</td><td>Una escala propia para pantallas, con seis tamaños</td></tr>
-    <tr><td><b>Tamaño de los íconos</b></td><td>Usá 40 px o más</td><td>40 a 60 px</td><td>30 px en una lista de la página de planes</td><td>Sumar un uso chico, solo para los dibujos simples</td></tr>
-    <tr><td><b>Lo que se toca con el dedo</b></td><td>Usá 44 px o más</td><td>Sin regla</td><td>De 44 px para arriba en los botones principales; hay filtros de 36 a 42</td><td>44 px de alto como mínimo en todo control</td></tr>
-    <tr><td><b>Marca de foco</b><br><span style="color:var(--muted)">para quien navega con teclado</span></td><td>No la saques nunca</td><td>Sin regla</td><td>La que trae cada navegador</td><td>Una marca propia, visible sobre blanco y sobre navy</td></tr>
-  </tbody>
-</table></div>
-
-<details class="tech" style="margin-top:24px">
+    <tr><td><b>Mínimo del logo</b></td><td>180 px de archivo o más (170 de dibujo)</td><td>124 px de dibujo en la cabecera de la computadora</td><td>Elegir entre 125, 150 y 180 px de dibujo</td></tr>
+    <tr><td><b>Tamaño de los títulos</b></td><td>Los rangos de ${lk('#/pantallas#titulos-y-textos','esta página')}</td><td>De 30 a 76 px el principal y de 15 a 42 los demás. Este centro dice 28 y 22</td><td>Una escala para pantallas, con seis tamaños</td></tr>
+    <tr><td><b>Tamaño de los íconos</b></td><td>40 px o más</td><td>30 px en una lista</td><td>Un uso chico, solo para los dibujos simples</td></tr>
+    <tr><td><b>Lo que se toca con el dedo</b></td><td>44 px o más</td><td>Hay filtros de 36 a 42</td><td>44 px de alto como mínimo</td></tr>
+    <tr><td><b>Marca de foco</b><br><span style="color:var(--muted)">para quien navega con teclado</span></td><td>No la saques nunca</td><td>La de cada navegador</td><td>Una propia, visible sobre blanco y navy</td></tr>
+  </tbody></table></div>`)}
+<details class="tech">
   <summary><span class="tag-tec">Para quien programa</span> Los valores y cómo se midió</summary>
-  <div style="padding:16px 0 4px">
-    <p class="prose" style="font-size:14.5px">Todos los valores están en <a class="dl" style="margin:0 4px" download="SP_Tokens_Pantalla.css" href="${A.cssPant}">SP_Tokens_Pantalla.css · ${kb(A.cssPantSize)}</a>
-      con los mismos nombres que usa el sitio.</p>
+  <div class="detail-body">
+    <p class="prose" style="font-size:14.5px">Todos los valores, con los nombres que usa el sitio: <a class="dl" style="margin:0 4px" download="SP_Tokens_Pantalla.css" href="${A.cssPant}">SP_Tokens_Pantalla.css · ${kb(A.cssPantSize)}</a></p>
     <div class="tbl-scroll" style="margin-top:14px"><table>
-      <thead><tr><th>Uso</th><th>Texto</th><th>Fondo</th><th>Ratio</th></tr></thead>
+      <thead><tr><th>Uso</th><th>Texto</th><th>Fondo</th><th>Contraste</th></tr></thead>
       <tbody>${[['Botón','#FFFFFF','#007D77','5,0:1'],['Botón al pasar','#FFFFFF','#00615C','7,33:1'],['Texto sobre menta','#00695F','#E6F7F6','5,96:1'],['Turquesa profundo sobre menta','#007D77','#E6F7F6','4,52:1 · pasa raspando'],['Oportunidad','#7A5F10','#F8F1DE','5,37:1'],['Estado neutro','#5F6D6C','#F4F5F6','4,94:1'],['Acento claro sobre navy','#80DDD8','#002A52','9,12:1']].map(([a,b,c,d])=>`<tr><td>${a}</td><td class="mono">${b}</td><td class="mono">${c}</td><td class="tnum">${d}</td></tr>`).join('')}</tbody>
     </table></div>
-    <ul class="prose stack" style="margin:14px 0 0;padding-left:18px;font-size:14.5px">
-      <li>Los valores se leyeron ya calculados por el navegador (Chromium), no del código. El hundido, el cambio al pasar el mouse y la cabecera que se esconde se probaron en vivo.</li>
-      <li>El contraste se midió a 390 y a 1280 px: no apareció ningún texto por debajo del mínimo. Quedan sin medir los que van sobre una foto o un degradado.</li>
-      <li>La esquina suave es <span class="mono">corner-shape:squircle</span> con el radio multiplicado por 1,8, dentro de <span class="mono">@supports</span>.</li>
-      <li>Una excepción al fondo claro: Samsung Internet en modo oscuro. Ahí el sitio pinta la barra entera de navy con el logo blanco. Está en el código; no se probó en un teléfono en esta medición.</li>
-      <li>El toque dura <span class="mono">.12s</span> y se apaga con <span class="mono">prefers-reduced-motion</span>. No se probó en Safari, en Firefox ni en un teléfono real.</li>
+    <ul class="prose lista" style="margin-top:14px;font-size:14.5px">
+      <li>Ocho páginas y una nota del blog, a 390 y 1280 px, leídas en Chromium. No se probó con personas, ni en Safari, Firefox o un teléfono real. Falta medir el texto sobre fotos y degradados.</li>
+      <li>En Chrome y Edge la esquina es más suave: <span class="mono">corner-shape:squircle</span> con el radio por 1,8, dentro de <span class="mono">@supports</span>.</li>
+      <li>El toque dura <span class="mono">.12s</span> y se apaga con <span class="mono">prefers-reduced-motion</span>.</li>
+      <li>En Samsung Internet con modo oscuro, el sitio pinta la barra de navy con el logo blanco.</li>
     </ul>
   </div>
-</details>`;
+</details>
+</div>`;
 
 V['/presentaciones'] = () => `
-<div class="eyebrow">Identidad visual</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Presentaciones</h1>
-<p class="verdict long">Una lámina de SP se entiende sola: dice su conclusión en pocas palabras, y el resto es la prueba.</p>
-<p class="lede prose">Vale para cualquier presentación que se arme para SP o en su nombre: una propuesta, un informe de
-  una campaña o de redes, una capacitación. El lienzo es 16:9, de <span class="tnum">1920 × 1080</span>. Si la armás con
-  PowerPoint, Keynote, Canva u otra herramienta, lo que se revisa es el PDF que sale de ahí.</p>
+<p class="lede prose">Una idea por lámina, en 16:9 (<span class="tnum">1920 × 1080</span>).</p>
 
-<h2 id="dos-modos" style="margin-top:44px">Dos modos: para presentar y para leer</h2>
-<p class="prose" style="margin-top:10px">Antes de armar se decide cómo se va a usar. Si se usa de las dos maneras, se arma la
-  de leer y, aparte, una versión corta para presentar.</p>
+<h2 id="dos-modos" style="margin-top:44px">Para presentar o para leer</h2>
+<p class="prose" style="margin-top:10px">Decidilo antes de armar. Si sirve para las dos cosas, hacé la de leer y una versión corta para presentar.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th></th><th>Para presentar</th><th>Para leer</th></tr></thead>
   <tbody>
@@ -1247,8 +1091,7 @@ V['/presentaciones'] = () => `
 </table></div>
 
 <h2 id="la-portada" style="margin-top:44px">La portada</h2>
-<p class="prose" style="margin-top:10px">Siempre la misma forma: el logo arriba a la izquierda y abajo el rótulo, el título y
-  el subtítulo. En un informe, el subtítulo dice el período completo: «del 1 al 31 de agosto».</p>
+<p class="prose" style="margin-top:10px">Logo arriba a la izquierda; abajo, rótulo, título y subtítulo. En un informe, el subtítulo dice el período.</p>
 <div class="grid g2" style="margin-top:16px">
   <figure style="margin:0"><div class="slide navy"><div class="bandita"></div><div class="lg">Logo blanco</div>
     <div><div class="ey">Rótulo</div><div class="tt">Título de la presentación</div><div class="st">Subtítulo, en una línea</div></div></div>
@@ -1257,9 +1100,7 @@ V['/presentaciones'] = () => `
     <div><div class="ey">Informe mensual</div><div class="tt">Instagram en agosto</div><div class="st">Pauta y feed, del 1 al 31 de agosto</div></div></div>
     <figcaption class="lk-cap"><b>Para leer:</b> fondo claro, isologotipo a color.</figcaption></figure>
 </div>
-<div class="note" style="margin-top:16px"><b>El logo va en la portada y en el cierre.</b> Adentro no: el pie lleva la fuente y
-  la página. Se usa el archivo de <a href="#/descargas-logos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Logos</a>,
-  nunca redibujado, y respetando su <a href="#/logo" style="color:var(--teal-text);font-weight:600;text-decoration:underline">tamaño mínimo</a>.</div>
+<div class="note" style="margin-top:16px"><b>El logo va en la portada y en el cierre.</b> En las demás láminas, no. Bajalo de <a href="#/descargas-logos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Logos</a>.</div>
 
 <h2 id="tipografia-y-tamanos" style="margin-top:44px">Tipografía y tamaños</h2>
 <ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
@@ -1272,8 +1113,7 @@ V['/presentaciones'] = () => `
   <li>Márgenes de 128 px. Títulos en Tipo Oración y sin punto final.</li>
 </ul>
 
-<h2 id="color-en-los-datos" style="margin-top:44px">Color en los datos</h2>
-<p class="prose" style="margin-top:10px">Un gráfico de SP puede tener más color que turquesa y azul, siempre que cada color
+<details class="tech plg"><summary><h2 id="color-en-los-datos">Color en los datos</h2></summary><div class="detail-body"><p class="prose" style="margin-top:10px">Un gráfico de SP puede tener más color que turquesa y azul, siempre que cada color
   diga algo. <b>Si se suma un color, la leyenda o el rótulo dicen qué es.</b> Todos salen de las escalas de
   <a href="#/color" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Color</a>.</p>
 
@@ -1333,11 +1173,8 @@ V['/presentaciones'] = () => `
     <p style="margin-top:12px;font-size:14px">Semáforo: verde <span class="mono">#2E7D32</span>, ámbar <span class="mono">#F5A623</span> (Ámbar-500),
       rojo <span class="mono">#C62828</span>. El verde y el rojo no son de la paleta de marca: son el semáforo clásico, a propósito, y solo viven ahí.</p>
   </div>
-</details>
-
-<h2 id="los-tipos-de-lamina" style="margin-top:44px">Los tipos de lámina</h2>
-<p class="prose" style="margin-top:10px">Una presentación se arma combinando estos tipos. Las láminas del mismo tipo comparten
-  estructura y ubicaciones: cuatro semanas de calendario son cuatro veces la misma grilla, no cuatro diseños.</p>
+</details></div></details>
+<details class="tech plg"><summary><h2 id="los-tipos-de-lamina">Los tipos de lámina</h2></summary><div class="detail-body"><p class="prose" style="margin-top:10px">Las láminas del mismo tipo usan siempre la misma estructura.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>#</th><th>Tipo</th><th>Para qué</th></tr></thead>
   <tbody>
@@ -1365,11 +1202,8 @@ V['/presentaciones'] = () => `
     <tr><td class="tnum">22</td><td><b>Hitos</b></td><td>Un plan por etapas: hasta cinco pasos, cada uno con su estado.</td></tr>
     <tr><td class="tnum">23</td><td><b>Tabla con veredicto</b></td><td>Qué hacer con cada pieza: repetir, ajustar o cambiar el enfoque, con su porqué.</td></tr>
   </tbody>
-</table></div>
-
-<h2 id="que-grafico-para-que" style="margin-top:44px">Qué gráfico para qué</h2>
-<p class="prose" style="margin-top:10px">La forma se elige por lo que se quiere mostrar, no por costumbre.</p>
-<div class="tbl-scroll" style="margin-top:14px"><table>
+</table></div></div></details>
+<details class="tech plg"><summary><h2 id="que-grafico-para-que">Qué gráfico para qué</h2></summary><div class="detail-body"><div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Si querés mostrar…</th><th>Usá</th><th>Cómo</th></tr></thead>
   <tbody>
     <tr><td>Cómo cambió algo entre dos períodos</td><td><b>Barras agrupadas</b></td><td>El período anterior en Navy-200 y el actual en color; el número arriba de cada barra y el cambio en porcentaje arriba de cada grupo.</td></tr>
@@ -1385,11 +1219,8 @@ V['/presentaciones'] = () => `
   </tbody>
 </table></div>
 <div class="warn" style="margin-top:16px"><b>No van:</b> torta ni dona (el ojo compara mal ángulos), gráficos con dos escalas,
-  barras de colores sin leyenda, líneas que unen piezas sueltas (dibujan una tendencia que no existe) ni números sin su base.</div>
-
-<h2 id="informes-con-datos" style="margin-top:44px">Informes con datos</h2>
-<p class="prose" style="margin-top:10px">Un informe lindo con la base equivocada convence más rápido que uno feo, y nadie revisa
-  lo que se ve bien. Por eso un buen diseño no alcanza: los números se tienen que poder seguir.</p>
+  barras de colores sin leyenda, líneas que unen piezas sueltas (dibujan una tendencia que no existe) ni números sin su base.</div></div></details>
+<details class="tech plg"><summary><h2 id="informes-con-datos">Informes con datos</h2></summary><div class="detail-body"><p class="prose" style="margin-top:10px">Los números se tienen que poder seguir hasta su fuente.</p>
 <ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
   <li><b>Cada cifra lleva su fuente y su período</b> en el pie, y una etiqueta en palabra:
       <b>Medido</b>, <b>Supuesto</b>, <b>Inferencia</b> o <b>Proyección</b>.</li>
@@ -1403,10 +1234,8 @@ V['/presentaciones'] = () => `
   <li><b>La jerga se traduce:</b> tablero (no <i>scorecard</i>), tasa de interacción (no <i>engagement</i>), las que menos
       rindieron (no <i>underperformers</i>), qué le pedimos a la persona (no <i>CTA</i>).</li>
   <li><b>Lo que la fuente no entrega se marca «no disponible»</b>, nunca se completa sin decirlo.</li>
-</ul>
-
-<h2 id="antes-de-entregar" style="margin-top:44px">Antes de entregar</h2>
-<ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
+</ul></div></details>
+<details class="tech plg"><summary><h2 id="antes-de-entregar">Antes de entregar</h2></summary><div class="detail-body"><ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
   <li><b>Revisá el PDF exportado</b>, página por página, no el archivo de origen. Las viñetas que salen como texto, los
       títulos partidos letra por letra o una fuente que no es Nunito Sans ni Inter aparecen recién ahí.</li>
   <li><b>Las partes suman el total</b> y cada variación se recalcula desde la base.</li>
@@ -1417,26 +1246,19 @@ V['/presentaciones'] = () => `
       <a href="#/agencias" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Para agencias</a>.</li>
   <li><b>El nombre del archivo</b> sigue la convención:
       <span class="mono">AAAAMMDD_SP_Presentacion_16x9-[concepto]-[canal]_v[n]</span>.</li>
-</ul>
-
-<div class="warn" style="margin-top:26px"><b>Falta la plantilla de PowerPoint.</b> El formato está escrito acá, pero todavía no
-  hay un archivo <span class="mono">.potx</span> que lo traiga armado. Mientras tanto, se arma con estas reglas, los
-  <a href="#/iconos" style="font-weight:600;text-decoration:underline">íconos</a> y las dos tipografías.
-  Está pedida en <a href="#/faltantes" style="font-weight:600;text-decoration:underline">Qué falta y qué llegó</a>.
+</ul></div></details>
+<div class="warn" style="margin-top:26px"><b>Falta la plantilla de PowerPoint.</b> Por ahora se arma con estas reglas.
   <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>`;
 
 V['/descargas-logos'] = () => `
-<div class="eyebrow">Descargas</div>
+<div class="eyebrow">Recursos</div>
 <h1>Logos</h1>
-<p class="lede prose">Bajá el paquete completo, o el archivo suelto que necesites. Todos son PNG en RGB.</p>
+<p class="lede prose">El paquete completo o el archivo que necesites.</p>
 <div class="packrow" style="margin-top:22px">
   <div class="pack"><div class="t">Paquete completo</div><div class="s">Los 18 archivos, con nombres canónicos y un léeme.</div>
     <a class="dl" download="SP_Logos_Pack.zip" href="${A.zipLogos}">Descargar · ${kb(A.zipLogosSize)}</a></div>
 </div>
-<div class="warn" style="margin-top:18px"><b>Para imprenta todavía no hay nada.</b> Estos archivos son
-  imágenes de pantalla: al agrandarlos se pixelan. Falta el logo en <b>formato vectorial</b> —el que se agranda
-  sin perder nitidez, y que además trae los colores en CMYK, los de tinta—. Mientras tanto, el isologotipo
-  <b>no debe imprimirse a más de 6,4 cm de ancho</b>.</div>
+<div class="warn" style="margin-top:18px"><b>Son para pantalla.</b> Todavía no hay logos vectoriales. El logo completo <b>no se imprime a más de 6,4 cm de ancho</b>.</div>
 <h2 style="margin-top:38px">Archivos</h2>
 <div class="grid g3" style="margin-top:16px">
   ${ASSETS_LOGOS.map(([k,fn,fmt,dim,bg,use])=>`
@@ -1445,23 +1267,20 @@ V['/descargas-logos'] = () => `
       <div class="mt"><span class="fmt">${fmt}</span><span class="tnum">${dim}</span><span class="tnum">${kb(A[k+'Size'])}</span></div>
       <div style="font-size:12.5px;color:var(--muted);margin-top:6px">${esc(use)}</div>
       <a class="dl" download="${fn}" href="${A[k]}">Descargar</a></div></div>`).join('')}
-</div>
-<p style="margin-top:14px;font-size:13px;color:var(--muted)">La versión blanca se previsualiza sobre navy y los archivos
-  con fondo propio sobre damero, para que se vea qué trae cada uno realmente.</p>`;
+</div>`;
 
 
 V['/descargas-tipografias'] = () => `
-<div class="eyebrow">Descargas</div>
+<div class="eyebrow">Recursos</div>
 <h1>Tipografías</h1>
-<p class="verdict long">Las dos tipografías de la marca son libres: podés usarlas, incrustarlas y repartirlas.</p>
+<p class="lede prose">Son libres: podés usarlas y repartirlas sin pedir permiso.</p>
 <div class="packrow" style="margin-top:24px">
   <div class="pack"><div class="t">Todo junto</div>
-    <div class="s">Las dos tipografías en los dos formatos: 6 archivos para instalar y 2 para la web,
-      con un léeme que explica cuál usar.</div>
+    <div class="s">6 archivos para instalar y 2 para la web.</div>
     <a class="dl" download="SP_Tipografias.zip" href="${A.zipFonts}">Descargar · ${kb(A.zipFontsSize)}</a></div>
 </div>
 <div class="grid g2" style="margin-top:22px">
-  <div class="card"><div class="eyebrow">Display · SIL OFL</div>
+  <div class="card"><div class="eyebrow">Títulos · SIL OFL</div>
     <div style="font-family:var(--d);font-weight:800;font-size:34px;color:var(--ink);margin:8px 0">Nunito Sans</div>
     <div style="font-size:13px;color:var(--muted)">Pesos 200 a 1000 en un woff2 variable. Usar de 600 para arriba.</div></div>
   <div class="card"><div class="eyebrow">Lectura · SIL OFL</div>
@@ -1469,8 +1288,6 @@ V['/descargas-tipografias'] = () => `
     <div style="font-size:13px;color:var(--muted)">Pesos 100 a 900 en un woff2 variable.</div></div>
 </div>
 <h2 style="margin-top:38px">Cuál de los dos formatos necesitás</h2>
-<p class="prose" style="margin-top:10px">Una tipografía viene en formatos distintos según dónde la vayas a usar,
-  y <b>no son intercambiables</b>: si bajás el que no es, tu computadora no lo reconoce.</p>
 <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3>Para instalar en tu computadora</h3>
     <p style="font-size:14px;color:var(--muted);margin-top:6px">Illustrator, Photoshop, InDesign, Word,
@@ -1504,24 +1321,19 @@ V['/descargas-tipografias'] = () => `
     <div><div style="font-size:13.5px;color:var(--ink);font-weight:600">${esc(d)}</div>
       <div style="font-size:11.5px;color:var(--muted);margin-top:2px" class="tnum">${esc(fn)} · ${kb(A[k+'Size'])}</div></div>
     <a class="dl" style="margin:0;flex:none" download="${fn}" href="${A[k]}">Descargar</a></div>`).join('')}
-</div>
-<div class="note" style="margin-top:20px"><b>Estas dos son las tipografías de la marca.</b> No hay una tercera,
-  y no hace falta pedir permiso para usarlas: su licencia lo permite.
-  Ver <a href="#/legal" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Uso legal de la marca</a>.</div>`;
+</div>`;
 
 V['/descargas-paleta'] = () => `
-<div class="eyebrow">Descargas</div>
-<h1>Paleta y tokens</h1>
-<p class="lede prose">La paleta lista para cargar en la herramienta que uses, para que nadie tenga que
-  copiar un código de color a mano — que es como se cuela un turquesa que no es el turquesa.</p>
+<div class="eyebrow">Recursos</div>
+<h1>Colores</h1>
+<p class="lede prose">La paleta lista para tu programa.</p>
 <div class="packrow" style="margin-top:24px">
   <div class="pack"><div class="t">Paquete de paleta</div><div class="s">Los cinco archivos juntos.</div>
     <a class="dl" download="SP_Paleta.zip" href="${A.zipPal}">Descargar · ${kb(A.zipPalSize)}</a></div>
 </div>
 <div class="grid g2" style="margin-top:20px">
   <div class="card"><h3>Muestras para Adobe</h3><p style="font-size:13.5px;color:var(--muted);margin-top:5px">
-    Se abre en Illustrator, Photoshop e InDesign y carga toda la paleta de una: nueve grupos, más los tres
-    colores del núcleo en CMYK para imprenta. <span class="mono">SP_Paleta.ase</span></p>
+    Para Illustrator, Photoshop e InDesign. Incluye los tres colores principales en CMYK. <span class="mono">SP_Paleta.ase</span></p>
     <a class="dl" download="SP_Paleta.ase" href="${A.ase}">Descargar · ${kb(A.aseSize)}</a></div>
   <div class="card"><h3>Colores para la web <span class="tag-tec">Para quien programa</span></h3>
     <p style="font-size:13.5px;color:var(--muted);margin-top:5px">Variables CSS listas para pegar:
@@ -1543,17 +1355,15 @@ V['/descargas-paleta'] = () => `
 </div>`;
 
 V['/agencias'] = () => `
-<div class="eyebrow">Terceros</div>
+<div class="eyebrow">Antes de entregar</div>
 <h1>Para agencias y proveedores</h1>
-<p class="verdict long">Si producís piezas para Salud Protegida, la marca primaria es la nuestra y la tuya no aparece.</p>
-<p class="lede prose">Esto vale para agencias de marketing, diseñadores, imprentas y productoras que trabajan por encargo
-  de SP. Es distinto del caso de un aliado comercial, que sí aparece junto a nuestra marca.</p>
+<p class="lede prose">Para quien produce piezas por encargo de SP. En la pieza va la marca de SP; la tuya no aparece.</p>
 
 <h2 style="margin-top:38px">Lo que podés hacer sin preguntar</h2>
 <ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
   <li>Usar los archivos de este centro tal cual vienen, en cualquiera de las cuatro versiones aprobadas.</li>
-  <li>Aplicar la paleta y las dos tipografías, incluyendo incrustarlas en una web que produzcas para SP.</li>
-  <li>Maquetar piezas siguiendo la matriz de uso y el área de resguardo.</li>
+  <li>Aplicar la paleta y las dos tipografías, también en una web para SP.</li>
+  <li>Armar piezas con las reglas del ${lk('#/logo','logo')}.</li>
   <li>Usar los <a href="#/iconos" style="color:var(--teal-text);font-weight:600;text-decoration:underline">íconos</a> tal
       cual vienen y armar presentaciones con el
       <a href="#/presentaciones" style="color:var(--teal-text);font-weight:600;text-decoration:underline">formato de SP</a>.</li>
@@ -1561,39 +1371,28 @@ V['/agencias'] = () => `
 
 <h2 style="margin-top:32px">Lo que necesita aprobación previa</h2>
 <ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
-  <li><b>Cualquier nombre nuevo.</b> No se inventan sub-marcas ni nombres de campaña que se lean como marca de SP.
-      Los nombres de línea todavía no existen en público y no pueden aparecer en una pieza antes de su lanzamiento.</li>
+  <li><b>Cualquier nombre nuevo.</b> Ni sub-marcas, ni líneas, ni campañas que parezcan una marca de SP.</li>
   <li><b>Poner el logo de SP al lado de otro logo</b> en una misma pieza, incluido el de tu propia agencia.</li>
-  <li><b>Afirmaciones sobre cobertura, precios o plazos.</b> Van contra la grilla vigente, no contra el borrador.</li>
+  <li><b>Afirmaciones sobre cobertura, precios o plazos.</b> Se confirman con la información vigente.</li>
   <li><b>Notas de prensa y publicaciones</b> que mencionen a SP.</li>
-  <li><b>Un ícono que no está en el set.</b> Se le pide a SP, que lo dibuja con la misma mano. No se dibuja afuera.</li>
+  <li><b>Un ícono que no está en el set.</b> Lo dibuja SP.</li>
 </ul>
 
 <h2 style="margin-top:32px">Lo que no se hace nunca</h2>
 <ul class="prose stack" style="margin:12px 0 0;padding-left:20px">
-  <li><b>Prometer lo que todavía no está funcionando.</b> Es el principio que ordena toda la comunicación de SP:
-      no se promete lo que no se puede probar.</li>
-  <li><b>Decir "el único", "el mejor", "el más grande", "el primero", "exclusivo".</b> Sin respaldo documentado y vigente,
-      una afirmación así es un riesgo — y contradice el principio de arriba.</li>
-  <li><b>Comparar con competidores nombrados.</b> Se habla de la categoría, nunca de empresas.</li>
+  <li><b>Prometer lo que todavía no está funcionando.</b></li>
+  <li><b>Decir "el único", "el mejor", "el más grande", "el primero", "exclusivo".</b> Solo con respaldo documentado y vigente.</li>
+  <li><b>Comparar con competidores nombrados.</b></li>
   <li><b>Testimonios sin consentimiento firmado</b>, ni personas reales representadas sin autorización.</li>
-  <li><b>Modificar el logo</b> de cualquier forma. La lista completa está en
-      <a href="#/logo" style="color:var(--teal-text);font-weight:600;text-decoration:underline">usos indebidos</a>.</li>
+  <li><b>Modificar el logo.</b> ${lk('#/logo#usos-indebidos','Ver los ejemplos')}.</li>
 </ul>
 
-<div class="warn" style="margin-top:26px"><b>Falta definir el circuito de aprobación.</b> A quién se le manda una pieza,
-  con cuánta anticipación y quién responde. Hasta que exista, cualquier duda va por el canal habitual con la persona
-  de SP que te contrató. <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
+<div class="warn" style="margin-top:26px"><b>Falta definir el circuito de aprobación.</b> Mientras tanto, mandá la pieza y las dudas a la persona de SP que te contrató. <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
 
-<div class="note" style="margin-top:16px"><b>Nota sobre aliados.</b> SP convive hoy con más de diez marcas aliadas en sus
-  piezas, y las reglas para maquetar eso ya están escritas: cuánto aire va entre las dos marcas, cuál va primero, qué
-  versión de SP usar según el fondo y cómo se igualan de tamaño dos logos de formas distintas. Están en
-  <a href="#/lockup" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Marca junto a otra marca</a>,
-  y no son medidas nuevas: salen del área de resguardo que este mismo centro ya publica. Maquetá con ellas — la pieza
-  igual pasa por aprobación antes de salir, como cualquiera donde el logo de SP aparece al lado de otro.</div>`;
+<p class="prose" style="margin-top:16px">¿La pieza lleva la marca de un aliado? Mirá ${lk('#/lockup','Marca junto a otra marca')}.</p>`;
 
 V['/legal'] = () => `
-<div class="eyebrow">Intro</div>
+<div class="eyebrow">Antes de entregar</div>
 <h1>Uso legal de la marca</h1>
 <p class="verdict long">Los archivos de este centro se entregan para producir piezas de Salud Protegida, y para nada más.</p>
 
@@ -1653,190 +1452,102 @@ const PEDIDO = [
 ].join('\n');
 
 V['/lockup'] = () => `
-<div class="eyebrow">Logo</div>
+<div class="eyebrow">Diseñar</div>
 <h1>Marca junto a otra marca</h1>
-<p class="verdict long">La marca de SP nunca se pega a otra. Entre las dos hay aire, y ese aire ya tiene una medida.</p>
-<p class="lede prose">SP aparece hoy al lado de una docena de marcas aliadas, y hasta ahora cada pieza lo resolvía a ojo.
-  Esta página fija las reglas. No inventa medidas nuevas: las saca de las que este mismo centro ya publica.</p>
+<p class="lede prose">SP nunca se pega a otra marca: entre las dos siempre hay aire.</p>
 
-<h2 id="la-separacion" style="margin-top:44px">La separación</h2>
-<p class="prose" style="margin-top:10px">Ya está publicado que alrededor del logo de SP tiene que quedar un espacio vacío
-  del tamaño de <b>la altura de la letra "a" del logotipo</b>, y que ahí no entra nada. Como el logotipo va todo en
-  mayúsculas —dice <span class="mono">SALUD PROTEGIDA</span>—, esa letra es <b>la "A" mayúscula</b>: la altura de la A
-  de SALUD. La otra marca también tiene su propia área de resguardo. Cuando las dos conviven hay que respetar las dos,
-  así que el espacio entre ellas es <b>la suma de ambas</b>, y nunca menos de dos A.</p>
-<div class="lk" style="margin-top:16px">
+<h2 id="la-separacion" style="margin-top:36px">La separación</h2>
+<p class="prose" style="margin-top:8px">Dejá al menos <b>dos veces la altura de la «A» de SALUD</b>. Si la otra marca pide más, respetá la suya.</p>
+<div class="lk" style="margin-top:14px">
   <img class="sp" src="${A.isologoFull}" alt="Isologotipo de Salud Protegida">
   <div class="aire" style="width:76px">2 × A</div>
   <div class="otra">Otra marca</div>
 </div>
-<p class="lk-cap"><b>Si no sabés cuánto mide la A de la otra marca</b>, usá dos veces la de SP. Pasarse de aire nunca
-  rompió una pieza; quedarse corto sí. <span style="color:var(--faint)">El diagrama marca dónde va el aire; no está
-  dibujado a escala.</span></p>
-<div class="note" style="margin-top:16px"><b>Una raya en el medio es opcional, y casi siempre sobra.</b> Si la usás, que
-  sea fina, gris, de la mitad de alto que las marcas, y que no coma el aire: va centrada dentro de ese espacio, no
-  en lugar de él.</div>
+<p class="lk-cap">El dibujo no está a escala. Si ponés una raya en el medio, que sea fina, gris y de la mitad del alto.</p>
 
 <h2 id="cual-va-primero" style="margin-top:44px">Cuál va primero</h2>
-<p class="prose" style="margin-top:10px">Manda <b>de quién es la pieza</b>, no quién es más grande ni quién pagó.
-  Si la pieza sale de SP, SP va primera —a la izquierda, o arriba si van apiladas—. Si la pieza es del aliado y SP
-  aparece como respaldo, es al revés. Dentro de una misma campaña el orden no se cambia de pieza en pieza.</p>
+<p class="prose" style="margin-top:8px">La marca dueña de la pieza, a la izquierda o arriba.</p>
 <div class="grid g2" style="margin-top:14px">
-  <div>
-    <div class="lk"><img class="sp" src="${A.isologoFull}" alt=""><div class="aire" style="width:52px">aire</div><div class="otra">Aliado</div></div>
-    <p class="lk-cap"><b>Pieza de SP.</b> La invitación, el folleto, el posteo lo hace SP.</p>
-  </div>
-  <div>
-    <div class="lk"><div class="otra">Aliado</div><div class="aire" style="width:52px">aire</div><img class="sp" src="${A.isologoFull}" alt=""></div>
-    <p class="lk-cap"><b>Pieza del aliado.</b> SP acompaña; la voz es del otro.</p>
-  </div>
+  <div><div class="lk"><img class="sp" src="${A.isologoFull}" alt=""><div class="aire" style="width:52px">aire</div><div class="otra">Aliado</div></div>
+    <p class="lk-cap"><b>La pieza es de SP</b></p></div>
+  <div><div class="lk"><div class="otra">Aliado</div><div class="aire" style="width:52px">aire</div><img class="sp" src="${A.isologoFull}" alt=""></div>
+    <p class="lk-cap"><b>La pieza es del aliado</b></p></div>
 </div>
 
 <h2 id="que-version-de-sp-usar" style="margin-top:44px">Qué versión de SP usar</h2>
-<p class="prose" style="margin-top:10px">La decide el fondo sobre el que caen las dos marcas, no el color del logo del
-  aliado. Es la misma regla de siempre, y acá se vuelve más fácil de romper porque uno mira el logo de al lado en vez
-  de mirar el fondo.</p>
-<div class="tbl-scroll" style="margin-top:14px"><table>
-  <thead><tr><th>Fondo de la pieza</th><th>Versión de SP</th><th>Archivo</th></tr></thead>
-  <tbody>
-    <tr><td>Blanco o claro</td><td><b>Fullcolor</b></td><td><span class="mono">SP_Isologotipo_Fullcolor_RGB</span></td></tr>
-    <tr><td>Navy, turquesa, oscuro o foto</td><td><b>Blanca</b></td><td><span class="mono">SP_Isologotipo_Blanco_RGB</span></td></tr>
-    <tr><td>Una sola tinta</td><td><b>Negra</b> o navy</td><td><span class="mono">SP_Isologotipo_Negro_RGB</span></td></tr>
-  </tbody>
-</table></div>
-<div class="warn" style="margin-top:14px"><b>El error más común del lockup.</b> Poner el SP fullcolor sobre un fondo de
-  color porque el logo del aliado es de color y "hace juego". Sobre fondo de color o foto va la versión blanca,
-  siempre. Si el aliado necesita su versión de color y el fondo no se lo permite, el que cambia es el fondo.</div>
+<p class="prose" style="margin-top:8px">La decide el fondo, no el color del otro logo.</p>
+<div class="grid g3" style="margin-top:14px">
+  <div class="asset"><div class="prev bg-light"><img src="${A.isologoFull}" alt=""></div><div class="info"><b>Fondo claro:</b> a color</div></div>
+  <div class="asset"><div class="prev bg-navy"><img src="${A.isologoWhite}" alt=""></div><div class="info"><b>Fondo de color, oscuro o foto:</b> blanca</div></div>
+  <div class="asset"><div class="prev bg-light"><img src="${A.isologoBlack}" alt=""></div><div class="info"><b>Una sola tinta:</b> negra o navy</div></div>
+</div>
 
-<h2 id="se-igualan-por-peso-no-por-ancho" style="margin-top:44px">Se igualan por peso, no por ancho</h2>
-<p class="prose" style="margin-top:10px">Dos logos al mismo ancho casi nunca se ven del mismo tamaño. Entre los aliados
-  de SP están <b>Punto Farma</b>, que es apaisado (${ALIADOS.find(a=>a[0]==='puntofarma')[2]} × ${ALIADOS.find(a=>a[0]==='puntofarma')[3]} px, casi seis veces
-  más ancho que alto) y <b>Billio</b>, que es vertical (${ALIADOS.find(a=>a[0]==='billio')[2]} × ${ALIADOS.find(a=>a[0]==='billio')[3]} px). Puestos al mismo ancho,
-  Billio queda enorme y Punto Farma desaparece.</p>
-<p class="prose" style="margin-top:10px">La forma que funciona: igualar <b>la altura de las letras</b>, o —si uno es un
-  símbolo y el otro un logotipo— igualar el área que ocupa cada mancha. Es a ojo, y el ojo tiene razón: si parecen del
-  mismo tamaño, están bien, aunque los números digan otra cosa.</p>
+<h2 id="se-igualan-por-peso-no-por-ancho" style="margin-top:44px">Del mismo tamaño a la vista</h2>
+<p class="prose" style="margin-top:8px">No los iguales por ancho. Igualá la altura de las letras o, si uno es un símbolo, el espacio que ocupa cada uno. Si a ojo se ven parejos, están bien.</p>
 
 <h2 id="que-no-se-hace-nunca" style="margin-top:44px">Qué no se hace nunca</h2>
-<div class="stack" style="margin-top:14px">
-  <div class="card"><b>Encerrar las dos marcas en una caja común.</b> <span style="color:var(--muted)">Un recuadro que
-    las abraza las convierte en un logo nuevo que no existe.</span></div>
-  <div class="card"><b>Achicar SP por debajo de su mínimo para que entre.</b> <span style="color:var(--muted)">El
-    isologotipo no baja de 180 px en pantalla ni de 2,5 cm impreso. Si no entra, se pasa al isotipo — que aguanta
-    hasta 24 px y 8 mm— y no se fuerza el isologotipo.</span></div>
-  <div class="card"><b>Recolorear el logo del aliado para que combine con la paleta de SP.</b> <span style="color:var(--muted)">Es
-    su marca, no la nuestra. Va con sus colores o en blanco, si el aliado tiene versión blanca.</span></div>
-  <div class="card"><b>Mezclar el orden dentro de una misma campaña.</b> <span style="color:var(--muted)">SP a la
-    izquierda en el folleto y a la derecha en el banner se lee como descuido.</span></div>
-  <div class="card"><b>Sumar tres o más marcas sin jerarquía.</b> <span style="color:var(--muted)">Una fila de logos
-    todos iguales no dice nada. Si son varios, van en una franja aparte, más chicos, con un rótulo que explique qué
-    son —y ahí SP no va en la franja: va arriba, como dueña de la pieza.</span></div>
+<div class="wall" style="margin-top:14px">
+  ${[['<span class="junto caja"><img src="'+A.isologoFull+'" alt=""><em>Aliado</em></span>','Encerrarlas en la misma caja'],
+     ['<span class="junto"><img src="'+A.isologoFull+'" alt="" style="width:38px"><em style="font-size:19px;padding:13px 16px">Aliado</em></span>','Achicar SP por debajo de su mínimo','Si no entra, va el isotipo.'],
+     ['<span class="junto"><img src="'+A.isologoFull+'" alt=""><em style="background:#00BCB4;border-color:#00BCB4;color:#003B71">Aliado</em></span>','Pintar al aliado con nuestros colores'],
+     ['<span class="junto col"><span class="junto"><img src="'+A.isologoFull+'" alt=""><em>Aliado</em></span><span class="junto"><em>Aliado</em><img src="'+A.isologoFull+'" alt=""></span></span>','Cambiar el orden en una misma campaña'],
+     ['<span class="junto" style="gap:5px"><img src="'+A.isologoFull+'" alt="" style="width:52px"><em>Uno</em><em>Dos</em><em>Tres</em></span>','Poner a SP en una fila de marcas','SP va arriba; los aliados, abajo y más chicos.']]
+    .map(([d,t,s])=>`<figure class="bad" style="margin:0"><div class="stage">${d}</div><figcaption class="cap">${t}${s?`<span>${s}</span>`:''}</figcaption></figure>`).join('')}
 </div>
-<div class="note" style="margin-top:18px"><b>Estas reglas están escritas, no acordadas.</b> Salen de las medidas que
-  este centro ya publica y de lo que se ve en las piezas de hoy, pero no pasaron todavía por el diseñador ni por los
-  aliados. Sirven para trabajar; conviene confirmarlas antes de tratarlas como definitivas.
-  <span class="pill p-gap" style="margin-left:4px">Sin confirmar</span></div>`;
+<p class="lk-cap" style="margin-top:16px"><span class="pill p-gap">Sin confirmar</span> Podés trabajar con estas reglas. Falta que las confirmen el diseñador y los aliados.</p>`;
 
 V['/red'] = () => `
-<div class="eyebrow">Red</div>
+<div class="eyebrow">Recursos</div>
 <h1>Aliados y prestadores</h1>
-<p class="verdict long">Las marcas de esta página no son de SP. Se usan para piezas donde ese aliado participa, y para nada más.</p>
-<p class="lede prose">SP trabaja con dos grupos distintos que suelen confundirse. Los <b>aliados</b> son comercios y
-  servicios donde el socio tiene descuentos. Los <b>prestadores</b> son quienes atienden: sanatorios, laboratorios,
-  centros de imágenes. Son dos listas, dos usos y dos permisos distintos.</p>
+<p class="lede prose">Estas marcas no son de SP. Usalas solo en piezas de SP donde ese aliado participa.</p>
 
-<h2 id="los-aliados" style="margin-top:44px">Los aliados</h2>
-<p class="prose" style="margin-top:10px">Doce marcas, las mismas que muestra el sitio de socios.</p>
-<div class="ally-grid" style="margin-top:16px">
-  ${ALIADOS.map(([k,n,w,h,s])=>`<div class="ally">
+<h2 id="los-aliados" style="margin-top:36px">Los aliados</h2>
+<p class="prose" style="margin-top:8px">Comercios y servicios donde el socio tiene descuentos.</p>
+<div class="ally-grid" style="margin-top:14px">
+  ${ALIADOS.map(([k,n,w,h])=>`<div class="ally">
     <div class="box"><img src="assets/aliados/${k}.webp" alt="Logo de ${esc(n)}" loading="lazy"></div>
     <div class="nm">${esc(n)}</div>
-    <div class="mt">${w} × ${h} px · ${kb(s)}</div>
+    <div class="mt">WebP · ${w} × ${h} px</div>
   </div>`).join('')}
 </div>
-<div class="packrow" style="margin-top:18px"><div class="pack">
+<div class="packrow" style="margin-top:16px"><div class="pack">
   <div class="t">Los doce logos</div>
-  <div class="s">Tal como están hoy: archivos de web. Incluye un LEEME con la advertencia de abajo.</div>
+  <div class="s">Solo para pantalla.</div>
   <a class="dl" download="SP_Aliados_Pack.zip" href="${A.zipAliados}">Descargar · ${kb(A.zipAliadosSize)}</a>
 </div></div>
-
-<div class="warn" style="margin-top:22px"><b>Ninguno de estos archivos sirve para imprenta, y el número lo dice.</b>
-  Miden entre ${Math.min(...ALIADOS.map(a=>a[2]))} y ${Math.max(...ALIADOS.map(a=>a[2]))} píxeles de ancho: a 300 dpi son
-  entre <b>${cmPrint(Math.min(...ALIADOS.map(a=>a[2])))} y ${cmPrint(Math.max(...ALIADOS.map(a=>a[2])))} cm</b>. El más chico, Billio, tiene
-  ${ALIADOS.find(a=>a[0]==='billio')[2]} píxeles de ancho — dos milímetros impresos. Alcanzan para una franja de logos en una
-  web y para nada más. Para cualquier pieza impresa hay que pedirle a cada aliado su archivo vectorial.
-  <span class="pill p-gap" style="margin-left:4px">Bloqueante para imprenta</span></div>
-
-<div class="note" style="margin-top:16px"><b>Sobre el permiso.</b> SP usa estas marcas por el acuerdo comercial que
-  tiene con cada aliado, y en la práctica el permiso es tácito: hay contrato de trabajo conjunto y a los aliados
-  suele gustarles aparecer. Aun así, <b>el permiso por escrito para redistribuir el logo todavía no está</b>, y
-  conviene pedirlo junto con el vectorial — es el mismo mensaje.
-  <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
-
-<h3 style="margin-top:26px">Qué se puede hacer con estos logos</h3>
-<div class="grid g2" style="margin-top:12px">
-  <div class="card"><b>Sí</b><p style="font-size:13.5px;color:var(--muted);margin-top:6px">Piezas de SP donde ese aliado
-    participa: el beneficio, la promoción conjunta, la franja de aliados. Siempre con su forma, su color y su aire,
-    y con las reglas de <a href="#/lockup">Marca junto a otra marca</a>.</p></div>
-  <div class="card"><b>No</b><p style="font-size:13.5px;color:var(--muted);margin-top:6px">Piezas donde el aliado no
-    participa, para sugerir un respaldo que no dio, recoloreados, deformados, ni en material de un tercero que no sea
-    de SP.</p></div>
+<div class="grid g2" style="margin-top:16px">
+  <div class="card"><span class="pill p-ok">Sí</span><p style="font-size:14px;margin-top:8px">Un beneficio, una promoción conjunta o la franja de aliados. Con su forma, sus colores y ${lk('#/lockup','su aire')}.</p></div>
+  <div class="card"><span class="pill p-no">No</span><p style="font-size:14px;margin-top:8px">Sugerir un respaldo que no dieron, recolorearlos, deformarlos o usarlos en piezas que no son de SP.</p></div>
 </div>
+<div class="warn" style="margin-top:16px"><b>Para imprimir, pedile el logo vectorial al aliado.</b> Estos miden como mucho
+  ${Math.max(...ALIADOS.map(a=>a[2]))} px: impresos, alrededor de 1 cm.</div>
+<div class="note" style="margin-top:12px"><b>Permiso.</b> Hay acuerdo comercial con cada aliado, pero falta el permiso escrito para repartir su logo.
+  <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
 
 <h2 id="prestadores" style="margin-top:44px">Prestadores</h2>
-<p class="prose" style="margin-top:10px">Son quienes atienden: sanatorios, laboratorios, centros de imágenes, clínicas.
-  Es una lista distinta de la de aliados, con un permiso distinto, y <b>hoy no existe como material de marca</b>.</p>
-<div class="warn" style="margin-top:14px"><b>El espacio está, el contenido no.</b> El sitio de socios muestra
-  <i>tipos</i> de servicio —sanatorio, laboratorio, maternidad, emergencias— y no nombres ni logos. Para llenar esta
-  sección hace falta, de SP: la lista de quiénes entran, el logo de cada uno en archivo vectorial, y la confirmación
-  de que el contrato permite mostrarlo. Sin las tres cosas no se publica nada acá.
-  <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
-<p class="prose" style="margin-top:14px">Mientras tanto, para una pieza que necesite hablar de la red, lo que se usa es
-  <b>la Guía Médica del sitio de socios</b>, que es donde la red vive actualizada. Una lista pegada en un folleto
-  envejece; un enlace no.</p>
+<p class="prose" style="margin-top:8px">Sanatorios, laboratorios y centros que atienden. Todavía no hay logos para descargar: faltan la lista, los
+  archivos y el permiso de cada uno. <span class="pill p-gap">Pendiente</span></p>
+<p class="prose" style="margin-top:8px"><b>Mientras tanto,</b> enlazá a la Guía Médica del sitio de clientes. No pegues una lista de nombres: se desactualiza.</p>
 
-<h2 id="profesionales-y-sanatorios" style="margin-top:44px">Profesionales y sanatorios</h2>
-<p class="prose" style="margin-top:10px">Fotos de médicos, de equipos y de los lugares donde se atiende. Tampoco existen
-  todavía, y este es el material más delicado de los tres, por una razón que no es de marca.</p>
-<div class="warn" style="margin-top:14px"><b>La foto de una persona necesita el permiso de esa persona.</b> No alcanza
-  con que la sacamos nosotros ni con que trabaje con SP: hace falta su consentimiento para <i>ese</i> uso, y una página
-  pública de descarga es el uso más amplio que existe. Antes de subir una sola foto de alguien hay que tener, por
-  cada persona, su autorización escrita, para qué usos, y cómo se da de baja si cambia de opinión.
-  <span class="pill p-gap" style="margin-left:4px">Pendiente</span></div>
-<h3 style="margin-top:24px">Qué foto sirve, cuando lleguen</h3>
-<div class="stack" style="margin-top:12px">
-  <div class="card"><b>Personas reales, mirando a cámara.</b> <span style="color:var(--muted)">Nada de banco de
-    imágenes internacional. Una sala de espera de Asunción se reconoce; una foto genérica se nota.</span></div>
-  <div class="card"><b>Sin sonrisa cuando el tema es serio.</b> <span style="color:var(--muted)">Un diagnóstico
-    difícil no se ilustra con gente contenta.</span></div>
-  <div class="card"><b>Horizontal y vertical de cada toma.</b> <span style="color:var(--muted)">La misma foto va a
-    tener que entrar en un posteo cuadrado, en una historia vertical y en un encabezado apaisado.</span></div>
-  <div class="card"><b>Sin datos de pacientes en el encuadre.</b> <span style="color:var(--muted)">Pantallas,
-    planillas, carteles con nombres: se revisa el fondo antes de disparar, no después.</span></div>
-</div>
-
-<div class="note" style="margin-top:22px"><b>Por qué estas tres cosas están en la misma página.</b> Las tres son marcas
-  o imágenes que <b>no son de SP</b>. La regla que las une es una sola: se usan para piezas de SP donde esa persona o
-  esa marca participa, con su permiso, y no se reparten para otra cosa.</div>`;
+<h2 id="profesionales-y-sanatorios" style="margin-top:44px">Fotos de profesionales y sanatorios</h2>
+<p class="prose" style="margin-top:8px">Todavía no hay. Cada persona tiene que autorizar por escrito su foto, para qué se usa y cómo pedir que se baje.
+  <span class="pill p-gap">Pendiente</span></p>
+<details class="tech" style="margin-top:14px"><summary>Si vas a sacar fotos para SP</summary><div class="detail-body">
+<ul class="stack" style="margin:0;padding-left:20px;font-size:14.5px;gap:8px">
+  <li>Personas reales, mirando a cámara. Nada de banco de imágenes.</li>
+  <li>Sin sonrisas cuando el tema es serio.</li>
+  <li>Cada toma, en horizontal y en vertical.</li>
+  <li>Sin datos de pacientes en el fondo: pantallas, planillas o carteles.</li>
+</ul></div></details>`;
 
 V['/faltantes'] = () => `
-<div class="eyebrow">Terceros</div>
+<div class="eyebrow">Sobre este centro</div>
 <h1>Qué falta y qué llegó</h1>
-<p class="verdict long">Este centro no tiene todavía un solo archivo vectorial. Todo lo demás que falta se puede esperar; esto no.</p>
-<p class="lede prose">Esta página sirve para dos cosas: saber <b>qué pedir y a quién</b> sin tener que reconstruirlo cada vez,
-  y ver <b>qué entró último</b>, para que nadie produzca una pieza con una versión vieja de la marca.</p>
+<p class="lede prose">Lo que todavía no está, quién lo resuelve y los últimos archivos que entraron.</p>
 
-<div class="warn" style="margin-top:24px"><b>El bloqueante, con el número medido.</b> El isologotipo más grande que existe hoy
-  es un PNG de <span class="mono">759 × 284</span> px. A 300 dpi —la calidad que pide una imprenta— eso da
-  <b>6,4 cm de ancho</b>: más chico que una tarjeta personal. El isotipo llega a 14,9 cm. Para un banner, una vidriera
-  o un cartel no alcanza, y no hay forma de agrandarlo sin que se pixele.
-  <span class="pill p-gap" style="margin-left:4px">Bloqueante</span></div>
+<div class="warn" style="margin-top:24px"><b>Lo más urgente: el logo vectorial.</b> El más grande que hay es un PNG de <span class="mono">759 × 284</span> px, que impreso da 6,4 cm de ancho. No alcanza para un banner ni un cartel. <span class="pill p-gap" style="margin-left:4px">Bloqueante</span></div>
 
-<h2 id="para-encargar-a-un-disenador" style="margin-top:44px">Para encargar a un diseñador</h2>
-<p class="prose" style="margin-top:10px">Cada fila trae <b>el nombre exacto con el que tiene que volver el archivo</b>. No es un capricho:
-  el sitio referencia los archivos por nombre y es lo que ve el proveedor cuando descarga, así que un archivo que
-  vuelve con otro nombre hay que renombrarlo a mano y se rompe en dos lugares. Con esa columna, lo que entrega el
-  diseñador entra al centro sin tocar nada.</p>
+<details class="tech plg"><summary><h2 id="para-encargar-a-un-disenador">Para encargar a un diseñador</h2></summary><div class="detail-body"><p class="prose" style="margin-top:10px">El archivo tiene que volver <b>con ese nombre exacto</b>: así entra al centro sin tocar nada.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Qué falta</th><th>Para qué se necesita</th><th>Con qué nombre vuelve</th><th>Prioridad</th></tr></thead>
   <tbody>
@@ -1891,25 +1602,15 @@ V['/faltantes'] = () => `
     </tr>
   </tbody>
 </table></div>
-<div class="warn" style="margin-top:16px"><b>Ojo con los nombres.</b> Los de los vectoriales
-  —<span class="mono">.svg</span> en RGB y <span class="mono">.eps</span> en CMYK— ya estaban decididos: la convención
-  de la marca dice que el nombre codifica el espacio de color, no el formato. Los del membrete, la presentación, la
-  firma y la imagen para compartir son una <b>propuesta</b>: estiran la misma convención a piezas que
-  todavía no existen. Sirven para pedir, pero conviene confirmarlos antes de que un proveedor entregue con ellos.
-  El de los íconos ya se usa desde el 06/10/2026: <span class="mono">SP_Icono_[Nombre].svg</span>.
-  <span class="pill p-gap" style="margin-left:4px">Sin confirmar</span></div>
+<div class="note" style="margin-top:16px"><b>Los nombres del membrete, la presentación, la firma y la imagen para compartir</b> son una propuesta: confirmalos con SP antes de entregar. <span class="pill p-gap" style="margin-left:4px">Sin confirmar</span></div>
 
-<div class="note" style="margin-top:16px"><b>Antes de encargar los vectoriales, preguntá si ya existen.</b> Un logo trazado a
-  curvas casi siempre existió alguna vez, en la computadora de quien lo dibujó. Recuperar el original cuesta un
-  mensaje; redibujarlo cuesta un presupuesto, y el redibujo nunca queda idéntico.</div>
-
-<h2 id="lo-que-resuelve-sp" style="margin-top:44px">Lo que resuelve SP</h2>
-<p class="prose" style="margin-top:10px">Esto no se encarga afuera: son decisiones, confirmaciones o archivos que se
-  consiguen solos. Están acá para que no se mezclen con el pedido y no terminen en el presupuesto de un diseñador.</p>
+<div class="note" style="margin-top:12px"><b>Antes de encargar los vectoriales, preguntá si el original ya existe.</b> Un redibujo nunca queda idéntico.</div></div></details>
+<details class="tech plg"><summary><h2 id="lo-que-resuelve-sp">Lo que resuelve SP</h2></summary><div class="detail-body"><p class="prose">Decisiones, permisos y archivos que no se encargan afuera.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Qué falta</th><th>Por qué importa</th><th>Estado</th></tr></thead>
   <tbody>
     <tr><td><b>Dueño y correo de marca</b></td><td>El centro no tiene todavía a quién derivar una consulta. Es lo más barato de resolver y lo que más traba.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
+    <tr><td><b>Logo con «medicina prepaga»</b></td><td>Falta que llegue el archivo. Hasta entonces no la armes: usá las ${lk('#/logo#versiones','cuatro versiones')} que hay.</td><td><span class="pill p-gap">Esperando archivo</span></td></tr>
     <tr><td><b>Circuito de aprobación de piezas</b></td><td>A quién se le manda una pieza, con cuánta anticipación y quién responde. Hoy no hay plazo ni responsable.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Confirmar las reglas de lockup</b></td><td>Ya están escritas en <a href="#/lockup">Marca junto a otra marca</a>, derivadas de las medidas que este centro publica. Falta que las mire el diseñador y que los aliados sepan que existen.</td><td><span class="pill p-mid">Casi</span></td></tr>
     <tr><td><b>Permiso escrito de los 12 aliados</b></td><td>Hoy el permiso es tácito: hay acuerdo comercial y a los aliados suele gustarles aparecer. Conviene pedirlo por escrito junto con el vectorial, que es el mismo mensaje.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
@@ -1922,19 +1623,13 @@ V['/faltantes'] = () => `
     <tr><td>Nunito Sans en pesos 400 y 500</td><td>Se entregan el 600 y el 800, que es lo que la regla permite para títulos. El resto se baja libre de Google Fonts — no hace falta diseñador.</td><td><span class="pill p-mid">Menor</span></td></tr>
     <tr><td>Buscador y filtros en este sitio</td><td>Con más archivos se vuelve necesario. Hoy son 18 y se ven de un vistazo.</td><td><span class="pill p-mid">Menor</span></td></tr>
   </tbody>
-</table></div>
-
-<h2 id="el-pedido-listo-para-copiar" style="margin-top:44px">El pedido, listo para copiar</h2>
-<p class="prose" style="margin-top:10px">Esto es la primera tabla dicha en el idioma de quien lo va a producir, con el
-  número medido y los nombres de archivo adentro. Copialo y mandalo como está.</p>
-<div class="note" style="margin-top:12px"><b>En pausa desde el 07/10/2026.</b> Antes de mandar este pedido, consultá con SP.</div>
+</table></div></div></details>
+<details class="tech plg"><summary><h2 id="el-pedido-listo-para-copiar">El pedido, listo para copiar</h2></summary><div class="detail-body"><div class="note" style="margin-top:12px"><b>En pausa desde el 07/10/2026.</b> Antes de mandar este pedido, consultá con SP.</div>
 <div class="card" style="margin-top:14px">
   <button class="dl" data-copy="${esc(PEDIDO)}" data-ok="Copiado ✓" style="margin:0 0 14px">Copiar el pedido</button>
   <div class="mono" style="white-space:pre-wrap;line-height:1.62;color:var(--body)">${esc(PEDIDO)}</div>
-</div>
-
-<h2 id="lo-ultimo-que-llego" style="margin-top:44px">Lo último que llegó</h2>
-<p class="prose" style="margin-top:10px">Solo archivos: qué entró, cuándo y dónde está. Los cambios del sitio en sí
+</div></div></details>
+<details class="tech plg"><summary><h2 id="lo-ultimo-que-llego">Lo último que llegó</h2></summary><div class="detail-body"><p class="prose" style="margin-top:10px">Solo archivos: qué entró, cuándo y dónde está. Los cambios del sitio en sí
   —textos, correcciones, reglas— viven en <a href="#/cambios">Versión y cambios</a>.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Fecha</th><th>Qué entró</th><th>Dónde está</th></tr></thead>
@@ -1947,21 +1642,25 @@ V['/faltantes'] = () => `
     <tr><td class="tnum">06/08/2026</td><td><b>La paleta en formato Adobe</b> — <span class="mono">SP_Paleta.ase</span>, más los colores en CSS, Sass y JSON para quien programa.</td><td><span class="mono">descargas/</span></td></tr>
     <tr><td class="tnum">20/07/2026</td><td><b>Nunito Sans reemplaza a Gilroy</b> como tipografía display de la marca. Gilroy era comercial y su licencia anual no se podía sostener; Nunito Sans es libre y se puede repartir.</td><td><span class="mono">assets/fonts/</span></td></tr>
   </tbody>
-</table></div>
-<div class="note" style="margin-top:18px"><b>Cuando llegue algo nuevo.</b> El archivo entra a <span class="mono">assets/</span>
-  con su nombre canónico, aparece en la página de descargas que le corresponde, y se anota acá arriba con su fecha
-  —todo en el mismo cambio. Un archivo que entró y no se anotó es un archivo que nadie va a encontrar.</div>`;
+</table></div></div></details>`;
 
 V['/cambios'] = () => `
-<div class="eyebrow">Terceros</div>
+<div class="eyebrow">Sobre este centro</div>
 <h1>Versión y cambios</h1>
-<p class="lede prose">Cada cambio con su fecha, para que se pueda saber con qué versión se produjo una pieza.</p>
+<p class="lede prose">Para saber con qué versión se hizo una pieza.</p>
 <div class="tbl-scroll" style="margin-top:22px"><table>
   <thead><tr><th>Fecha</th><th>Versión</th><th>Qué cambió</th></tr></thead>
   <tbody>
+    <tr><td class="tnum">29/12/2026</td><td>1.8</td><td><b>Un centro más corto y ordenado por tarea.</b> Recursos, Diseñar, Escribir y Antes de entregar. Menos texto, más ejemplos y lo técnico, plegado. Ninguna regla esencial cambió. Los enlaces anteriores siguen funcionando.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.8</td><td><b>Página nueva: ${lk('#/recursos','Recursos')}.</b> Los cinco paquetes para descargar, en un solo lugar.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Página nueva: <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</b> Lo que el sitio de clientes ya resolvió y acá no estaba escrito: botones, esquinas, sombra, toque, títulos, datos que se escanean, cabecera y fondos. Cada cosa dice si es una regla, algo observado en el sitio o una propuesta sin decidir. Incluye la <b>dirección creativa</b>: claridad como base y el trazo a mano como acento.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Dos medidas corregidas en el logo.</b> A 72 px de ancho las letras miden unos 6 px, no 3. Y los 180 px del mínimo incluyen el margen del archivo. El mínimo sigue pendiente.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>El turquesa 500 no es color de botón.</b> La página Color decía que sí, y con texto blanco da 2,37:1. El botón va en turquesa profundo (#007D77, 5,0:1), que ahora está en la paleta y en las descargas.</td></tr>
+  </tbody>
+</table></div>
+<details class="tech" style="margin-top:14px"><summary>Versiones anteriores</summary><div class="detail-body"><div class="tbl-scroll"><table>
+  <thead><tr><th>Fecha</th><th>Versión</th><th>Qué cambió</th></tr></thead>
+  <tbody>
     <tr><td class="tnum">07/10/2026</td><td>1.6</td><td><b>Seis reglas que este centro y el sitio de clientes decían distinto, ya decididas.</b> El ámbar es solo acento, nunca un botón: el botón es turquesa. La plata se escribe «Gs. 1.250.000» (acá ya era así; el sitio se puso al día). El teléfono va «(021) 319 0000» en lo que lee la gente, y el +595 queda solo dentro de los enlaces. Todos los títulos van en navy, también H2 y H3, y este sitio también los pasó. Los íconos en pantalla van de 40 a 60 px. Y va un solo color narrativo por pieza, salvo en los gráficos de informes internos.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.5</td><td><b>Tres correcciones que salieron de medir.</b> La lista «Para escribir texto» decía «Blanco sobre turquesa 500», y la tabla de contraste de este mismo centro lo mide en 2,37:1: no sirve ni para un título grande. Ahora dice Turquesa 900. El gris del texto chico de la escala (#9A9590) daba 2,97:1 sobre blanco y pasó a #6B6B6B (5,33:1). Y el diagrama del área de resguardo rotulaba «a» en minúscula cuando la regla mide la A mayúscula de SALUD.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.5</td><td><b>Los vectoriales del logo, en pausa.</b> Siguen haciendo falta, pero antes de encargarlos hay que consultar con SP. El pedido para copiar sigue acá, con el aviso.</td></tr>
@@ -1981,39 +1680,36 @@ V['/cambios'] = () => `
     <tr><td class="tnum">06/08/2026</td><td>1.0</td><td><b>Tamaño mínimo separado</b> en isologotipo e isotipo. El valor único anterior dejaba el texto ilegible.</td></tr>
     <tr><td class="tnum">20/07/2026</td><td>—</td><td><b>Nunito Sans queda fijada</b> como la tipografía display de la marca.</td></tr>
   </tbody>
-</table></div>
-<h2 style="margin-top:38px">Lo que falta</h2>
-<p class="prose" style="margin-top:10px">La lista de faltantes se mudó a su propia página —
-  <a href="#/faltantes">Qué falta y qué llegó</a>— y vive solo ahí. Ahora está separada en lo que
-  <b>se le encarga a un diseñador</b>, con el nombre exacto que tiene que tener cada archivo, y lo que
-  <b>resuelve SP</b> puertas adentro. Se mudó entera, en un solo lugar: dos copias de la misma lista se
-  separan con el tiempo y nunca se sabe cuál es la buena.</p>
-<div class="warn" style="margin-top:16px"><b>El bloqueante sigue siendo el mismo.</b> No hay archivos vectoriales.
-  El isologotipo más grande es un PNG de <span class="mono">759 × 284</span> px, que a 300 dpi da 6,4 cm de ancho:
-  no alcanza para imprenta ni para gran formato.
-  <span class="pill p-gap" style="margin-left:4px">Bloqueante</span></div>`;
+</table></div></div></details>`;
 
-V['/recursos'] = () => `<div class="focus-intro"><h1>Recursos</h1><p>Descargá logos, tipografías y paleta. El archivo correcto para cada uso.</p></div><div class="hub-list"><a class="task-link" href="#/descargas-logos"><h2>Logos</h2><p>Paquete completo y archivos individuales. Revisá los límites para imprenta antes de usarlos.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/descargas-tipografias"><h2>Tipografías</h2><p>Nunito Sans e Inter. Archivos para instalar y para la web, con licencia libre.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/descargas-paleta"><h2>Paleta y códigos</h2><p>Muestras de color y archivos para Adobe, CSS, Sass y otras herramientas.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/red"><h2>Aliados y prestadores</h2><p>Logos de aliados, permisos y estado del material de prestadores y profesionales.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
-V['/disenar'] = () => `<div class="focus-intro"><h1>Diseñar</h1><p>Aplicá logo, color y tipografía. Reglas breves con ejemplos.</p></div><div class="hub-list"><a class="task-link" href="#/logo"><h2>Logo y variantes</h2><p>Versiones, resguardo, mínimos y usos indebidos.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/color"><h2>Color</h2><p>Regla, ejemplo, códigos y valores de imprenta.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/tipografia"><h2>Tipografía</h2><p>Nunito Sans para titular, Inter para leer.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/lockup"><h2>Marca junto a otra marca</h2><p>Separación, orden y peso visual cuando SP aparece junto a otra marca.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
-V['/escribir'] = () => `<div class="focus-intro"><h1>Escribir</h1><p>Encontrá la voz, las palabras y los formatos. Textos claros, cercanos y concretos.</p></div><div class="hub-list"><a class="task-link" href="#/voz"><h2>Voz y lenguaje</h2><p>Voz, trato y palabras que usamos.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/formatos"><h2>Cifras, fechas y plata</h2><p>Cómo escribir cifras, fechas, moneda y teléfonos.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
-V['/entregar'] = () => `<div class="focus-intro"><h1>Antes de entregar</h1><p>Revisá usos, permisos y aprobación. Qué podés hacer y qué necesitás consultar.</p></div><div class="hub-list"><a class="task-link" href="#/agencias"><h2>Para agencias y proveedores</h2><p>Qué podés hacer, qué necesita aprobación y qué no se hace.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/legal"><h2>Uso legal de la marca</h2><p>Uso de marca y licencias de las tipografías.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/empeza"><h2>Empezá acá</h2><p>Las tres reglas esenciales y el propósito de este centro.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
+V['/recursos'] = () => `<div class="focus-intro"><h1>Recursos</h1><p>Todo lo que se descarga, en un solo lugar.</p></div>
+<div class="grid g3 rec">
+  ${[['Logos','18 archivos PNG, para pantalla','SP_Logos_Pack.zip',A.zipLogos,A.zipLogosSize,'/descargas-logos',`<img src="${A.isologoFull}" alt="">`],
+     ['Íconos','26 dibujos en SVG','SP_Iconos_Pack.zip',A.zipIconos,A.zipIconosSize,'/iconos',`<div class="ico-row">${['Red','Megafono','Uno'].map(n=>`<img src="${icoSrc(n)}" alt="">`).join('')}</div>`],
+     ['Colores','Para Adobe, Figma y web','SP_Paleta.zip',A.zipPal,A.zipPalSize,'/descargas-paleta','<div class="tiras"><i style="background:#00BCB4"></i><i style="background:#003B71"></i><i style="background:#F5A623"></i></div>'],
+     ['Tipografías','Nunito Sans e Inter, de uso libre','SP_Tipografias.zip',A.zipFonts,A.zipFontsSize,'/descargas-tipografias','<span class="aa">Aa</span><span class="aa inter">Aa</span>'],
+     ['Aliados','12 logos, para pantalla','SP_Aliados_Pack.zip',A.zipAliados,A.zipAliadosSize,'/red',`<img src="assets/aliados/farmatotal.webp" alt="">`]]
+    .map(([t,s,f,h,z,r,p])=>`<div class="asset"><div class="prev bg-light">${p}</div><div class="info"><h2>${t}</h2><p>${s}</p><div class="acc"><a class="dl" download="${f}" href="${h}" aria-label="Descargar ${t}, ${kb(z)}">Descargar · ${kb(z)}</a><a class="ver" href="#${r}" aria-label="Ver ${t} de a uno">Ver de a uno</a></div></div></div>`).join('')}
+</div>
+<div class="warn" style="margin-top:22px"><b>¿Es para imprenta?</b> Todavía no hay logos vectoriales. El logo completo no se imprime a más de 6,4 cm de ancho. ${lk('#/faltantes','Ver qué falta')}</div>`;
+V['/disenar'] = () => `<div class="focus-intro"><h1>Diseñar</h1><p>Reglas cortas, con ejemplos.</p></div><div class="hub-list"><a class="task-link" href="#/empeza"><h2>Empezá acá</h2><p>Tres reglas que resuelven casi todo.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/logo"><h2>Logo y variantes</h2><p>Versiones, espacio, tamaño y qué no se hace nunca.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/lockup"><h2>Marca junto a otra marca</h2><p>Cuando SP aparece con un aliado.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/color"><h2>Color</h2><p>Los colores, sus códigos y cuál va en el texto.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/tipografia"><h2>Tipografía</h2><p>Qué letra va en cada lugar.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/pantallas"><h2>Pantallas y web</h2><p>Botones, esquinas, sombras y colores para una web.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/presentaciones"><h2>Presentaciones</h2><p>Cómo se arma una lámina o un informe.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
+V['/escribir'] = () => `<div class="focus-intro"><h1>Escribir</h1><p>Para que suene a SP.</p></div><div class="hub-list"><a class="task-link" href="#/voz"><h2>Voz y lenguaje</h2><p>Las palabras que usamos y cómo tratamos a la persona.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/formatos"><h2>Cifras, fechas y plata</h2><p>Cómo escribir plata, fechas y teléfonos.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
+V['/entregar'] = () => `<div class="focus-intro"><h1>Antes de entregar</h1><p>Lo que conviene revisar antes de mandar una pieza.</p></div><div class="hub-list"><a class="task-link" href="#/agencias"><h2>Para agencias y proveedores</h2><p>Qué podés hacer, qué se consulta y qué no se hace.</p><span class="task-arrow" aria-hidden="true">→</span></a><a class="task-link" href="#/legal"><h2>Uso legal de la marca</h2><p>De quién es la marca y qué licencia tienen las tipografías.</p><span class="task-arrow" aria-hidden="true">→</span></a></div>`;
 
 /* ---------- router ---------- */
 function taskFor(id){return TASKS.find(t=>t.id===id||t.routes.includes(id));}
 function railFor(id){
  const task=taskFor(id);
  if(!task)return '<a href="#/">Inicio</a><a href="#/entregar">Antes de entregar</a>';
- let html='<a href="#/">Inicio</a><div class="grp">'+esc(task.title)+'</div>';
- html+='<a href="#'+task.id+'" '+(id===task.id?'aria-current="page"':'')+'>Ver '+esc(task.title.toLowerCase())+'</a>';
+ let html='<a href="#/">Inicio</a><a class="grp" href="#'+task.id+'" '+(id===task.id?'aria-current="page"':'')+'>'+esc(task.title)+'</a>';
  task.routes.forEach(route=>{
   const p=PAGES.find(p=>p.id===route);
   html+='<a href="#'+p.id+'" class="'+(p.id===id?'on':'')+'" '+(p.id===id?'aria-current="page"':'')+'>'+esc(p.t)+'</a>';
-  if(p.id===id&&p.sub)p.sub.forEach(sub=>html+='<a class="sub" href="#'+p.id+'#'+anchor(sub)+'">'+esc(sub)+'</a>');
  });
  return html;
 }
 function pagerFor(){
- return '<footer class="site-footer"><span>Salud Protegida · Centro de Marca</span><nav class="footer-links" aria-label="Información del centro"><a href="#/legal">Uso y permisos</a><a href="#/faltantes">Qué falta y qué llegó</a><a href="#/cambios">Versión y cambios</a></nav></footer><div class="stamp">Centro de Marca · Inicio y Color reorganizados el 01/10/2026</div>';
+ return '<footer class="site-footer"><span>Salud Protegida · Centro de Marca</span><nav class="footer-links" aria-label="Información del centro"><a href="#/legal">Uso y permisos</a><a href="#/faltantes">Qué falta y qué llegó</a><a href="#/cambios">Versión y cambios</a></nav></footer><div class="stamp">Actualizado el 29/12/2026 · Centro de Marca v1.8</div>';
 }
 function closeNavigation(restoreFocus=false){
  const open=document.querySelector('[data-nav].on');
