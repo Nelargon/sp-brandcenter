@@ -66,12 +66,10 @@ a{color:inherit;text-decoration:none}
 /* ---------- barra superior ---------- */
 .bar{position:sticky;top:0;z-index:60;height:var(--bar);display:flex;align-items:center;gap:30px;
  padding:0 28px;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.09)}
-/* El tamaño del logo del header NO es una decision estetica: sale de la regla
-   que este mismo sitio publica. El isologotipo es 759x284 (razon 2,673:1) y su
-   minimo digital es 180 px de ANCHO. Por lo tanto su alto minimo es
-   180 / 2,673 = 67,3 px. Va a 68, el primer entero que cumple.
-   (Antes estaba a 30 px de alto = 80 px de ancho: el header incumplia la regla
-   de la pagina que tiene al lado.) */
+/* El logo del header cumple el minimo que publica este mismo sitio: 125 px de
+   dibujo (decidido el 29/12/2026). El archivo trae margen: 759x284, con 717 de
+   dibujo. Entonces 125 de dibujo son 133 de archivo y 50 px de alto. Va a 68,
+   con holgura; menos de 50 incumple la regla de la pagina de al lado. */
 .bar .logo-full{height:68px;display:block}
 .bar .logo-icon{display:none}
 .navwrap{position:relative}
@@ -309,9 +307,8 @@ tr:last-child td{border-bottom:0}
 .stamp{margin-top:26px;font-size:12px;color:var(--faint)}
 
 @media(max-width:900px){
-  /* En movil el isologotipo no entra sin bajar de su minimo de 180 px de ancho.
-     La matriz de uso de este sitio dice que ahi va el ISOTIPO ("espacio chico
-     donde el texto no se lee"), cuyo minimo es 24 px de ancho: a 46 px de alto
+  /* En movil va el ISOTIPO: la barra es chica y lleva tambien el nombre del
+     centro y los botones. Es lo que la matriz de uso permite en una cabecera, cuyo minimo es 24 px de ancho: a 46 px de alto
      mide 40 px de ancho. La regla se aplica, no solo se publica. */
   :root{--bar:66px}
   .bar .logo-full{display:none}
@@ -681,11 +678,11 @@ V['/logo'] = () => `
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Pieza</th><th>En pantalla</th><th>Impreso</th></tr></thead>
   <tbody>
-    <tr><td><b>Logo completo</b></td><td class="tnum">180 px de ancho</td><td class="tnum">2,5 cm de ancho</td></tr>
-    <tr><td><b>Isotipo</b></td><td class="tnum">24 px de ancho</td><td class="tnum">8 mm de ancho</td></tr>
+    <tr><td><b>Logo completo</b></td><td class="tnum"><b>125 px de ancho</b></td><td class="tnum">2,5 cm de ancho <span class="pill p-gap">Sin confirmar</span></td></tr>
+    <tr><td><b>Isotipo</b></td><td class="tnum">24 px de ancho <span class="pill p-gap">Sin confirmar</span></td><td class="tnum">8 mm de ancho <span class="pill p-gap">Sin confirmar</span></td></tr>
   </tbody>
 </table></div>
-<p class="lk-cap"><span class="pill p-gap">Sin confirmar</span> Usalos mientras SP define los definitivos. Los 180 px miden el archivo entero, con su margen.</p>
+<p class="lk-cap">Los 125 px miden el dibujo. Nuestros archivos traen un margen transparente: si ponés el PNG tal cual, que tenga <b>133 px o más</b>.</p>
 
 <h2 id="usos-indebidos" style="margin-top:44px">Qué no se hace nunca</h2>
 <div class="wall" style="margin-top:14px">${BAD.map(badCard).join('')}</div>
@@ -1046,7 +1043,6 @@ ${fold('Lo que falta decidir',`<p class="prose">Hasta que SP decida, vale «Mien
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Tema</th><th>Mientras tanto</th><th>${OBS} El sitio</th><th>${PROP}</th></tr></thead>
   <tbody>
-    <tr><td><b>Mínimo del logo</b></td><td>180 px de archivo o más (170 de dibujo)</td><td>124 px de dibujo en la cabecera de la computadora</td><td>Elegir entre 125, 150 y 180 px de dibujo</td></tr>
     <tr><td><b>Tamaño de los títulos</b></td><td>Los rangos de ${lk('#/pantallas#titulos-y-textos','esta página')}</td><td>De 30 a 76 px el principal y de 15 a 42 los demás. Este centro dice 28 y 22</td><td>Una escala para pantallas, con seis tamaños</td></tr>
     <tr><td><b>Tamaño de los íconos</b></td><td>40 px o más</td><td>30 px en una lista</td><td>Un uso chico, solo para los dibujos simples</td></tr>
     <tr><td><b>Lo que se toca con el dedo</b></td><td>44 px o más</td><td>Hay filtros de 36 a 42</td><td>44 px de alto como mínimo</td></tr>
@@ -1616,8 +1612,8 @@ V['/faltantes'] = () => `
     <tr><td><b>Permiso escrito de los 12 aliados</b></td><td>Hoy el permiso es tácito: hay acuerdo comercial y a los aliados suele gustarles aparecer. Conviene pedirlo por escrito junto con el vectorial, que es el mismo mensaje.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>La lista de prestadores</b></td><td>Quiénes entran, el logo de cada uno y la confirmación de que el contrato permite mostrarlo. El espacio está armado en <a href="#/red">Aliados y prestadores</a>; falta el contenido.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Consentimiento para las fotos de profesionales</b></td><td>Por cada persona: su autorización escrita, para qué usos y cómo se da de baja. Sin eso no sube ninguna foto de nadie.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
-    <tr><td><b>Confirmar los dos tamaños mínimos</b></td><td>Los valores publicados son una propuesta corregida, no una medición. La regla que este centro publica tiene que ser verdadera.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
-    <tr><td><b>Las diferencias entre este centro y el sitio</b></td><td>Cinco puntos donde la regla escrita y lo construido no dicen lo mismo, cada uno con qué hacer mientras tanto: ver <a href="#/pantallas#lo-que-falta-decidir">Lo que falta decidir</a>.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
+    <tr><td><b>Confirmar los otros tamaños mínimos</b></td><td>El del logo completo en pantalla ya está: 125 px. Faltan el impreso y los dos del isotipo.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
+    <tr><td><b>Las diferencias entre este centro y el sitio</b></td><td>Cuatro puntos donde la regla escrita y lo construido no dicen lo mismo, cada uno con qué hacer mientras tanto: ver <a href="#/pantallas#lo-que-falta-decidir">Lo que falta decidir</a>.</td><td><span class="pill p-gap">Pendiente</span></td></tr>
     <tr><td><b>Criterio de fotografía escrito</b></td><td>Hay material, falta el criterio. Sin él cada proveedor elige por su cuenta.</td><td><span class="pill p-mid">Menor</span></td></tr>
     <tr><td>Abrir <span class="mono">SP_Paleta.ase</span> en Illustrator</td><td>El archivo se leyó de vuelta y es correcto según la especificación: 66 bloques, 10 grupos y las tres tintas CMYK con sus valores. Falta la confirmación final, que es abrirlo en Adobe una vez.</td><td><span class="pill p-mid">Casi</span></td></tr>
     <tr><td>Nunito Sans en pesos 400 y 500</td><td>Se entregan el 600 y el 800, que es lo que la regla permite para títulos. El resto se baja libre de Google Fonts — no hace falta diseñador.</td><td><span class="pill p-mid">Menor</span></td></tr>
@@ -1652,9 +1648,10 @@ V['/cambios'] = () => `
   <thead><tr><th>Fecha</th><th>Versión</th><th>Qué cambió</th></tr></thead>
   <tbody>
     <tr><td class="tnum">29/12/2026</td><td>1.8</td><td><b>Un centro más corto y ordenado por tarea.</b> Recursos, Diseñar, Escribir y Antes de entregar. Menos texto, más ejemplos y lo técnico, plegado. Ninguna regla esencial cambió. Los enlaces anteriores siguen funcionando.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.8</td><td><b>El logo completo tiene mínimo en pantalla: 125 px de ancho</b>, medido en el dibujo. Reemplaza a los 180 px, que estaban sin confirmar. Los mínimos impresos y los del isotipo siguen sin confirmar.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.8</td><td><b>Página nueva: ${lk('#/recursos','Recursos')}.</b> Los cinco paquetes para descargar, en un solo lugar.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Página nueva: <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</b> Lo que el sitio de clientes ya resolvió y acá no estaba escrito: botones, esquinas, sombra, toque, títulos, datos que se escanean, cabecera y fondos. Cada cosa dice si es una regla, algo observado en el sitio o una propuesta sin decidir. Incluye la <b>dirección creativa</b>: claridad como base y el trazo a mano como acento.</td></tr>
-    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Dos medidas corregidas en el logo.</b> A 72 px de ancho las letras miden unos 6 px, no 3. Y los 180 px del mínimo incluyen el margen del archivo. El mínimo sigue pendiente.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Dos medidas corregidas en el logo.</b> A 72 px de ancho las letras miden unos 6 px, no 3. Y los 180 px del mínimo incluyen el margen del archivo.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>El turquesa 500 no es color de botón.</b> La página Color decía que sí, y con texto blanco da 2,37:1. El botón va en turquesa profundo (#007D77, 5,0:1), que ahora está en la paleta y en las descargas.</td></tr>
   </tbody>
 </table></div>

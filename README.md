@@ -152,7 +152,8 @@ Y las tres originales:
    suficientemente oscuro.
 3. **El tamaño mínimo era uno solo (72 px) para dos piezas distintas.** A
    72 px de ancho el isologotipo queda en 27 px de alto y sus letras miden unos
-   6 px. Quedó separado en isologotipo e isotipo.
+   6 px. Quedó separado en isologotipo e isotipo. El del isologotipo en pantalla
+   es **125 px de dibujo** (133 de archivo), decidido el 29/12/2026.
 
 ## Publicación
 
