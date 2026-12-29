@@ -394,7 +394,7 @@ const PAGES = [
   {id:'/voz',         t:'Voz y lenguaje',      g:'Identidad visual'},
   {id:'/formatos',    t:'Cifras, fechas y plata', g:'Identidad visual'},
   {id:'/iconos',      t:'Íconos',              g:'Identidad visual', sub:['La regla','Tamaños','Si ninguno sirve','El set completo']},
-  {id:'/pantallas',   t:'Pantallas y web',     g:'Identidad visual', sub:['Cómo leer esta página','Color en pantalla','Botones','Esquinas','Sombra y toque','Títulos y textos','Datos que se escanean','Cabecera y fondos','Lo que falta decidir']},
+  {id:'/pantallas',   t:'Pantallas y web',     g:'Identidad visual', sub:['Cómo leer esta página','Dirección creativa','Color en pantalla','Botones','Esquinas','Sombra y toque','Títulos y textos','Datos que se escanean','Cabecera y fondos','Lo que falta decidir']},
   {id:'/presentaciones', t:'Presentaciones',   g:'Identidad visual', sub:['Dos modos','La portada','Tipografía y tamaños','Color en los datos','Los tipos de lámina','Qué gráfico para qué','Informes con datos','Antes de entregar']},
   {id:'/descargas-logos',      t:'Logos',          g:'Descargas'},
   {id:'/descargas-tipografias',t:'Tipografías',    g:'Descargas'},
@@ -620,8 +620,9 @@ V['/logo'] = () => `
 </table></div>
 <div class="warn" style="margin-top:14px"><b>Estos dos mínimos están pendientes de confirmación.</b> El manual traía un
   solo número —72 px— para las dos piezas, y no resiste la cuenta: a 72 px de ancho el isologotipo queda en 27 px de alto,
-  con el texto en unos 3 px por línea. Los valores de arriba son la propuesta corregida; hay que validarlos con el diseñador
-  antes de tratarlos como definitivos.</div>
+  con letras de unos 6 px. Los valores de arriba son la propuesta corregida; hay que validarlos con el diseñador
+  antes de tratarlos como definitivos. <b>Los 180 px miden el archivo entero</b>, que trae un margen transparente: el dibujo
+  mide 170.</div>
 
 <h2 id="usos-indebidos" style="margin-top:44px">Usos indebidos</h2>
 <p class="prose" style="margin-top:10px">Nadie deforma un logo a propósito. Se deforma porque se arrastró la esquina
@@ -1010,6 +1011,22 @@ V['/pantallas'] = () => `
 <div class="note" style="margin-top:16px"><b>Qué se comprobó y qué no.</b> Se midieron colores, contraste, esquinas, sombras, tamaños y movimiento.
   No se probó con personas: que algo esté bien construido no demuestra que se entienda mejor.</div>
 
+<h2 id="direccion-creativa" style="margin-top:44px">Dirección creativa</h2>
+<p class="prose" style="margin-top:10px">${REGLA} <b>La claridad es la base y el trazo a mano es el acento.</b></p>
+<div class="grid g2" style="margin-top:14px">
+  <div class="scr"><div style="font-family:var(--d);font-weight:800;font-size:25px;line-height:1.2;color:#003B71">Sabé qué te cubre <span style="color:#007D77">antes de necesitarlo</span></div>
+    <div class="corta" style="font-size:30px;color:#003B71;margin-top:18px">0<i style="font-size:15px">/persona/año</i></div>
+    <p style="margin-top:14px;font-size:14px"><b>La base.</b> Fondo blanco, títulos en navy, un solo botón turquesa y el dato como protagonista.</p></div>
+  <div class="scr"><div style="font-family:var(--d);font-weight:800;font-size:25px;line-height:1.2;color:#003B71">Sabé qué te cubre <span style="position:relative;display:inline-block;padding-bottom:9px">antes de necesitarlo<svg viewBox="0 0 220 12" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;bottom:0;width:100%;height:11px"><path d="M3 8C46 2 96 3 138 6c28 2 52 1 79-3M20 10.500C70 7 130 8 190 9" fill="none" stroke="#00BCB4" stroke-width="3" stroke-linecap="round"/></svg></span></div>
+    <p style="margin-top:18px;font-size:14px"><b>El acento.</b> El mismo trazo de los íconos, para darle calidez a una pantalla que ya se entiende sin él.</p></div>
+</div>
+<ul class="prose stack" style="margin:16px 0 0;padding-left:20px">
+  <li>${REGLA} <b>Primero se resuelve la claridad.</b> El trazo no arregla una pantalla confusa.</li>
+  <li>${PROP} <b>Un solo trazo por pantalla</b>, además de los íconos. Falta verlo aplicado antes de fijarlo.</li>
+  <li>${PROP} <b>Nada de trazo en urgencias, precios ni contratos.</b> Ahí el tono es serio.</li>
+</ul>
+<p class="lk-cap">El subrayado es una muestra de la idea. Todavía no hay un archivo para descargar.</p>
+
 <h2 id="color-en-pantalla" style="margin-top:44px">Color en pantalla</h2>
 <p class="prose" style="margin-top:10px">${REGLA} Cada color dice una sola cosa, siempre la misma.</p>
 <div class="tbl-scroll" style="margin-top:14px"><table>
@@ -1109,7 +1126,7 @@ V['/pantallas'] = () => `
 <div class="tbl-scroll" style="margin-top:14px"><table>
   <thead><tr><th>Tema</th><th>Mientras tanto</th><th>Este centro</th><th>${OBS} El sitio</th><th>${PROP}</th></tr></thead>
   <tbody>
-    <tr><td><b>Mínimo del isologotipo</b></td><td>Usá 180 px o más</td><td>180 px de ancho, sin confirmar</td><td>125 px en la cabecera de la computadora</td><td>Mirarlo a 125, 150 y 180 px y fijar uno solo</td></tr>
+    <tr><td><b>Mínimo del isologotipo</b></td><td>Usá 180 px o más</td><td>180 px de ancho, sin confirmar</td><td>124 px de dibujo en la cabecera de la computadora. En este centro, 180 px de archivo son 170 de dibujo</td><td>Elegir entre 125, 150 y 180 px de dibujo, mirándolos</td></tr>
     <tr><td><b>Tamaño de los títulos</b></td><td>Tomá los rangos de ${lk('#/pantallas#titulos-y-textos','esta página')}</td><td>28 px el H1 y 22 el H2</td><td>De 30 a 76 px y de 15 a 42</td><td>Una escala propia para pantallas, con seis tamaños</td></tr>
     <tr><td><b>Tamaño de los íconos</b></td><td>Usá 40 px o más</td><td>40 a 60 px</td><td>30 px en una lista de la página de planes</td><td>Sumar un uso chico, solo para los dibujos simples</td></tr>
     <tr><td><b>Lo que se toca con el dedo</b></td><td>Usá 44 px o más</td><td>Sin regla</td><td>De 44 px para arriba en los botones principales; hay filtros de 36 a 42</td><td>44 px de alto como mínimo en todo control</td></tr>
@@ -1873,7 +1890,8 @@ V['/cambios'] = () => `
 <div class="tbl-scroll" style="margin-top:22px"><table>
   <thead><tr><th>Fecha</th><th>Versión</th><th>Qué cambió</th></tr></thead>
   <tbody>
-    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Página nueva: <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</b> Lo que el sitio de clientes ya resolvió y acá no estaba escrito: botones, esquinas, sombra, toque, títulos, datos que se escanean, cabecera y fondos. Cada cosa dice si es una regla, algo observado en el sitio o una propuesta sin decidir.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Página nueva: <a href="#/pantallas" style="color:var(--teal-text);font-weight:600;text-decoration:underline">Pantallas y web</a>.</b> Lo que el sitio de clientes ya resolvió y acá no estaba escrito: botones, esquinas, sombra, toque, títulos, datos que se escanean, cabecera y fondos. Cada cosa dice si es una regla, algo observado en el sitio o una propuesta sin decidir. Incluye la <b>dirección creativa</b>: claridad como base y el trazo a mano como acento.</td></tr>
+    <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>Dos medidas corregidas en el logo.</b> A 72 px de ancho las letras miden unos 6 px, no 3. Y los 180 px del mínimo incluyen el margen del archivo. El mínimo sigue pendiente.</td></tr>
     <tr><td class="tnum">29/12/2026</td><td>1.7</td><td><b>El turquesa 500 no es color de botón.</b> La página Color decía que sí, y con texto blanco da 2,37:1. El botón va en turquesa profundo (#007D77, 5,0:1), que ahora está en la paleta y en las descargas.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.6</td><td><b>Seis reglas que este centro y el sitio de clientes decían distinto, ya decididas.</b> El ámbar es solo acento, nunca un botón: el botón es turquesa. La plata se escribe «Gs. 1.250.000» (acá ya era así; el sitio se puso al día). El teléfono va «(021) 319 0000» en lo que lee la gente, y el +595 queda solo dentro de los enlaces. Todos los títulos van en navy, también H2 y H3, y este sitio también los pasó. Los íconos en pantalla van de 40 a 60 px. Y va un solo color narrativo por pieza, salvo en los gráficos de informes internos.</td></tr>
     <tr><td class="tnum">07/10/2026</td><td>1.5</td><td><b>Tres correcciones que salieron de medir.</b> La lista «Para escribir texto» decía «Blanco sobre turquesa 500», y la tabla de contraste de este mismo centro lo mide en 2,37:1: no sirve ni para un título grande. Ahora dice Turquesa 900. El gris del texto chico de la escala (#9A9590) daba 2,97:1 sobre blanco y pasó a #6B6B6B (5,33:1). Y el diagrama del área de resguardo rotulaba «a» en minúscula cuando la regla mide la A mayúscula de SALUD.</td></tr>
