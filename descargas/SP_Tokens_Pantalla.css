@@ -1,0 +1,48 @@
+/* Salud Protegida — tokens de pantalla · v1.0 · 29/12/2026
+   Los valores con los que esta construido hoy el sitio de clientes, con sus mismos nombres.
+   Reglas de uso: https://nelargon.github.io/sp-brandcenter/#/pantallas
+   Son para pantalla. Para imprenta, los colores del nucleo (SP_Paleta.zip). */
+:root{
+  /* Color: marca */
+  --sp-navy: #003B71;
+  --sp-navy-deep: #002A52;
+  --sp-teal: #00BCB4;
+  --sp-teal-deep: #007d77;
+  --sp-teal-press: #00615C;
+  --sp-teal-900: #00736E;
+  --sp-teal-ink: #00695F;
+  --sp-mint: #80DDD8;
+  /* Color: fondos y lineas */
+  --sp-mint-bg: #E6F7F6;
+  --sp-mint-soft: #F2FBFA;
+  --sp-mint-line: #D9EFED;
+  --sp-mint-line-strong: #CFE6E4;
+  --sp-blue-bg: #E6EDF4;
+  --sp-surface: #F5F5F5;
+  --sp-line: #E8E8E8;
+  --sp-line-2: #F0F0F0;
+  /* Color: texto */
+  --sp-ink: #1D1D1B;
+  --sp-text: #3D3D3D;
+  --sp-muted: #6B6B6B;
+  --sp-blue-soft: #B3C7DB;
+  /* Color: oportunidad y estado neutro */
+  --sp-gold-ink: #7a5f10;
+  --sp-gold-bg: #F8F1DE;
+  --sp-estado-ink: #5F6D6C;
+  --sp-estado-bg: #F4F5F6;
+  /* Esquinas, por funcion */
+  --r-xs: 10px;
+  --r-sm: 12px;
+  --r-md: 16px;
+  --r-lg: 20px;
+  --r-pill: 999px;
+  /* Sombra: lo que se toca, un control, lo que se abre encima */
+  --sombra-sup: 0 1px 2px rgba(0,27,52,.06),0 3px 10px rgba(0,27,52,.05);
+  --sombra-ctrl: 0 1px 2px rgba(0,27,52,.12),0 2px 6px rgba(0,27,52,.05);
+  --sombra-ctrl-apretado: 0 0 1px rgba(0,27,52,.14);
+  --sombra-hoja: 0 -10px 40px rgba(0,27,52,.18);
+  --sombra-abre: 0 10px 40px rgba(0,27,52,.18);
+  /* Movimiento */
+  --mov-toque: .12s;
+}

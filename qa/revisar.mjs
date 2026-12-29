@@ -6,9 +6,9 @@
 // tarjeta blanca porque esta revisión no la miraba. Todo en los dos temas y en
 // cuatro anchos, y revisa:
 //   1. que no haya errores de JavaScript ni de consola;
-//   2. que nada desborde a lo ancho;
+//   2. que nada desborde a lo ancho, con los bloques plegados y con todos abiertos;
 //   3. que no haya imágenes rotas y que cada página tenga su h1;
-//   4. que los subtítulos del índice lleven a una sección que existe;
+//   4. que cada enlace interno lleve a una página y a una sección que existen;
 //   5. el contraste de cada texto contra su fondo real: 4,5:1, o 3:1 en texto
 //      grande (24 px, o 18,66 px en negrita), como publica la página Color.
 //
@@ -60,7 +60,7 @@ function servir() {
 }
 
 const html = await readFile(join(RAIZ, 'index.html'), 'utf8');
-const RUTAS = [...html.matchAll(/\{id:'(\/[^']*)'/g)].map(m => m[1]);
+const RUTAS = [...new Set([...html.matchAll(/\{id:'(\/[^']*)'/g)].map(m => m[1]))];
 if (!RUTAS.length) { console.error('No encontré las rutas en PAGES de index.html.'); process.exit(1); }
 
 const { chromium } = await cargarPlaywright();
@@ -105,7 +105,7 @@ function anotar(r, donde, errores) {
   if (r.desborde > 0) fallas.push(`${donde}: desborda ${r.desborde} px a lo ancho`);
   if (r.rotas.length) fallas.push(`${donde}: imágenes rotas ${r.rotas.join(', ')}`);
   if (!r.h1) fallas.push(`${donde}: no tiene h1`);
-  if (r.anclas.length) fallas.push(`${donde}: el índice apunta a secciones que no existen: ${r.anclas.join(', ')}`);
+  if (r.anclas.length) fallas.push(`${donde}: enlaces internos que no llevan a ningún lado: ${r.anclas.join(', ')}`);
   r.contraste.forEach(c => fallas.push(`${donde}: contraste ${c}`));
   errores.forEach(e => fallas.push(`${donde}: error ${e}`));
 }
@@ -123,11 +123,19 @@ async function revisarVista({ raiz, medir: medirContraste }) {
         await Promise.race([Promise.all(cargas), new Promise(ok => setTimeout(ok, 5000))]);
         out.rotas = imgs.filter(i => i.naturalWidth === 0).map(i => i.getAttribute('src'));
         out.h1 = !!R.querySelector('h1');
-        out.anclas = [...document.querySelectorAll('#rail a.sub')]
-          .map(a => a.getAttribute('href').split('#')[2]).filter(id => !document.getElementById(id));
+        // Cada enlace interno tiene que llevar a una página que existe y, si apunta a una
+        // sección, esa sección tiene que estar en la página de destino. La vitrina no usa rutas.
+        out.anclas = typeof V === 'undefined' ? [] : [...new Set([...document.querySelectorAll('a[href^="#/"]')].map(a => a.getAttribute('href')))]
+          .filter(h => { const [ruta, id] = h.slice(1).split('#');
+            if (!V[ruta]) return true;
+            if (!id) return false;
+            const t = document.createElement('template'); t.innerHTML = V[ruta]();
+            return !t.content.getElementById(id); });
+        // Con todo plegado se mide una cosa; con todo abierto, otra. Se miran las dos.
+        document.querySelectorAll('details').forEach(d => { d.open = true; });
+        out.desborde = Math.max(out.desborde, document.documentElement.scrollWidth - document.documentElement.clientWidth);
         out.contraste = [];
         if (!medirContraste) return out;
-        document.querySelectorAll('details').forEach(d => { d.open = true; });
         const rgb = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null;
           const v = m[1].split(',').map(Number); return { r: v[0], g: v[1], b: v[2], a: v.length > 3 ? v[3] : 1 }; };
         const lum = ({ r, g, b }) => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; };

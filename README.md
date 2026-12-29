@@ -20,7 +20,7 @@ ni trabajar con una versión vieja de la marca.
 | `assets/aliados/` | Los 12 logos de aliados. **Marcas de terceros**, no de SP — ver abajo. |
 | `assets/fonts/` | Nunito Sans e Inter (woff2 variable) con sus licencias SIL OFL. |
 | `assets/iconos/` | Los 26 íconos de SP en SVG (`SP_Icono_[Nombre].svg`). Salen del archivo de íconos del sitio de clientes (`sp-prototipo`, `app/components/iconos-sp.js`): si allá se suma uno, se regenera acá. |
-| `descargas/` | Los paquetes `.zip` y la paleta en `.ase`, CSS, SCSS y JSON. |
+| `descargas/` | Los paquetes `.zip` y la paleta en `.ase`, CSS, SCSS y JSON, y los tokens de pantalla en CSS. |
 | `vitrina.html` · `vitrina/` | La fuente del artifact **Marca Salud Protegida**: la vitrina de la marca y el taller de piezas. Ver abajo. |
 | `qa/revisar.mjs` | La revisión del sitio en un navegador: todas las rutas y la vitrina, los dos temas, cuatro anchos y el contraste de cada texto. Se corre con `node qa/revisar.mjs`; no es parte del sitio ni le agrega dependencias. |
 
@@ -75,6 +75,22 @@ el consentimiento de cada persona en el otro.
 **No hay proceso de build.** Es HTML estático: se edita `index.html` y se
 publica. Esa fue una decisión deliberada — un manual de marca cambia una vez
 al año y no debe depender de que un pipeline siga funcionando dentro de dos.
+
+## Pantallas y web: lo observado no es una regla
+
+`#/pantallas` (v1.7, 29/12/2026) junta lo que el sitio de clientes ya resolvió:
+botones, esquinas, sombra, toque, títulos, datos y cabecera. Cada punto lleva uno
+de tres estados, y no se mezclan:
+
+- **Regla**: la decidió SP.
+- **Observado**: se midió en el sitio, nadie lo aprobó como regla.
+- **Propuesto**: idea sin decidir. Pasa a Regla solo cuando SP la decide, con su
+  fila en *Versión y cambios*.
+
+`descargas/SP_Tokens_Pantalla.css` son los valores de la hoja de estilos del sitio
+de clientes, con sus mismos nombres, al 29/12/2026. **Es una copia a mano:** si allá
+cambia un token, acá hay que actualizar el archivo, su copia adentro de
+`SP_Paleta.zip` y el peso que muestra `index.html` (`cssPantSize`, `zipPalSize`).
 
 ## Por qué es un repo aparte
 
@@ -135,11 +151,31 @@ Y las tres originales:
    ámbar claro el texto va en `#3D3D3D`; el sistema no tiene un ámbar
    suficientemente oscuro.
 3. **El tamaño mínimo era uno solo (72 px) para dos piezas distintas.** A
-   72 px de ancho el isologotipo queda en 27 px de alto y su texto en unos
-   3 px por línea. Quedó separado en isologotipo e isotipo.
+   72 px de ancho el isologotipo queda en 27 px de alto y sus letras miden unos
+   6 px. Quedó separado en isologotipo e isotipo. El del isologotipo en pantalla
+   es **125 px de dibujo** (133 de archivo), decidido el 29/12/2026.
 
 ## Publicación
 
 Cada push a `main` publica a GitHub Pages. No hay CI de build porque no hay
 build: el chequeo es abrir el sitio y correr `node qa/revisar.mjs` antes de
 fusionar.
+
+## Cómo está ordenado (v1.8, 29/12/2026)
+
+La regla es **primero la tarea, después la regla y al final el detalle**. Sale de
+la propuesta de Inicio y Color del 01/10/2026 (PR 4), que está integrada acá.
+
+- **Cuatro tareas** ordenan el encabezado, el índice y las portadas: Recursos,
+  Diseñar, Escribir y Antes de entregar. Viven en `TASKS`, en `index.html`; los
+  menús del encabezado están escritos aparte y se cambian junto con ella.
+- **`#/recursos`** junta los cinco paquetes para descargar.
+- **El índice lateral muestra páginas, no secciones.** Las secciones conservan su
+  ancla: un enlace directo (`#/pantallas#titulos-y-textos`) sigue funcionando y abre
+  el bloque plegado donde esté.
+- **Lo técnico y lo que se consulta de vez en cuando va plegado** (`fold()`). A la
+  vista queda la regla corta con su ejemplo.
+- **Los ejemplos con el logo a color van siempre sobre claro**, también en el tema
+  oscuro.
+
+Antes de sumar texto, la pregunta es si un ejemplo lo dice mejor.

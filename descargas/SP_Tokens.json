@@ -12,6 +12,10 @@
     "SP-700": "#009690",
     "SP-900": "#006B66"
   },
+  "Pantalla": {
+    "Turquesa profundo": "#007D77",
+    "Turquesa profundo al pasar": "#00615C"
+  },
   "Navy": {
     "Navy-50": "#E6EDF4",
     "Navy-200": "#B3C7DB",
@@ -58,8 +62,8 @@
   },
   "_meta": {
     "marca": "Salud Protegida",
-    "version": "1.0",
-    "actualizado": "2026-08-06",
+    "version": "1.1",
+    "actualizado": "2026-12-29",
     "nucleo_cmyk": {
       "Turquesa SP": {
         "hex": "#00BCB4",
